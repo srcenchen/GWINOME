@@ -37,10 +37,10 @@ async function test() {
     clear(110);
     clear(111);            // two-row gap
     // Distinct toolbar, separator and page colors on both light and dark themes.
-    const toolbar = x => x < 48 ? [255, 255, 255] : [60, 60, 60];
+    const separator = x => x < 48 ? [225, 227, 225] : [68, 71, 70];
     for (let x = 0; x < 96; x++) {
-        pixels.set([...toolbar(x), 255], 4 * (128 * 97 + x));
-        pixels.set([225, 227, 225, 255], 4 * (128 * 98 + x));
+        pixels.set([60, 60, 60, 255], 4 * (128 * 97 + x));
+        pixels.set([...separator(x), 255], 4 * (128 * 98 + x));
         pixels.set([21, 42, 63, 255], 4 * (128 * 100 + x)); // page
         pixels.set([0, 0, 0, 255], 4 * (128 * 120 + x));    // black border
         pixels.set([0, 0, 0, 128], 4 * (128 * 130 + x));    // shadow
@@ -81,11 +81,11 @@ async function test() {
         throw new Error('Invalidated cache was not rebuilt');
     actor.destroy();
     for (const image of [beforeScroll, afterScroll])
-        await checkRepair(image, toolbar);
+        await checkRepair(image, separator);
     console.log('Browser seam test passed');
 }
 
-async function checkRepair(image, toolbar) {
+async function checkRepair(image, separator) {
     const stream = Gio.MemoryOutputStream.new_resizable();
     await Shell.Screenshot.composite_to_stream(image, 0, 0, 96, 216, 1, null, 0, 0, 1, stream);
     stream.close(null);
@@ -94,7 +94,7 @@ async function checkRepair(image, toolbar) {
     const data = pix.get_pixels();
     for (let y = 0; y < 216; y++) {
         for (let x = 0; x < 96; x++) {
-            const expected = y === 99 ? toolbar(x) : [255, 0, 0];
+            const expected = y === 99 ? separator(x) : [255, 0, 0];
             const i = y * pix.rowstride + x * pix.n_channels;
             if (expected.some((value, n) => data[i + n] !== value))
                 throw new Error(`Unexpected pixel at (${x}, ${y}): ${data.slice(i, i + 3).join(',')}`);

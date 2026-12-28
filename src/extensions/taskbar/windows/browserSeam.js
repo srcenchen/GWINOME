@@ -60,13 +60,11 @@ const fragment = `
     if (pixel.a >= 0.999) discard;
     float y = sampleAt.z;
     if (texture2D(cogl_sampler0, vec2(uv.x, y)).a > 0.001) discard;
-    // The row immediately above is Chrome's separator. Extend the toolbar
-    // background behind it without thickening the separator as pages scroll.
-    if (texture2D(cogl_sampler0, vec2(uv.x, y - 1.0 / rows)).a < 0.999 ||
-        texture2D(cogl_sampler0, vec2(uv.x, y + 1.0 / rows)).a < 0.999) discard;
-    vec4 toolbar = texture2D(cogl_sampler0, vec2(uv.x, y - 2.0 / rows));
-    if (toolbar.a < 0.999) discard;
-    cogl_color_out = pixel + (1.0 - pixel.a) * toolbar;
+    // Extend Chrome's separator (#e1e3e1 in the light theme) into the gap.
+    // Sample it locally so the fill follows the active browser theme.
+    vec4 separator = texture2D(cogl_sampler0, vec2(uv.x, y - 1.0 / rows));
+    if (separator.a < 0.999 || texture2D(cogl_sampler0, vec2(uv.x, y + 1.0 / rows)).a < 0.999) discard;
+    cogl_color_out = pixel + (1.0 - pixel.a) * separator;
 `;
 
 export const BrowserSeam=GObject.registerClass(class WinbarBrowserSeam extends Clutter.Effect {
