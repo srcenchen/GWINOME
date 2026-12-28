@@ -51,10 +51,49 @@ async function test() {
     drag(100, 120, 750, 320);
     await type(Clutter.KEY_t);
     check(s.editorButtons.has('text') && s.tool === 'text', 'Missing text tool');
+
+    // Drive Clutter's IM path without depending on a particular installed IME.
+    const im = global.stage.context.get_backend().get_input_method();
+    const pinyin = 'zhong wen shu ru fa ce shi pin yin biao zhu';
+    for (const x of [180, 820]) {
+        drag(x, 160);
+        await wait(60);
+        const {entry} = s.typing;
+        const text = entry.clutter_text;
+        if (x === 180) check(entry.width >= 320 && entry.x === x, 'Small or displaced initial entry');
+        im.set_preedit_text(pinyin, pinyin.length, pinyin.length, Clutter.PreeditResetMode.CLEAR);
+        await wait(80);
+        check(text.has_preedit() && !entry.get_text(), 'Preedit committed too early');
+        check(text.width >= text.get_preferred_width(-1)[1] && entry.x + entry.width <= 850,
+            'Pinyin clipped or outside selection');
+        im.set_preedit_text('', 0, 0, Clutter.PreeditResetMode.CLEAR);
+        im.commit('中文输入法测试');
+        await wait(80);
+        const left = entry.x;
+        await type(Clutter.KEY_Return);
+        check(s.strokes[0].text === '中文输入法测试' && s.strokes[0].path[0][0] === left,
+            'IME commit changed text or position');
+        s.undo(false);
+    }
+
     drag(180, 160);
     for (const key of [Clutter.KEY_s, Clutter.KEY_space, Clutter.KEY_2, Clutter.KEY_p])
         await type(key);
     check(s.typing.entry.get_text() === 's 2p', 'Shortcut intercepted text');
+    await type(Clutter.KEY_Return);
+
+    // A wider transparent entry must not take clicks meant for adjacent labels.
+    const pointer = seat.create_virtual_device(Clutter.InputDeviceType.POINTER_DEVICE);
+    pointer.notify_absolute_motion(GLib.get_monotonic_time(), 120, 165);
+    drag(120, 160);
+    await wait(80);
+    pointer.notify_absolute_motion(GLib.get_monotonic_time(), 185, 165);
+    await wait(60);
+    for (const state of [Clutter.ButtonState.PRESSED, Clutter.ButtonState.RELEASED]) {
+        pointer.notify_button(GLib.get_monotonic_time(), 1, state);
+        await wait(60);
+    }
+    check(s.typing?.entry.get_text() === 's 2p' && !s.drag, 'Entry blocked neighbouring label');
     await type(Clutter.KEY_Return);
     for (let i = 0; i < 3; i++) {
         drag(184 + i * 20, 165, 20, 0);

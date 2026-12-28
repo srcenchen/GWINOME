@@ -95,6 +95,11 @@ function textLayout(cr,text,f){
     layout.set_text(text,-1);
     return layout;
 }
+function labelSize(text,f){
+    const [w,h]=textLayout(null,text||'A',f).get_pixel_size();
+    // Reserve the caret in both modes so confirming a right-aligned draft doesn't move it.
+    return [w+6*f,h];
+}
 function place(a,x,y,w,h){
     a.set_position(x,y);
     a.set_size(w,h);
@@ -223,6 +228,8 @@ class Selection {
         this.pad.connect('event',(_a,e)=>this.pointer(e));
         this.keys=u.connect('captured-event',(_a,e)=>{
             if(e.type()===K.EventType.KEY_PRESS)return this.onKey(e);
+            // A press on a neighbouring label may have destroyed the entry that got it.
+            if(this.drag?.tool==='label')return this.pointer(e);
             return K.EVENT_PROPAGATE;
         });
         this.sync();this.renderBar(true);
@@ -456,7 +463,10 @@ class Selection {
             b.translation_y=-16*f;b.opacity=0;
             move(b,{translation_y:0,opacity:255,duration:250},slide);
         }
-        (this.typing?.entry??this.layer).grab_key_focus();
+        const entry=this.typing?.entry;
+        const focus=global.stage.get_key_focus();
+        if(!entry)this.layer.grab_key_focus();
+        else if(!focus||!entry.contains(focus))entry.grab_key_focus();
     }
     renderEditor(layout){
         const f=this.f;
@@ -602,13 +612,25 @@ class Selection {
         const input=Main.extensionManager.lookup('kimpanel@kde.org')?.stateObj?.kimpanel?.inputpanel;
         this.typing={entry,index,original,x,y,pen,input};
         this.pen=pen;
-        const resize=()=>{
-            const [w,h]=textLayout(null,entry.get_text()||'A',this.f).get_pixel_size();
-            const [left,top]=this.labelPosition(x,y,[w,h]);
-            place(entry,left,top,Math.min(w+6*this.f,this.box[0]+this.box[2]-left),h);
+        let inkWidth;
+        const resize=(preedit='')=>{
+            // St.Entry excludes IME preedit from get_text() until a candidate is committed.
+            const size=labelSize(entry.get_text()+preedit,this.f);
+            inkWidth=size[0];
+            const [left,top]=this.labelPosition(x,y,size);
+            const room=this.box[0]+this.box[2]-left;
+            place(entry,left,top,Math.min(room,Math.max(320*this.f,inkWidth)),size[1]);
         };
+        entry.connect('captured-event',(_a,e)=>{
+            const type=e.type();
+            if(type===K.EventType.IM_PREEDIT)resize(e.get_im_text()??'');
+            // Keep blank clicks and neighbouring labels accessible under the extra width.
+            if((type===K.EventType.BUTTON_PRESS||type===K.EventType.TOUCH_BEGIN)&&
+                e.get_coords()[0]>=entry.x+inkWidth)return this.pointer(e);
+            return K.EVENT_PROPAGATE;
+        });
         entry.clutter_text.set_max_length(256);
-        entry.clutter_text.connect('text-changed',resize);
+        entry.clutter_text.connect('text-changed',()=>resize());
         entry.clutter_text.connect('activate',()=>this.finishText(true));
         resize();
         // ScreenshotUI consumes Escape before captured-event. Give the edit
@@ -631,7 +653,7 @@ class Selection {
         entry.destroy();
         if(this.dead)return;
         if(accept&&value.trim()&&(value!==original?.text||pen!==original?.pen)){
-            const size=textLayout(null,value,this.f).get_pixel_size();
+            const size=labelSize(value,this.f);
             const path=[this.labelPosition(x,y,size)];
             this.change(index,original,{tool:'text',pen,path,size,text:value});
         }else if(accept&&original&&!value.trim())this.change(index,original,null);
