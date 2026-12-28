@@ -4,7 +4,22 @@
 
 > 本项目与 Microsoft Windows 无关，由开发者独立维护，未经 Microsoft 授权、赞助或背书。WinUI 3 是界面设计与交互的参考。程序使用 GNOME Shell、GJS、Rust 和 GTK 4 实现，不需要 Windows 或 WinUI 3 运行时。
 
-[安装与卸载](docs/INSTALL.md) · [动效设计](docs/fluent-motion.md) · [AI 排错指南](docs/AI_TROUBLESHOOTING.md) · [参与贡献](CONTRIBUTING.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[推荐用 AI 安装](#推荐用-ai-安装) · [安装与卸载](docs/INSTALL.md) · [动效设计](docs/fluent-motion.md) · [AI 排错指南](docs/AI_TROUBLESHOOTING.md) · [参与贡献](CONTRIBUTING.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+
+## 推荐用 AI 安装
+
+在准备使用 GWINOME 的 Linux 桌面上，打开能操作本机终端的 AI 助手（如 Codex），复制下面这段话。助手可以根据你的发行版检查依赖，识别已有主题和扩展冲突，再调用仓库的安装脚本。
+
+```text
+请帮我在当前桌面账号安装 GWINOME 的默认组件。
+仓库地址是 https://github.com/srcenchen/GWINOME
+请先阅读 docs/INSTALL.md，检查发行版、GNOME Shell 51.x 和 Wayland 会话。
+运行 ./install.sh --check，说明缺少的依赖和可能冲突的扩展。
+环境兼容时用普通用户运行 ./install.sh。需要 sudo 时让我在本机终端确认。
+不要覆盖已有配置、强制停用扩展或替我注销。安装后告诉我如何启用、验证和卸载。
+```
+
+需要桌面图标或输入法集成时，在提示词末尾写明所需的[选装组件](#安装范围)。安装完成后，保存工作并自行注销，重新登录后[继续启用和验证](docs/INSTALL.md#启用与验证)。
 
 ## 支持哪些系统
 
@@ -20,7 +35,7 @@ GWINOME 需要 **GNOME Shell 51.x 和 Wayland**。先运行 `gnome-shell --versi
 
 实测覆盖构建、安装、扩展启停、任务栏设置和卸载。其余发行版只验证了识别与安装命令的生成，欢迎反馈实机结果。原子化系统或其他发行版请先[手动准备依赖](docs/INSTALL.md#手动准备依赖)。
 
-## 快速开始
+## 手动安装（备选）
 
 在 GNOME 桌面中用普通用户运行。首次安装需要 Bash、Python 3.10+ 和网络。脚本先检查环境，缺包时会显示对应命令，只有包管理器会请求 `sudo` 权限。**请勿运行 `sudo ./install.sh`。**
 
