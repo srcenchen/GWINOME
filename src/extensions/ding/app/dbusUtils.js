@@ -567,14 +567,6 @@ class DbusOperationsManager {
         if (!this._fileManager)
             this._fileManager = Gio.File.new_for_path('/').query_default_handler(null);
 
-
-        // Dolphin's FileManager1 service requests and activates its own
-        // Wayland token. A second GDK token here is never consumed and keeps
-        // Mutter's busy cursor alive until timeout, once per opened folder.
-        if (GLib.getenv('XDG_SESSION_TYPE') === 'wayland' &&
-            this._fileManager?.get_id() === 'org.kde.dolphin.desktop')
-            return '';
-
         return context.get_startup_notify_id(this._fileManager,
             fileUris.map(uri => Gio.File.new_for_uri(uri)));
     }

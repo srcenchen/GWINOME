@@ -7,7 +7,6 @@
 #include <QPainterPath>
 #include <QPalette>
 #include <QIcon>
-#include <QDir>
 #include <QWindow>
 #include <QElapsedTimer>
 #include <QStyleHints>
@@ -22,8 +21,6 @@ class CaptionButtons final : public QWaylandAbstractDecoration {
     QElapsedTimer click;
     bool watchingState=false;
     QPointF previous;
-    QIcon fileIcon;
-    bool fileManager=false;
     bool primaryWindow() const {
         return window()->type()==Qt::Window && !window()->transientParent();
     }
@@ -182,9 +179,6 @@ protected:
                 setMouseButtons(Qt::NoButton);
                 animateHover();
             });
-            fileManager=primaryWindow() && QGuiApplication::applicationName()==QStringLiteral("dolphin");
-            if(fileManager)
-                fileIcon=QIcon(QDir::homePath()+QStringLiteral("/.local/share/icons/Win11/apps/scalable/org.kde.dolphin.svg"));
             connect(window(), &QWindow::activeChanged, this, [this]{refreshCaption();}, Qt::QueuedConnection);
             connect(window(), &QWindow::windowStateChanged, this, [this]{
                 hover=pressed=-1;
@@ -246,7 +240,7 @@ protected:
         }
         if(w>180) {
             g.setOpacity(active?1:0.62);
-            QIcon icon=fileManager && !fileIcon.isNull()?fileIcon:window()->icon();
+            QIcon icon=window()->icon();
             const bool hasIcon=!icon.isNull();
             if(hasIcon)icon.paint(&g,QRect(x+16,(header-16)/2,16,16));
             const int offset=hasIcon?48:16;

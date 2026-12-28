@@ -159,7 +159,7 @@ fn parse(raw: &str, home: &Path) -> Result<Target, &'static str> {
             if args.len() == 1 && absolute(&args[0], home).is_dir() {
                 return Ok(uri(&absolute(&args[0], home)));
             }
-            "dolphin"
+            "nautilus"
         }
         "taskmgr" if args.is_empty() => {
             return Ok(Program(
@@ -225,6 +225,11 @@ mod tests {
             resolve("calc --version"),
             Program("gnome-calculator".into(), vec!["--version".into()])
         );
+        assert_eq!(
+            resolve("explorer --new-window"),
+            Program("nautilus".into(), vec!["--new-window".into()])
+        );
+        assert_eq!(resolve("explorer /tmp"), Open("file:///tmp".into()));
         for (name, binary) in [
             ("notepad", "gnome-text-editor"),
             ("wt", "ptyxis"),

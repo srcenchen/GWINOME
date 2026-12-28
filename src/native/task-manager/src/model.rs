@@ -107,7 +107,6 @@ fn appmap() -> HashMap<String, (String, String)> {
         ("gnome-text-editor", "文本编辑器", "org.gnome.TextEditor"),
         ("gnome-control-center", "设置", "org.gnome.Settings"),
         ("firefox", "Mozilla Firefox", "firefox"),
-        ("dolphin", "文件资源管理器", "org.kde.dolphin"),
         ("ptyxis", "终端", "org.gnome.Ptyxis"),
         ("chrome", "Google Chrome", "google-chrome"),
         ("winbar-settings", "任务栏设置", "org.gnome.Settings"),

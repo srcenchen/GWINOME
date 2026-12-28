@@ -16,7 +16,7 @@
 请自行检查依赖、处理冲突并用普通用户执行以下命令。
 ./install.sh --check --with-gtk --with-desktop --with-fcitx
 ./install.sh --with-gtk --with-desktop --with-fcitx
-设置首页、计算器、文件管理器和应用内动效等独立实验也全部纳入，逐项适配、安装和验证。
+逐项适配、安装和验证可用的独立实验。Explorer 原型不可用，禁止安装，保留系统默认文件管理器。
 保留原配置和恢复办法。需要 sudo 时让我在本机终端确认，不要替我注销。
 完成后列出已安装、待重新登录验证和未能安装的项目，说明原因与卸载方法。
 ```
@@ -81,7 +81,7 @@ gnome-extensions info taskbar-start@local
 | GTK 3/4 样式 | 使用 `--with-gtk` 安装窗口按钮、输入框和控件样式 |
 | 桌面图标 | 使用 `--with-desktop` 安装 DING、右键菜单和新建文件功能 |
 | 输入法 | 使用 `--with-fcitx` 安装 Kimpanel 候选面板和 Fcitx 5 表情输入模块 |
-| [独立实验](docs/COMPONENTS.md#独立实验) | 由 AI 单独处理设置首页、计算器、文件管理器、应用内动效等项目，并按本机版本验证 |
+| [独立实验](docs/COMPONENTS.md#独立实验) | 由 AI 单独处理设置首页、计算器、应用内动效等项目。Explorer 原型不可用，禁止安装 |
 
 独立实验需要匹配的上游源码或应用版本，实际可用范围因机器而异。AI 会记录未能安装的项目和原因。安装脚本会保护已有同名文件，不会替换系统应用、修改默认文件管理器、重写浏览器配置或安装 Windows 字体和壁纸。
 

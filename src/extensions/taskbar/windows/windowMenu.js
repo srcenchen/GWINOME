@@ -172,7 +172,7 @@ export class WindowMenus {
             if(type===Meta.WindowMenuType.WM&&!(global.get_pointer()[2]&shift)&&this.allowed(win)){
                 const r=win.get_frame_rect();
                 const keyboard=rect.x===r.x&&rect.y===r.y;
-                const dy=keyboard?(win.get_wm_class()==='org.kde.dolphin'?32:44)*context().scale_factor:0;
+                const dy=keyboard?44*context().scale_factor:0;
                 this.show(win,rect.x,rect.y+dy,false,keyboard);
             }else this.native(win,type,rect);
         };

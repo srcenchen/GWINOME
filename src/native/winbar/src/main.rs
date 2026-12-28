@@ -92,7 +92,7 @@ fn group(id: &str, category: &str) -> usize {
         "org.gnome.Papers" => return 1,
         "org.gnome.Loupe" | "org.gnome.Snapshot" => return 3,
         "org.gnome.Settings" | "org.gnome.Shell.Extensions" | "fcitx5-configtool" => return 7,
-        "org.kde.dolphin" | "org.gnome.Ptyxis" | "org.gnome.Nautilus" | "org.gnome.DiskUtility" => {
+        "org.gnome.Ptyxis" | "org.gnome.Nautilus" | "org.gnome.DiskUtility" => {
             return 8;
         }
         _ => {}

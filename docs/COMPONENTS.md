@@ -57,13 +57,14 @@
 
 ## 独立实验
 
+**[Explorer 原型](../src/experiments/explorer/)不可用，禁止安装。** 仅保留源码和图标供查阅，所有安装流程都跳过它，保留系统默认文件管理器。
+
 以下目录保留研究成果，安装脚本不会替换对应系统程序。上游源码、已经编译好的第三方应用和私人配置不随项目提供。
 
 | 目录 | 范围和前置条件 |
 | --- | --- |
 | [settings-home](../src/experiments/settings-home/) 与 [settings-motion](../src/experiments/settings-motion/) | 针对 GNOME 控制中心 51.2.1 的主页与导航补丁。需单独准备上游归档、源码树和构建依赖，参阅[图标和源码说明](../src/experiments/settings-home/SOURCES.md) |
 | [calculator](../src/experiments/calculator/README.md) | Rust 和 GTK 4 计算器前端，构建时另备 CalcManager 源码 |
-| [explorer](../src/experiments/explorer/) 和 [dolphin](../src/experiments/dolphin/) | 文件管理器原型、启动模板和配置示例。独立运行前者可指定 `WINBAR_ICONS="$PWD/src/experiments/explorer/icons"`。后者的 `places.py` 会写入用户书签，只在隔离账号中试验 |
 | [tabs-live](../src/experiments/tabs-live/)、[gtk3-live](../src/experiments/gtk3-live/)、[gtk4-live](../src/experiments/gtk4-live/) 和 [scroll](../src/experiments/scroll/) | 标签页、滚轮与控件动效，依赖各应用的匹配版本 |
 | [qt](../src/experiments/qt/) 与 [qt-pages](../src/experiments/qt-pages/) | Qt Wayland 窗口装饰和输入法设置窗口样式，涉及 Qt 私有接口 |
 | [browser-progress](../src/experiments/browser-progress/) 和 [indicator](../src/extensions/indicator/) | 浏览器下载进度、AppIndicator 图标适配。需要另外集成启动器或上游扩展 |
