@@ -39,6 +39,17 @@ export class ApplicationIndex {
     }
 }
 
+// The tab list is in MRU order. A focused app keeps its native tray action,
+// even when it has another window that could be restored.
+export function trayWindow(windows, workspace, pid, owner = null) {
+    // Sandboxed GTK clients can share a bus name with their indicator even
+    // when the bus reports the proxy's PID instead of the window's PID.
+    const matches = windows.filter(w => !w.skip_taskbar &&
+        ((pid > 0 && w.get_pid() === pid) || (owner && w.get_gtk_unique_bus_name() === owner)));
+    const win = matches.find(w => w.located_on_workspace(workspace)) ?? matches[0];
+    return win && (win.minimized || !win.has_focus()) ? win : null;
+}
+
 // On first map only, bound resizable, standalone main windows to the usable
 // display. Do not move a window that already fits or override a user's resize.
 export function fitNewWindow(w) {

@@ -19,6 +19,7 @@
 ./install.sh --check
 python3 scripts/sync-motion.py --check
 python3 -B -m unittest discover -s tests
+gjs -m tests/tray.js
 export CARGO_TARGET_DIR="$PWD/target"
 cargo test --locked --manifest-path src/native/winbar/Cargo.toml
 cargo test --locked --manifest-path src/native/task-manager/Cargo.toml

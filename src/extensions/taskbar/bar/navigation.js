@@ -198,15 +198,8 @@ export class Navigation {
             return;
         }
         if(indicator){
-            if(indicator.launch)indicator.launch();
-            else if(indicator.i?._indicator){
-                const {i}=indicator;
-                if(context||i._indicator.supportsActivation===false||i._indicator._proxy?.ItemIsMenu)i.menu?.toggle();
-                else {
-                    const [x,y]=id.get_transformed_position();
-                    i._indicator.open(Math.round(x),Math.round(y),e.get_time());
-                }
-            }
+            const [x,y]=id.get_transformed_position();
+            b.overflow.activate(indicator,x,y,e,context);
         }else if(node?.windows){
             if(context)b.showMenu(item,id,node.windows,node.pinned);
             else b.dispatch(index,shift||!node.windows.length?['launch',id]:['activate',node.windows[0]]);

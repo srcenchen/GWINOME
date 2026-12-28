@@ -754,7 +754,7 @@ export class Bridge {
                 return;
             }
         }
-        this.overflow?.switchAt(x,y,source);
+        this.overflow?.switchAt(event,source);
     }
     dispatch(index,[what,target,windows,pinned]){
         const item=this.monitors.get(index);

@@ -3,9 +3,11 @@ import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
+import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {move,press,existing,enter,leave} from '../ui/motion.js';
+import {trayWindow} from '../windows/windowPolicy.js';
 
 const center=Clutter.ActorAlign.CENTER;
 const pitch=34;
@@ -27,6 +29,18 @@ function inside(a,x,y){
     if(!a?.mapped)return false;
     const b=bounds(a);
     return x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h;
+}
+async function indicatorPid(owner){
+    if(!owner)return 0;
+    try{
+        const result=await Gio.DBus.session.call('org.freedesktop.DBus','/org/freedesktop/DBus',
+            'org.freedesktop.DBus','GetConnectionUnixProcessID',new GLib.Variant('(s)',[owner]),
+            null,Gio.DBusCallFlags.NO_AUTO_START,500,null);
+        return result.deepUnpack()[0];
+    }catch(_e){
+        // A missing owner must not prevent native activation.
+        return 0;
+    }
 }
 export class Overflow {
     constructor(panel,path,bridge,item) {
@@ -282,18 +296,7 @@ export class Overflow {
         if(e.type()===E.BUTTON_RELEASE&&e.get_button()===1){
             const click=!d.ghost&&inside(d.r.b,x,y);
             this.finish(true,x,y);
-            if(click){
-                const {launch,i}=d.r;
-                if(launch)launch();
-                else if(i?._indicator){
-                    if(i._indicator.supportsActivation===false||i._indicator._proxy?.ItemIsMenu)
-                        i.menu?.toggle();
-                    else {
-                        this.close();
-                        i._indicator.open(Math.round(x),Math.round(y),e.get_time());
-                    }
-                }else i?._icon?.click?.(e);
-            }
+            if(click)this.activate(d.r,x,y,e);
             return stop;
         }
         const f=scale();
@@ -373,13 +376,42 @@ export class Overflow {
         }
         if(this.waitLayout){this.waitLayout=false;this.schedule();}
     }
-    switchAt(x,y,source){
-        for(const [actor,i] of this.icons){
-            if(!inside(actor,x,y)||!this.pinned.contains(actor))continue;
+    activate(r,x,y,event,context=false){
+        const {launch,i}=r;
+        if(launch){launch();return;}
+        const indicator=i._indicator;
+        if(context||indicator?.supportsActivation===false||indicator?._proxy?.ItemIsMenu){
+            i.menu?.toggle();
+            return;
+        }
+        this.close();
+        const time=event.get_time();
+        if(!indicator){
+            if(!this.restore(i._icon?.pid,time))i._icon?.click?.(event);
+            return;
+        }
+        const owner=indicator._proxy?.g_name_owner??indicator.busName;
+        indicatorPid(owner).then(pid=>{
+            if(this.dead||this.entries.get(r.b)!==r||i._indicator!==indicator)return;
+            // Activate can toggle a visible window off, so send it only when
+            // Shell did not already bring the application's window forward.
+            if(!this.restore(pid,time,owner))return indicator.open(Math.round(x),Math.round(y),time);
+        }).catch(e=>console.error('Winbar tray',e));
+    }
+    restore(pid,time,owner=null){
+        const windows=global.display.get_tab_list(Meta.TabList.NORMAL_ALL_MRU,null);
+        const win=trayWindow(windows,global.workspace_manager.get_active_workspace(),pid,owner);
+        if(!win)return false;
+        if(win.minimized)win.unminimize();
+        Main.activateWindow(win,time);
+        return true;
+    }
+    switchAt(event,source){
+        const [x,y]=event.get_coords();
+        for(const [actor,r] of this.entries){
+            if(!r.i||!inside(actor,x,y)||!this.pinned.contains(actor))continue;
             if(source&&actor.contains(source))return;
-            if(i._indicator?.supportsActivation===false||i._indicator?._proxy?.ItemIsMenu)
-                i.menu?.toggle();
-            else i._indicator?.open?.(Math.round(x),Math.round(y),global.get_current_time());
+            this.activate(r,x,y,event);
             return;
         }
     }
