@@ -27,6 +27,8 @@ cargo test --locked --manifest-path src/native/task-manager/Cargo.toml
 
 修改可选扩展时加上对应安装选项进行检查。首次运行 Cargo 可能需要联网。改动影响启动时，使用独立 GNOME 51 Wayland 会话验证，避免在日常桌面上反复加载实验代码。
 
+修改浏览器工具栏接缝处理时，在有 GNOME Shell 51 的环境运行 `bash tests/browserSeam.sh`。脚本在临时用户目录和独立 D-Bus 会话中启动无头 Shell，用合成像素检查透明行、正常边框和阴影，无需启动浏览器。
+
 | 改动区域 | 至少验证 |
 | --- | --- |
 | 任务栏、窗口和菜单 | 启用、停用、重新启用，检查 Super、Esc、键盘焦点、应用启动及面板恢复 |

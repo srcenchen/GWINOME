@@ -1,11 +1,12 @@
-// GNOME 51. One shared snippet, native Clutter paints it without a JS paint
-// callback. Geometry is the visible frame inside the client buffer (GTK
+// GNOME 51. Clutter paints the shared corner snippet natively. Geometry
+// is the visible frame inside the client buffer (GTK
 // includes a large transparent shadow), never the stage's absolute origin.
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import Gio from 'gi://Gio';
 import Meta from 'gi://Meta';
 import St from 'gi://St';
+import {BrowserSeam} from './browserSeam.js';
 import {fitNewWindow} from './windowPolicy.js';
 
 const name='winbar-window-corners';
@@ -111,11 +112,17 @@ export class WindowCorners {
         on(w,'notify::fullscreen',update);
         on(w,'notify::maximized-horizontally',update);
         on(w,'notify::maximized-vertically',update);
-        on(a,'notify::allocation',()=>{if(e.fractional)update();});
+        on(a,'notify::allocation',()=>{if(e.fractional||e.seam)update();});
         on(a,'real-resource-scale-changed',update);
         on(a,'stage-views-changed',update);
         on(a,'notify::mapped',update);
         on(w,'position-changed',()=>{if(this.snap.arrows.has(w)||e.fractional)update();});
+        if(BrowserSeam.matches(w)){
+            e.seam=new BrowserSeam();
+            on(w,'notify::main-monitor',update);
+            this.prefs??=new Gio.Settings({schema_id:'org.gnome.desktop.interface'});
+            on(this.prefs,'changed::text-scaling-factor',update);
+        }
         // Native libadwaita surfaces already use the GTK radius. Avoid
         // a second, fractionally resampled offscreen pass. Only inspect
         // registered GTK clients, once per window, off the paint path.
@@ -150,8 +157,8 @@ export class WindowCorners {
         if(e)this.invalidate(e);
     }
     invalidate(e){
-        // Use final client allocations, once per dirty frame. No timer or
-        // standing paint hook when typing, scrolling, or watching video.
+        // Use final client allocations once per dirty frame, without a
+        // permanent stage hook.
         this.dirty.add(e);
         if(this.paint)return;
         this.paint=global.stage.connect('before-paint',()=>{
@@ -165,6 +172,8 @@ export class WindowCorners {
     sync(e){
         const {a,w}=e;
         if(a.is_destroyed()||e.probe)return;
+        // The toolbar gap also occurs on maximized and snapped windows.
+        e.seam?.sync(a,w,this.prefs.get_double('text-scaling-factor'));
         const f=w.get_frame_rect(), b=w.get_buffer_rect();
         if(!a.mapped||w.is_fullscreen()||w.get_maximize_flags()||this.snap.isPlaced(w,f)||
            f.width<16||f.height<16||b.width<16||b.height<16){
@@ -214,6 +223,7 @@ export class WindowCorners {
         this.entries.delete(e.a);
         e.probe?.cancel();
         for(const [obj,id] of e.hooks)obj.disconnect(id);
+        if(!dying)e.seam?.get_actor()?.remove_effect(e.seam);
         if(!dying&&e.effect)e.a.remove_effect(e.effect);
     }
     destroy(){

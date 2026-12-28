@@ -60,6 +60,7 @@ journalctl -b _COMM=gnome-shell --since '10 minutes ago' --no-pager |
 | 设置打不开或启动器无响应 | 检查 `winbar-settings` 同级的 `schemas/`。核对启动器的 `Exec` 是否指向当前绝对路径。任务栏设置先探测设置首页接口，未集成时启动独立 GTK 窗口。 |
 | 热键冲突、Alt + Tab 行为改变 | 检查系统快捷键和[扩展 schema](../src/extensions/taskbar/schemas/)。区分默认快捷键与用户定制。逐一停用冲突项做对照，并记住原状态。 |
 | 快捷面板闪烁或跨屏偏移 | 分别记录主副屏比例和触发位置。检查 [motion.js](../src/extensions/taskbar/ui/motion.js)、[material.js](../src/extensions/taskbar/ui/material.js) 与 [窗口圆角](window-corners.md)。经用户同意，可记录原材质后切到 `solid` 比较，最后恢复原值。 |
+| Chrome 工具栏下偶发一条黑线 | 在空白测试页检查工具栏与网页之间是否有一整行透明像素。透明行在浅色背景上可能看不出来。记录显示与文字缩放比例，对照 [Chromium 557320979](https://issues.chromium.org/issues/557320979)。[兼容处理](../src/extensions/taskbar/windows/browserSeam.js)只在原生 Wayland 的 Chrome、Chromium 普通窗口中按缩放比例启用，跳过全屏。实心黑线或其他应用中的线条应单独排查。 |
 | 截图工具无响应或无法录屏 | 先按 Esc 退出已有选区。核对 [snip.js](../src/extensions/taskbar/capture/snip.js) 与 [snip.rs](../src/native/winbar/src/snip.rs) 版本，检查原生 GNOME 录屏服务、PipeWire 和系统保存策略。 |
 | 桌面图标不显示 | 核对 `ding@rastersoft.com` 的状态，检查 `app/ding.js` 和 `app/winbar-desktop` 的执行权限，并核实桌面目录存在。 |
 | 能选表情但无法直接输入 | 确认 Fcitx 5 及 winexpress 模块已加载，Kimpanel 扩展已启用。检查是否正在预编辑或已经失焦。密码框和敏感输入的保护必须保留。 |

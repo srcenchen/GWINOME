@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Loaded only in the private headless Shell started by browserSeam.sh.
+import Clutter from 'gi://Clutter';
+import Cogl from 'gi://Cogl';
+import GdkPixbuf from 'gi://GdkPixbuf';
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
+import Mtk from 'gi://Mtk';
+import Shell from 'gi://Shell';
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {BrowserSeam} from './browserSeam.js';
+
+// Draw just the repair pass on red. Any change to red outside the gap
+// means the shader would have overwritten existing window content.
+const Sample = GObject.registerClass(class Sample extends BrowserSeam {
+    vfunc_paint(node, context) {
+        const actor = this.get_actor();
+        actor.continue_paint(context);
+        this.paintTexture(node, this.texture, actor.width, actor.height);
+    }
+});
+
+async function test() {
+    // A 64x144 logical window at 150% in a larger, reused buffer.
+    const pixels = new Uint8Array(128 * 320 * 4).fill(255);
+    const clear = (y, x = 0, width = 96) =>
+        pixels.fill(0, 4 * (128 * y + x), 4 * (128 * y + x + width));
+    clear(30);             // outside the toolbar area
+    clear(99);             // the one row that needs repair
+    clear(103, 40, 16);    // local transparency
+    clear(110);
+    clear(111);            // two-row gap
+    for (let x = 0; x < 96; x++) {
+        pixels.set([21, 42, 63, 255], 4 * (128 * 100 + x)); // page
+        pixels.set([0, 0, 0, 255], 4 * (128 * 120 + x));    // black border
+        pixels.set([0, 0, 0, 128], 4 * (128 * 130 + x));    // shadow
+    }
+    const actor = new Clutter.Actor({
+        width: 64, height: 144, background_color: new Cogl.Color({red: 255, alpha: 255}),
+    });
+    const seam = new Sample();
+    seam.scale = 1.5;
+    const ctx = global.stage.context.get_backend().get_cogl_context();
+    seam.texture = Cogl.Texture2D.new_from_data(ctx, 128, 320, Cogl.PixelFormat.RGBA_8888_PRE, 128 * 4, pixels);
+    actor.add_effect(seam);
+    global.stage.add_child(actor);
+    actor.allocate(new Clutter.ActorBox({x1: 0, y1: 0, x2: 64, y2: 144}));
+    const rect = new Mtk.Rectangle({x: 0, y: 0, width: 64, height: 144});
+    const image = global.stage.paint_to_content(rect, 1.5, null, Clutter.PaintFlag.NO_CURSORS).get_texture();
+    actor.destroy();
+
+    const stream = Gio.MemoryOutputStream.new_resizable();
+    await Shell.Screenshot.composite_to_stream(image, 0, 0, 96, 216, 1, null, 0, 0, 1, stream);
+    stream.close(null);
+    const input = Gio.MemoryInputStream.new_from_bytes(stream.steal_as_bytes());
+    const pix = GdkPixbuf.Pixbuf.new_from_stream(input, null);
+    const data = pix.get_pixels();
+    for (let y = 0; y < 216; y++) {
+        const expected = y === 99 ? [21, 42, 63] : [255, 0, 0];
+        for (let x = 0; x < 96; x++) {
+            const i = y * pix.rowstride + x * pix.n_channels;
+            if (expected.some((value, n) => data[i + n] !== value))
+                throw new Error(`Unexpected pixel at (${x}, ${y}): ${data.slice(i, i + 3).join(',')}`);
+        }
+    }
+    console.log('Browser seam test passed');
+}
+
+export default class Test extends Extension {
+    enable() {
+        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            test().catch(console.error).finally(() => global.context.terminate());
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    disable() {}
+}
