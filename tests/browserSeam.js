@@ -36,7 +36,11 @@ async function test() {
     clear(103, 40, 16);    // local transparency
     clear(110);
     clear(111);            // two-row gap
+    // Distinct toolbar, separator and page colors on both light and dark themes.
+    const toolbar = x => x < 48 ? [255, 255, 255] : [60, 60, 60];
     for (let x = 0; x < 96; x++) {
+        pixels.set([...toolbar(x), 255], 4 * (128 * 97 + x));
+        pixels.set([225, 227, 225, 255], 4 * (128 * 98 + x));
         pixels.set([21, 42, 63, 255], 4 * (128 * 100 + x)); // page
         pixels.set([0, 0, 0, 255], 4 * (128 * 120 + x));    // black border
         pixels.set([0, 0, 0, 128], 4 * (128 * 130 + x));    // shadow
@@ -49,7 +53,8 @@ async function test() {
     seam.checks = 0;
     seam.dirty = true;
     const ctx = global.stage.context.get_backend().get_cogl_context();
-    seam.texture = Cogl.Texture2D.new_from_data(ctx, 128, 320, Cogl.PixelFormat.RGBA_8888_PRE, 128 * 4, pixels);
+    const texture = () => Cogl.Texture2D.new_from_data(ctx, 128, 320, Cogl.PixelFormat.RGBA_8888_PRE, 128 * 4, pixels);
+    seam.texture = texture();
     actor.add_effect(seam);
     global.stage.add_child(actor);
     actor.allocate(new Clutter.ActorBox({x1: 0, y1: 0, x2: 64, y2: 144}));
@@ -61,9 +66,13 @@ async function test() {
     }
     if (seam.checks !== 4)
         throw new Error(`Expected 4 lookups for 60 paints, got ${seam.checks}`);
+    const beforeScroll = paint();
+    pixels.fill(255, 4 * 128 * 100, 4 * 128 * 101);
+    seam.texture = texture();
+    const afterScroll = paint();
     seam.now += 1_000_000;
     seam.dirty = false;
-    const image = paint();
+    paint();
     if (seam.checks !== 4)
         throw new Error('Unchanged surface rescanned');
     seam.reset();
@@ -71,7 +80,12 @@ async function test() {
     if (seam.checks !== 5)
         throw new Error('Invalidated cache was not rebuilt');
     actor.destroy();
+    for (const image of [beforeScroll, afterScroll])
+        await checkRepair(image, toolbar);
+    console.log('Browser seam test passed');
+}
 
+async function checkRepair(image, toolbar) {
     const stream = Gio.MemoryOutputStream.new_resizable();
     await Shell.Screenshot.composite_to_stream(image, 0, 0, 96, 216, 1, null, 0, 0, 1, stream);
     stream.close(null);
@@ -79,14 +93,13 @@ async function test() {
     const pix = GdkPixbuf.Pixbuf.new_from_stream(input, null);
     const data = pix.get_pixels();
     for (let y = 0; y < 216; y++) {
-        const expected = y === 99 ? [21, 42, 63] : [255, 0, 0];
         for (let x = 0; x < 96; x++) {
+            const expected = y === 99 ? toolbar(x) : [255, 0, 0];
             const i = y * pix.rowstride + x * pix.n_channels;
             if (expected.some((value, n) => data[i + n] !== value))
                 throw new Error(`Unexpected pixel at (${x}, ${y}): ${data.slice(i, i + 3).join(',')}`);
         }
     }
-    console.log('Browser seam test passed');
 }
 
 export default class Test extends Extension {
