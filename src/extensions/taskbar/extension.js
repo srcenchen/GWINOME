@@ -47,7 +47,7 @@ export default class TaskbarStart extends Extension {
     enable(){
         // Both extensions reparent the stock panel. Leave the user's choice intact.
         if(global.dashToPanel)
-            throw new Error('请先停用 Dash to Panel，再启用 GWINOME。');
+            throw new Error('请先停用 Dash to Panel，再启用开始菜单与任务栏。');
         this._strips=[];
         this.motion=new WindowsMotion();
         this.wheelMotion=new WheelMotion();

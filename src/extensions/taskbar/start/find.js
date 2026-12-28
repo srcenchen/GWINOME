@@ -17,6 +17,7 @@ import {move,press,enter,leave,existing} from '../ui/motion.js';
 const K=Clutter,mid=K.ActorAlign.CENTER,left=K.ActorAlign.START;
 const panelNames='about applications background bluetooth color datetime display keyboard mouse multitasking network notifications online-accounts power printers privacy region search sharing sound system universal-access users wacom wellbeing wifi wwan'.split(' ');
 const kinds={all:'全部',app:'应用',doc:'文档',setting:'设置',folder:'文件夹',photo:'照片',music:'音乐',video:'视频',file:'文件',recent:'最近使用'};
+const firefoxHints='火狐 火狐浏览器 huohu';
 const alias={
     'org.gnome.Calculator':'calc calculator jisuanqi jsq',
     'org.gnome.TextEditor':'notepad jishiben 记事本 wbbjq',
@@ -26,7 +27,8 @@ const alias={
     'org.gnome.Resources':'资源监视器 resources',
     'local.winbar.TaskManager':'taskmgr task manager 任务管理器 renwuguanliqi rwglq',
     'org.gnome.Loupe':'照片 看图 photos','org.gnome.Snapshot':'相机 camera',
-    'firefox':'火狐 火狐浏览器 huohu','google-chrome':'谷歌 浏览器 chrome',
+    'firefox':firefoxHints,'firefox_firefox':firefoxHints,
+    'google-chrome':'谷歌 浏览器 chrome',
     'local.winbar.TaskbarSettings':'任务栏 renwulan taskbar',
     'mouse':'shubiao 触控板 自然滚动','display':'显示器 屏幕 分辨率 缩放',
     'universal-access':'无障碍 辅助功能','background':'壁纸 桌面背景 个性化',

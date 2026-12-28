@@ -3,6 +3,7 @@
 from contextlib import ExitStack, redirect_stdout
 from io import StringIO
 from pathlib import Path
+import json
 import re
 import subprocess
 import tempfile
@@ -156,6 +157,14 @@ class SourceLayoutTests(unittest.TestCase):
         for path in root.rglob('*.css'):
             for ref in re.findall(r"""url\(['"]?([^'")]+)['"]?\)""", path.read_text()):
                 self.assertTrue((path.parent / ref).is_file(), f'{path} -> {ref}')
+
+    def test_native_display_names(self):
+        for name in install.UUIDS:
+            metadata = json.loads((install.EXTENSIONS / name / 'metadata.json').read_text())
+            self.assertNotIn('gwinome', metadata['name'].casefold(), name)
+        for template in (install.ASSETS / 'launchers').glob('*.desktop*'):
+            for label in re.findall(r'^Name(?:\[[^\]]+\])?=(.*)$', template.read_text(), re.M):
+                self.assertNotIn('gwinome', label.casefold(), template)
 
     def test_launcher_templates(self):
         for template in (install.ASSETS / 'launchers').iterdir():

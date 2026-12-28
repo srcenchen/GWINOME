@@ -1,6 +1,6 @@
 {
   "uuid": "taskbar-start@local",
-  "name": "GWINOME · 开始菜单与任务栏",
+  "name": "开始菜单与任务栏",
   "description": "基于 WinUI 3 设计语言的 GNOME 桌面美化学习项目。与 Microsoft Windows 无关，未经 Microsoft 赞助或背书。",
   "shell-version": ["51"],
   "version": 1

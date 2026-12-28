@@ -3,7 +3,7 @@
   "extension-id": "kimpanel",
   "gettext-domain": "gnome-shell-extensions-kimpanel",
   "locale": "/usr/local/share/locale",
-  "name": "GWINOME Input Method Panel",
+  "name": "Input Method Panel",
   "settings-schema": "org.gnome.shell.extensions.kimpanel",
   "shell-version": [
     "51"

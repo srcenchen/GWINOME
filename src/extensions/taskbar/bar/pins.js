@@ -54,7 +54,10 @@ export class Pinning{
         const saved=owner.shortcuts.get_user_value('start-pins');
         if(saved)return [...new Set(saved.deep_unpack())];
         const apps=(this.bridge.catalog??[]).map(a=>a.get_id());
-        return [...new Set([...owner.startDefaults.filter(id=>apps.includes(id)),...apps])].slice(0,18);
+        // On Ubuntu the existing Firefox launcher belongs to Snap.
+        const defaults=owner.startDefaults.map(id=>id==='firefox.desktop'&&!apps.includes(id)
+            ?'firefox_firefox.desktop':id);
+        return [...new Set([...defaults.filter(id=>apps.includes(id)),...apps])].slice(0,18);
     }
     startLabel(id){
         return this.startList().includes(id)?'从开始菜单取消固定':'固定到开始菜单';

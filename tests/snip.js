@@ -80,7 +80,8 @@ async function test() {
         for (const k of 'zhongwenshurufa') {
             await type(Clutter['KEY_' + k]);
             await wait(100);
-            if (!input?.visible || !input.panel.visible) continue;
+            // A visible BoxPointer can still be awaiting its first layout.
+            if (!input?.visible || !input.panel.visible || !input.panel.has_allocation()) continue;
             const spot = [input.panel.x, input.panel.y].join(',');
             first ??= spot;
             check(first === spot, 'Candidate panel moved during preedit');
