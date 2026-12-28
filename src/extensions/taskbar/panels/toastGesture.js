@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // Backport of FluentDE notifications.rs. The tray still owns queuing, sound,
 // focus, critical alerts and the lifetime of the notification object.
 import Clutter from 'gi://Clutter';
@@ -12,7 +13,7 @@ import {NotificationDestroyedReason, State, Urgency} from 'resource:///org/gnome
 const pass=Clutter.EVENT_PROPAGATE, stop=Clutter.EVENT_STOP;
 const E=Clutter.EventType;
 const reduced=()=>!St.Settings.get().enable_animations ||
-    St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE;
+    prefersReducedMotion();
 const point=(x,y)=>new Graphene.Point({x,y});
 // FluentDE TaskArrange / FlyoutClose. Only the card translates. Leave the
 // independent GNOME banner bin and its native show/hide transitions alone.

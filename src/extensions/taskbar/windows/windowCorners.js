@@ -6,10 +6,13 @@ import Cogl from 'gi://Cogl';
 import Gio from 'gi://Gio';
 import Meta from 'gi://Meta';
 import St from 'gi://St';
+import GObject from 'gi://GObject';
 import {BrowserSeam} from './browserSeam.js';
 import {fitNewWindow} from './windowPolicy.js';
 
 const name='winbar-window-corners';
+const scaleSignal=GObject.signal_lookup('real-resource-scale-changed',Clutter.Actor)
+    ?'real-resource-scale-changed':'resource-scale-changed';
 const declarations=`
 uniform vec4 wbFrame;
 uniform vec3 wbSize;
@@ -113,7 +116,7 @@ export class WindowCorners {
         on(w,'notify::maximized-horizontally',update);
         on(w,'notify::maximized-vertically',update);
         on(a,'notify::allocation',()=>{if(e.fractional||e.seam)update();});
-        on(a,'real-resource-scale-changed',update);
+        on(a,scaleSignal,update);
         on(a,'stage-views-changed',update);
         on(a,'notify::mapped',update);
         on(w,'position-changed',()=>{if(this.snap.arrows.has(w)||e.fractional)update();});

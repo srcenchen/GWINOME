@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // The two footer popups live inside Start's existing modal grab.
 // Ask GNOME for available session actions and recheck them on activation.
 import AccountsService from 'gi://AccountsService';
@@ -13,7 +14,7 @@ import {move,press,enter,leave} from '../ui/motion.js';
 const mid=K.ActorAlign.CENTER;
 const icon=(icon_name,icon_size=16)=>new St.Icon({icon_name,icon_size,y_align:mid});
 const label=(text,style_class='')=>new St.Label({text,style_class,y_align:mid});
-const reduce=()=>!St.Settings.get().enable_animations||St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE;
+const reduce=()=>!St.Settings.get().enable_animations||prefersReducedMotion();
 const E=K.EventType;
 const button=(child,name,style_class,handler)=>{
     const b=new St.Button({child,accessible_name:name,style_class,reactive:true,can_focus:true,track_hover:true,y_align:mid});

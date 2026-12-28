@@ -36,7 +36,9 @@ public:
                 if (owner.get()==ic) owner.unwatch();
                 return;
             }
-            if (owner.get() == ic || !ic->hasFocus() || instance->inputMethod(ic)!="pinyin") return;
+            if (owner.get() == ic || !ic->hasFocus()) return;
+            const auto method=instance->inputMethod(ic);
+            if (method!="pinyin" && method!="rime") return;
             origin = ic->cursorRect();
             scale = ic->scaleFactor();
             owner = ic->watch();

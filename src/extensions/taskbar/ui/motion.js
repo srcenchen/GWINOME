@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from './accessibility.js';
 // Native Clutter transitions. Only window actors with a live shell animation
 // and the taskbar's own buttons are changed. No per-frame JavaScript timer.
 import {WindowMenus} from '../windows/windowMenu.js';
@@ -13,7 +14,7 @@ export const enter=bez(cues.FlyoutOpen),leave=bez(cues.FlyoutClose),existing=bez
 // Existing consumers can use the original names without keeping a second
 // set of hand-designed curves. Navigation supplies WinUI's own control points.
 export const settle=existing,standard=existing,slide=enter,easeIn=leave;
-const still=()=>!St.Settings.get().enable_animations||St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE;
+const still=()=>!St.Settings.get().enable_animations||prefersReducedMotion();
 const geometry=['rotation-angle-z','width','height','scale-x','scale-y','translation-x','translation-y','x','y'];
 function shape(actor,params,curve){
     for(const prop of geometry){
@@ -123,7 +124,7 @@ export class WindowsMotion {
             const wm=Main.wm;
             if(!params?.duration || !params.onStopped || !actor.meta_window ||
                actor.meta_window.get_window_type()!==Meta.WindowType.NORMAL ||
-               St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE || Main.overview.visible)
+               prefersReducedMotion() || Main.overview.visible)
                 return original.call(actor,params);
             const win=actor.meta_window;
             const options={...params};

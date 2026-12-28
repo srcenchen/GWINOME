@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // Rust owns the work-area subdivisions, picker positions and thumbnail packing.
 // Keep all Meta.Window references and live surfaces in the compositor.
 import Graphene from 'gi://Graphene';
@@ -591,7 +592,7 @@ export class Snap {
     glide(win,target){
         const actor=win.get_compositor_private();
         if(!actor||win.minimized||win.is_maximized()||Main.overview.visible||
-            St.Settings.get().reducedMotion===St.ReducedMotion.REDUCE)return;
+            prefersReducedMotion())return;
         this.queued.get(win)?.();
         const r=win.get_frame_rect(),b=win.get_buffer_rect();
         const earlier=this.gliding.get(actor);

@@ -74,7 +74,7 @@ export class Overflow {
         panel._rightBox.insert_child_at_index(this.button,0);
         panel._rightBox.connectObject('child-added',()=>this.schedule(),this.box);
         this.slot('input','输入法设置','input-keyboard-symbolic',['fcitx5-config-qt']);
-        this.slot('extensions','扩展','application-x-addon-symbolic',['gnome-extensions','prefs','kimpanel@kde.org'],'org.gnome.Shell.Extensions.desktop');
+        this.slot('extensions','扩展','application-x-addon-symbolic',['gnome-extensions','prefs','kimpanel@gwinome.local'],'org.gnome.Shell.Extensions.desktop');
         // Preferences and drag-and-drop share both lists. In particular, a
         // pin change need not change the number of occupied slots.
         this.orderHooks=['tray-pinned','tray-hidden-order'].map(key=>

@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import GdkPixbuf from 'gi://GdkPixbuf';
@@ -14,7 +15,7 @@ import {thumbnail} from './expressPreview.js';
 import {LocalHistory,copyItem,picture} from './clipboard.js';
 
 const K=Clutter,E=K.EventType,C=K.ActorAlign.CENTER,STOP=K.EVENT_STOP,GO=K.EVENT_PROPAGATE;
-const reduced=()=>St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE||!St.Settings.get().enable_animations;
+const reduced=()=>prefersReducedMotion()||!St.Settings.get().enable_animations;
 const pages=['常用','表情符号','GIF','颜文字','符号','剪贴板'],icons=['home','smile','gif','face','symbol','clip'];
 const groups={1:['笑脸和情感','人物和身体','动物和自然','食物和饮料','旅行和地点','活动','物品','符号','旗帜'],
     3:['开心','喜欢','难过','惊讶','生气'],4:['标点','箭头','数学','图形','货币','希腊']};
@@ -212,7 +213,7 @@ export class Express {
         s.root.connect('captured-event',(_a,e)=>this.event(s,e));
         s.grab=Main.pushModal(s.root,{actionMode:Shell.ActionMode.POPUP});
         if(!s.grab){this.close(true);return;}
-        s.input=Main.extensionManager.lookup('kimpanel@kde.org')?.stateObj?.kimpanel?.inputpanel;
+        s.input=Main.extensionManager.lookup('kimpanel@gwinome.local')?.stateObj?.kimpanel?.inputpanel;
         s.input?.attachSearch?.(s.root,s.entry);
         this.tabs(s);
         if(reduced())return;

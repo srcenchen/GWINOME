@@ -1,10 +1,11 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 import K from 'gi://Clutter';
 import St from 'gi://St';
 import {move,enter,leave,existing} from '../ui/motion.js';
 import {startPicture,deckStep} from './startDeck.js';
 
 const E=K.EventType,M=K.ModifierType;
-const reduced=()=>!St.Settings.get().enable_animations||St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE;
+const reduced=()=>!St.Settings.get().enable_animations||prefersReducedMotion();
 const clamp=(n,max)=>Math.max(0,Math.min(n,max));
 function animate(a,params,curve=existing){
     if(reduced()){

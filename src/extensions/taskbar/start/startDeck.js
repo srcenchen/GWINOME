@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // Keep the recommendation list and its focus anchors out of the moving grid.
 // A single clipped actor slides by an exact number of rows; the All apps
 // view keeps native continuous scrolling, including touchpad momentum.
@@ -9,7 +10,7 @@ import Graphene from 'gi://Graphene';
 import {move,existing} from '../ui/motion.js';
 import {pageStep} from '../ui/wheel.js';
 
-const reduced=()=>!St.Settings.get().enable_animations||St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE;
+const reduced=()=>!St.Settings.get().enable_animations||prefersReducedMotion();
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
 const E=K.EventType;
 const row=(props={})=>new St.BoxLayout(props);

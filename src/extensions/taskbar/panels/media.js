@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // The system MPRIS source owns all player connections. Only the Shell needs
 // to know the titles and artwork. Nothing about playback goes into the bar pipe.
 import Clutter from 'gi://Clutter';
@@ -10,7 +11,7 @@ import {move,press,settle,slide,standard,leave} from '../ui/motion.js';
 import {pageStep} from '../ui/wheel.js';
 
 const C=Clutter.ActorAlign.CENTER;
-const reduced=()=>St.Settings.get().reducedMotion===St.ReducedMotion.REDUCE;
+const reduced=()=>prefersReducedMotion();
 const clean=s=>String(s??'').slice(0,1024).replace(/[\x00-\x1f\x7f]/g,' ').trim();
 const text=(name)=>{
     const t=new St.Label({style_class:'wm-'+name});

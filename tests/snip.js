@@ -4,7 +4,6 @@ import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import * as Shot from 'resource:///org/gnome/shell/ui/screenshot.js';
 
 function check(ok, message) {
     if (!ok) throw new Error(message);
@@ -19,9 +18,30 @@ async function test() {
     const app = Main.extensionManager.lookup('taskbar-start@local').stateObj;
     for (let i = 0; i < 100 && (!app.snips?.plans.length || Main.layoutManager._startingUp); i++)
         await wait(100);
+
+    // A valid St.Button can still ignore every click when its mask is zero.
+    const seat = global.stage.context.get_backend().get_default_seat();
+    const mouse = seat.create_virtual_device(Clutter.InputDeviceType.POINTER_DEVICE);
+    mouse.notify_absolute_motion(GLib.get_monotonic_time(), 400, 400);
+    await wait(400);
     Main.overview.hide();
-    await wait(300);
-    Shot.showScreenshotUI();
+    for (let i = 0; i < 60 && Main.overview.visible; i++) await wait(50);
+    await wait(350);
+    const m = Main.layoutManager.primaryMonitor;
+    const start = app.bridge.monitors.get(m.index).nodes.get('start').actor;
+    const [x, y] = start.get_transformed_position();
+    const [w, h] = start.get_transformed_size();
+    mouse.notify_absolute_motion(GLib.get_monotonic_time(), x + w / 2, y + h / 2);
+    await wait(100);
+    for (const state of [Clutter.ButtonState.PRESSED, Clutter.ButtonState.RELEASED]) {
+        mouse.notify_button(GLib.get_monotonic_time(), 1, state);
+        await wait(80);
+    }
+    for (let i = 0; i < 40 && !app._session; i++) await wait(50);
+    check(app._session && app._modal, 'Click failed to open Start');
+    app.close(true);
+    await wait(250);
+    app.snips.actions.activate_action('capture', null);
     for (let i = 0; i < 80 && !app.snips.session; i++) await wait(40);
     const s = app.snips.session;
     check(s, 'Capture not opened');
@@ -30,7 +50,6 @@ async function test() {
         check(glyph.content.get_texture().get_width() >= 2 * glyph.width, 'Low-resolution toolbar icon');
     }
 
-    const seat = global.stage.context.get_backend().get_default_seat();
     const keyboard = seat.create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
     const type = async key => {
         for (const state of [Clutter.KeyState.PRESSED, Clutter.KeyState.RELEASED])
@@ -51,6 +70,31 @@ async function test() {
     drag(100, 120, 750, 320);
     await type(Clutter.KEY_t);
     check(s.editorButtons.has('text') && s.tool === 'text', 'Missing text tool');
+    if (GLib.getenv('GWINOME_PINYIN_TEST') === '1') {
+        drag(180, 180);
+        await wait(120);
+        GLib.spawn_command_line_sync('fcitx5-remote -s pinyin');
+        await wait(220);
+        const input = s.typing.input;
+        let first, samples = 0;
+        for (const k of 'zhongwenshurufa') {
+            await type(Clutter['KEY_' + k]);
+            await wait(100);
+            if (!input?.visible || !input.panel.visible) continue;
+            const spot = [input.panel.x, input.panel.y].join(',');
+            first ??= spot;
+            check(first === spot, 'Candidate panel moved during preedit');
+            samples++;
+        }
+        check(samples >= 10, 'Not enough candidate positions');
+        await type(Clutter.KEY_space);
+        await wait(250);
+        check(/^[\u3400-\u9fff]+$/u.test(s.typing.entry.get_text()) && !input.visible,
+            'Pinyin did not commit or candidates stayed open');
+        await type(Clutter.KEY_Return);
+        console.log('Pinyin candidate test passed');
+        return;
+    }
 
     // Drive Clutter's IM path without depending on a particular installed IME.
     const im = global.stage.context.get_backend().get_input_method();

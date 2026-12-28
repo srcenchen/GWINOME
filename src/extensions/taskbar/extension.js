@@ -151,7 +151,7 @@ export default class TaskbarStart extends Extension {
         Main.wm.allowKeybinding('overlay-key',Shell.ActionMode.NORMAL|Shell.ActionMode.OVERVIEW|Shell.ActionMode.POPUP);
         this._modal=Main.pushModal(layer,{actionMode:Shell.ActionMode.POPUP});
         if(!this._modal){this.close(true);return;}
-        const input=Main.extensionManager.lookup('kimpanel@kde.org')?.stateObj?.kimpanel?.inputpanel;
+        const input=Main.extensionManager.lookup('kimpanel@gwinome.local')?.stateObj?.kimpanel?.inputpanel;
         input?.attachSearch?.(layer,entry);
         session.inputPanel=input;
         session.find.onOpen(search);

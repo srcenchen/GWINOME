@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // Read only the launcher's numeric status. No text, file paths, actions or
 // window control from D-Bus. Each connection owns its own partial updates.
 import Gio from 'gi://Gio';
@@ -8,7 +9,7 @@ import {isNight} from '../look/palette.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {move,enter,leave,existing} from '../ui/motion.js';
 
-const reduced=()=>!St.Settings.get().enable_animations||St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE;
+const reduced=()=>!St.Settings.get().enable_animations||prefersReducedMotion();
 
 // One small, fixed damage region. Never animate the allocation, round the
 // left edge independently or let a previous download clip a running mark.

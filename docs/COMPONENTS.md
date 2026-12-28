@@ -40,7 +40,8 @@
 | [styles](../src/assets/styles/) | GTK 样式、图标与独立的 Firefox 样式 | `--with-gtk` 只安装 GTK 样式与图标 |
 | [launchers](../src/assets/launchers/) | 运行、任务栏设置、任务管理器、截图工具的应用入口 | 默认 |
 | [ding](../src/extensions/ding/) | 修改版 Desktop Icons NG | `--with-desktop` |
-| [kimpanel](../src/extensions/kimpanel/) 与 [winexpress.cpp](../src/native/fcitx5/winexpress.cpp) | 候选框、输入焦点和表情提交 | `--with-fcitx` |
+| [主题资源](../src/assets/themes/) 与 [外观配置](../scripts/themes.py) | 离线图标、光标、GTK 主题及校验回退 | `--with-themes` 或全选 |
+| [kimpanel](../src/extensions/kimpanel/) 与 [Fcitx 模块](../src/native/fcitx5/) | 候选框、拼音定位、预设和表情提交 | `--with-fcitx` |
 
 ### 隐私和数据
 
@@ -63,10 +64,10 @@
 
 | 目录 | 范围和前置条件 |
 | --- | --- |
-| [settings-home](../src/experiments/settings-home/) 与 [settings-motion](../src/experiments/settings-motion/) | 针对 GNOME 控制中心 51.2.1 的主页与导航补丁。需单独准备上游归档、源码树和构建依赖，参阅[图标和源码说明](../src/experiments/settings-home/SOURCES.md) |
+| [settings-home](../src/experiments/settings-home/) 与 [settings-motion](../src/experiments/settings-motion/) | 针对 GNOME 控制中心 51.2.1 和 50.3 的主页与导航补丁。需单独准备上游归档、源码树和构建依赖，参阅[图标和源码说明](../src/experiments/settings-home/SOURCES.md) |
 | [calculator](../src/experiments/calculator/README.md) | Rust 和 GTK 4 计算器前端，构建时另备 CalcManager 源码 |
 | [tabs-live](../src/experiments/tabs-live/)、[gtk3-live](../src/experiments/gtk3-live/)、[gtk4-live](../src/experiments/gtk4-live/) 和 [scroll](../src/experiments/scroll/) | 标签页、滚轮与控件动效，依赖各应用的匹配版本 |
 | [qt](../src/experiments/qt/) 与 [qt-pages](../src/experiments/qt-pages/) | Qt Wayland 窗口装饰和输入法设置窗口样式，涉及 Qt 私有接口 |
 | [browser-progress](../src/experiments/browser-progress/) 和 [indicator](../src/extensions/indicator/) | 浏览器下载进度、AppIndicator 图标适配。需要另外集成启动器或上游扩展 |
 
-独立实验的源码和构建脚本不代表完整的系统部署流程。修改应用前核对上游版本与授权，保留原始设置。
+AI 按[每项适配方向](APPEARANCE.md#独立组件由-ai-逐项适配)自行解决上游版本、用户入口和回退问题。修改应用前核对上游版本与授权，保留原始设置。

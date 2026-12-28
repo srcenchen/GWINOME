@@ -11,13 +11,14 @@ mkdir -m700 -p "$ext/snip-test@local" "$home/run"
 python3 -B - "$ext/taskbar-start@local" <<'PY'
 from pathlib import Path
 import sys
+from scripts import dependencies
 from scripts.install import build_extension
-build_extension('taskbar', Path(sys.argv[1]))
+build_extension('taskbar', Path(sys.argv[1]), compat50=dependencies.check_shell(True) == '50')
 PY
 cp "$CARGO_TARGET_DIR/debug/winbar" "$ext/taskbar-start@local/"
 cp tests/snip.js "$ext/snip-test@local/extension.js"
 cat >"$ext/snip-test@local/metadata.json" <<'JSON'
-{"uuid":"snip-test@local","name":"Snip test","description":"Isolated annotation test","shell-version":["51"]}
+{"uuid":"snip-test@local","name":"Snip test","description":"Isolated annotation test","shell-version":["50","51"]}
 JSON
 
 # The virtual keyboard, clipboard and PNG output belong to the test Shell.

@@ -1,8 +1,10 @@
-"""Layer the settings dashboard on top of the existing 51.2.1 navigation patch."""
+"""Layer the settings dashboard on top of the existing navigation patch."""
 from pathlib import Path
-import json,shutil
+import json,shutil,os
 src=Path(__file__).resolve().parent
-d=Path('gnome-control-center-51.2.1/shell')
+version=os.getenv('GWINOME_CONTROL_CENTER_VERSION','51.2.1')
+if version not in ('50.3','51.2.1'):raise SystemExit('Unknown control center version')
+d=Path('gnome-control-center-'+version)/'shell'
 import tarfile
 with tarfile.open(str(d.parent)+".tar.xz") as archive:
     a=d/"cc-application.c"
@@ -13,6 +15,20 @@ def patch(name,updates):
     p=d/name
     s=p.read_text()
     for a,b in updates:
+        if version=='50.3' and name.endswith('.c'):
+            if a=='struct _CcWindow {':
+                a='struct _CcWindow\n{'
+            elif 'previous_list_view = view;' in a:
+                a='      self->previous_list_view = view;\n      CC_RETURN (TRUE);'
+            elif 'Move focus to the newly loaded panel' in a:
+                a='  /* Don\'t activate the panel list in single panel mode. */'
+                b='  home_external (self, start_id);\n'+a
+            elif 'g_action_map_add_action_entries (G_ACTION_MAP (self), cc_app_actions,' in a:
+                a='  g_action_map_add_action_entries (G_ACTION_MAP (self),\n                                   cc_app_actions,'
+            elif '// Compare keywords' in a:
+                a='    // Compare keywords'
+            else:
+                a=a.removeprefix('  ')
         if s.count(a)!=1:raise SystemExit('Mismatched source '+a)
         s=s.replace(a,b)
     p.write_text(s)
@@ -58,6 +74,28 @@ cc_window_constructed'''),
 ])
 with (d/'cc-window.c').open('a') as f:f.write('\n#include "hub.inc"\n')
 for f in ['hub.inc','hub.h','depth.inc','personal.inc']:shutil.copy2(src/f,d/f)
+if version=='50.3':
+    # 50 puts panels directly into the split view. Keep the dashboard in
+    # its content page and route the panels into a nested navigation view.
+    patch('cc-window.c',[
+        ('    WinHome hub;', '    WinHome hub;\n    AdwNavigationView *navigation;'),
+        ('    adw_navigation_split_view_set_content (self->split_view, ADW_NAVIGATION_PAGE (self->current_panel));',
+         '''  if (self->navigation) {
+      AdwNavigationPage *page = ADW_NAVIGATION_PAGE (self->current_panel);
+      adw_navigation_view_replace (self->navigation, &page, 1);
+  } else {
+      adw_navigation_split_view_set_content (self->split_view, ADW_NAVIGATION_PAGE (self->current_panel));
+  }'''),
+    ])
+    patch('hub.inc',[
+        ('    g_object_ref (self->navigation);\n    adw_navigation_page_set_child (content,NULL);',
+         '''    self->navigation=ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
+    g_object_ref_sink (self->navigation);
+    content=ADW_NAVIGATION_PAGE (adw_navigation_page_new (GTK_WIDGET (self->navigation),_("Settings")));
+    adw_navigation_split_view_set_content (self->split_view,content);
+    adw_navigation_page_set_child (content,NULL);'''),
+        ('cc_window_set_active_panel (self,NULL);','set_active_panel (self,NULL);'),
+    ])
 (d/'hub-style.inc').write_text(json.dumps((src/'home.css').read_text()+'\n'+(src/'personal/style.css').read_text()))
 # Include only validated local icon files. No network access from Settings.
 with (d/'art.inc').open('w') as f:
@@ -120,19 +158,21 @@ cc_personal_search (CcPanelList *self,int page,const char *id,const char *name,c
 
 # Keep the distribution template and native controls intact. The secondary
 # information dialog and the new summary share the same CcAboutPage instance.
-about=d.parent/'panels/system/about/cc-about-page.c'
-with tarfile.open(str(d.parent)+".tar.xz") as archive:
-    about.write_bytes(archive.extractfile(str(about)).read())
-shutil.copy2(src/'about.inc',about.parent/'win-pc.inc')
-patch('../panels/system/about/cc-about-page.c',[
-('    AdwToastOverlay *toast_overlay;', '    AdwToastOverlay *toast_overlay, *native_overlay;\n    CcHostnameEntry *hostname_row;'),
-('    gtk_widget_class_bind_template_child (widget_class, CcAboutPage, toast_overlay);','    gtk_widget_class_bind_template_child (widget_class, CcAboutPage, hostname_row);\n    gtk_widget_class_bind_template_child (widget_class, CcAboutPage, toast_overlay);'),
-('adw_toast_overlay_add_toast (self->toast_overlay,','adw_toast_overlay_add_toast (self->native_overlay,'),
-('CcAboutPage *self = CC_ABOUT_PAGE (user_data);','g_autoptr(CcAboutPage) self = CC_ABOUT_PAGE (user_data);'),
-('get_gnome_shell_version_cb, self);','get_gnome_shell_version_cb, g_object_ref (self));'),
-('    get_gnome_version_string (self);',''),
-('    cc_about_page_setup_overview (self);\n    cc_about_page_setup_virt (self);','    pc_setup (self);'),
-('static void\ncc_about_page_init (CcAboutPage *self)', '#include "win-pc.inc"\nstatic void\ncc_about_page_init (CcAboutPage *self)')])
+# 50 uses a different system details dialog with no toast overlay.
+if version=='51.2.1':
+    about=d.parent/'panels/system/about/cc-about-page.c'
+    with tarfile.open(str(d.parent)+".tar.xz") as archive:
+        about.write_bytes(archive.extractfile(str(about)).read())
+    shutil.copy2(src/'about.inc',about.parent/'win-pc.inc')
+    patch('../panels/system/about/cc-about-page.c',[
+    ('    AdwToastOverlay *toast_overlay;', '    AdwToastOverlay *toast_overlay, *native_overlay;\n    CcHostnameEntry *hostname_row;'),
+    ('    gtk_widget_class_bind_template_child (widget_class, CcAboutPage, toast_overlay);','    gtk_widget_class_bind_template_child (widget_class, CcAboutPage, hostname_row);\n    gtk_widget_class_bind_template_child (widget_class, CcAboutPage, toast_overlay);'),
+    ('adw_toast_overlay_add_toast (self->toast_overlay,','adw_toast_overlay_add_toast (self->native_overlay,'),
+    ('CcAboutPage *self = CC_ABOUT_PAGE (user_data);','g_autoptr(CcAboutPage) self = CC_ABOUT_PAGE (user_data);'),
+    ('get_gnome_shell_version_cb, self);','get_gnome_shell_version_cb, g_object_ref (self));'),
+    ('    get_gnome_version_string (self);',''),
+    ('    cc_about_page_setup_overview (self);\n    cc_about_page_setup_virt (self);','    pc_setup (self);'),
+    ('static void\ncc_about_page_init (CcAboutPage *self)', '#include "win-pc.inc"\nstatic void\ncc_about_page_init (CcAboutPage *self)')])
 
 # Keep the original, compiled mouse template for the native device dialog.
 mouse=d.parent/'panels/mouse/cc-mouse-panel.c'

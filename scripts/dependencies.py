@@ -24,7 +24,7 @@ PACKAGES = {
         'NM': 'libnm', 'AccountsService': 'accountsservice', 'Graphene': 'graphene',
         'Atk': 'at-spi2-core', 'msgfmt': 'gettext', 'Gtk': 'gtk4',
         'Adw': 'libadwaita', 'GnomeDesktop': 'gnome-desktop-4', 'nautilus': 'nautilus',
-        'g++': 'gcc', 'fcitx5': 'fcitx5', 'fcitx-dev': 'fcitx5',
+        'pinyin': 'fcitx5-chinese-addons', 'g++': 'gcc', 'fcitx5': 'fcitx5', 'fcitx-dev': 'fcitx5',
     },
     'apt-get': {
         'cc': 'build-essential', 'pkg-config': 'pkg-config', 'rustc': 'rustc', 'cargo': 'cargo',
@@ -35,7 +35,7 @@ PACKAGES = {
         'Graphene': 'gir1.2-graphene-1.0', 'Atk': 'gir1.2-atk-1.0',
         'msgfmt': 'gettext', 'Gtk': 'gir1.2-gtk-4.0', 'Adw': 'gir1.2-adw-1',
         'GnomeDesktop': 'gir1.2-gnomedesktop-4.0', 'nautilus': 'nautilus',
-        'g++': 'g++', 'fcitx5': 'fcitx5', 'fcitx-dev': 'libfcitx5core-dev fcitx5-modules-dev',
+        'pinyin': 'fcitx5-pinyin', 'g++': 'g++', 'fcitx5': 'fcitx5', 'fcitx-dev': 'libfcitx5core-dev fcitx5-modules-dev',
     },
     'dnf': {
         'cc': 'gcc', 'pkg-config': 'pkgconf-pkg-config', 'rustc': 'rust', 'cargo': 'cargo',
@@ -45,7 +45,7 @@ PACKAGES = {
         'AccountsService': 'accountsservice-libs', 'Graphene': 'graphene', 'Atk': 'atk',
         'msgfmt': 'gettext', 'Gtk': 'gtk4', 'Adw': 'libadwaita',
         'GnomeDesktop': 'gnome-desktop4', 'nautilus': 'nautilus',
-        'g++': 'gcc-c++', 'fcitx5': 'fcitx5', 'fcitx-dev': 'fcitx5-devel',
+        'pinyin': 'fcitx5-chinese-addons', 'g++': 'gcc-c++', 'fcitx5': 'fcitx5', 'fcitx-dev': 'fcitx5-devel',
     },
     'zypper': {
         'cc': 'gcc', 'pkg-config': 'pkgconf-pkg-config', 'rustc': 'rust', 'cargo': 'cargo',
@@ -57,7 +57,7 @@ PACKAGES = {
         'AccountsService': 'typelib-1_0-AccountsService-1_0', 'Graphene': 'typelib-1_0-Graphene-1_0',
         'Atk': 'typelib-1_0-Atk-1_0', 'msgfmt': 'gettext-tools', 'Gtk': 'typelib-1_0-Gtk-4_0',
         'Adw': 'typelib-1_0-Adw-1', 'GnomeDesktop': 'typelib-1_0-GnomeDesktop-4_0',
-        'nautilus': 'nautilus', 'g++': 'gcc-c++', 'fcitx5': 'fcitx5', 'fcitx-dev': 'fcitx5-devel',
+        'nautilus': 'nautilus', 'pinyin': 'fcitx5-chinese-addons', 'g++': 'gcc-c++', 'fcitx5': 'fcitx5', 'fcitx-dev': 'fcitx5-devel',
     },
 }
 
@@ -134,6 +134,8 @@ GI_PROBE = """
 def missing(options):
     tools, libraries, types = requirements(options)
     gaps = {name: key for name, key in tools.items() if not shutil.which(name)}
+    if 'fcitx' in options and not Path('/usr/share/fcitx5/inputmethod/pinyin.conf').is_file():
+        gaps['Fcitx 5 拼音'] = 'pinyin'
     for spec, key in libraries.items():
         if 'pkg-config' in gaps or subprocess.run(['pkg-config', '--exists', spec]).returncode:
             gaps[spec] = key
@@ -147,27 +149,30 @@ def missing(options):
     return gaps
 
 
-def check_shell():
+def check_shell(compat50=False):
     if not shutil.which('gnome-shell'):
         raise ValueError('请先准备 GNOME Shell 51。')
     shell = subprocess.check_output(['gnome-shell', '--version'], text=True).strip()
     print(shell)
     version = re.search(r'\b(\d+)(?:\.\d+)*$', shell)
-    if not version or version[1] != '51':
-        raise ValueError('仅支持 GNOME Shell 51，详见 src/extensions/taskbar/metadata.json')
+    if not version or version[1] not in (('50', '51') if compat50 else ('51',)):
+        raise ValueError('默认支持 GNOME Shell 51。Shell 50.1 可使用 --compat-50 进行兼容安装。')
+    return version[1]
 
 
-def prepare(options, *, auto, preview=False):
+def prepare(options, *, auto, preview=False, compat50=False):
     manager = detect()
     if preview:
         if not manager:
             raise ValueError('该系统请按 docs/INSTALL.md 手动准备依赖。')
         capabilities = {key for group in requirements(options) for key in group.values()}
         print('所选组件的完整依赖命令（仅显示）')
+        if 'fcitx' in options:
+            capabilities.add('pinyin')
         print(shlex.join(command(manager, capabilities | {'svg'})))
         return
 
-    check_shell()
+    shell = check_shell(compat50)
     gaps = missing(options)
     if gaps:
         print('缺少或版本不符的依赖', ', '.join(gaps))
@@ -180,7 +185,7 @@ def prepare(options, *, auto, preview=False):
         if not shutil.which(manager) or not shutil.which('sudo'):
             raise ValueError('找不到 sudo 或对应包管理器，请手动安装上述依赖。')
         subprocess.run(argv, check=True)
-        check_shell()
+        shell = check_shell(compat50)
         gaps = missing(options)
         if gaps:
             raise ValueError('安装后仍缺少或版本不符，请检查软件源和 PATH。' + ', '.join(gaps))
@@ -189,3 +194,4 @@ def prepare(options, *, auto, preview=False):
     print(rust)
     if tuple(map(int, rust.split()[1].split('.')[:2])) < (1, 88):
         raise ValueError('项目使用 let 链，需要 rustc 1.88 或更高版本。请更新当前工具链。')
+    return shell

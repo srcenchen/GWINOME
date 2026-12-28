@@ -1,3 +1,4 @@
+import * as Buttons from '../ui/buttons.js';
 // Only the interactive, unlocked Shell screenshot surface is styled here.
 // The native grab, permissions, snapshot lifetime, clipboard, file storage,
 // notifications and PipeWire recording stay under ScreenshotUI's control.
@@ -450,7 +451,7 @@ class Selection {
                 const title=titles[kinds.indexOf(this.mode)];
                 const mode=action(104,108,null,'截图模式 · '+title+'  Alt + M',()=>this.toggleMenu(),false,null,'snip-mode');
                 caption(mode,this.mode,title,true);
-                mode.button_mask=St.ButtonMask.PRIMARY|St.ButtonMask.SECONDARY;
+                mode.button_mask=Buttons.primary|Buttons.secondary;
                 mode.connect('button-press-event',(_a,e)=>{
                     if(e.get_button()===3){this.toggleMenu();return K.EVENT_STOP;}
                     return K.EVENT_PROPAGATE;
@@ -609,7 +610,7 @@ class Selection {
         const entry=new St.Entry({style_class:'wb-snip-text',can_focus:true,accessible_name:'截图文字',
             text:original?.text??'',style:textStyle(pen)});
         this.layer.insert_child_below(entry,this.bar);
-        const input=Main.extensionManager.lookup('kimpanel@kde.org')?.stateObj?.kimpanel?.inputpanel;
+        const input=Main.extensionManager.lookup('kimpanel@gwinome.local')?.stateObj?.kimpanel?.inputpanel;
         this.typing={entry,index,original,x,y,pen,input};
         this.pen=pen;
         let inkWidth;

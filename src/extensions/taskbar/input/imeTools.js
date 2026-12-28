@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // Windows-style Pinyin toolbar. Fcitx owns all mode state. Never infer a
 // successful switch from a click, or pass user input into the layout process.
 import Clutter from 'gi://Clutter';
@@ -10,7 +11,7 @@ import {move,enter,leave,press} from '../ui/motion.js';
 
 const C=Clutter.ActorAlign.CENTER;
 const scale=()=>St.ThemeContext.get_for_stage(global.stage).scale_factor;
-const panel=()=>Main.extensionManager.lookup('kimpanel@kde.org')?.stateObj?.kimpanel;
+const panel=()=>Main.extensionManager.lookup('kimpanel@gwinome.local')?.stateObj?.kimpanel;
 const properties={width:'fullwidth',punct:'punctuation',script:'chttrans'};
 const stop=Clutter.EVENT_STOP,go=Clutter.EVENT_PROPAGATE;
 const show='ime-toolbar-enabled',pos='ime-toolbar-position';
@@ -249,7 +250,7 @@ export class ImeTools{
         const w=t.get_preferred_width(-1)[1],h=t.get_preferred_height(w)[1];
         t.set_position(Math.round(clamp(x+(b.width-w)/2,a.x+4,a.x+a.width-w-4)),
             Math.round(y-h-7*f>=a.y?y-h-7*f:y+b.height+7*f));
-        if(St.Settings.get().enable_animations&&St.Settings.get().reduced_motion!==St.ReducedMotion.REDUCE){
+        if(St.Settings.get().enable_animations&&!prefersReducedMotion()){
             t.opacity=0;t.ease({opacity:255,duration:83,mode:Clutter.AnimationMode.LINEAR});
         }
     }

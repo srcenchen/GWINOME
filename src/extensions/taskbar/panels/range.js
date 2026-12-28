@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // Keep the native GNOME slider responsible for keyboard access, panning,
 // snapping, wheel input and volume limits. The thumb has no input region.
 import Clutter from 'gi://Clutter';
@@ -22,7 +23,7 @@ export function rangeLane(slider,f){
         // .86 (rest), 1.167 (over) and .71 (down).
         const target=1.2*(dragging ? .71:slider.hover?1.167:.86);
         const st=St.Settings.get();
-        if(immediate||!slider.mapped||!st.enable_animations||st.reduced_motion===St.ReducedMotion.REDUCE){
+        if(immediate||!slider.mapped||!st.enable_animations||prefersReducedMotion()){
             dot.remove_transition('scale-x');dot.remove_transition('scale-y');
             dot.set_scale(target,target);
         }else move(dot,{scale_x:target,scale_y:target,duration:dragging||slider.hover?250:167},enter);

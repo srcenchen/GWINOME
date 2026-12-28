@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // Bound thumbnail size independently of the original image. Keep clipboard
 // pixels out of the shared icon cache and stop GIF paint work on pointer leave.
 import K from 'gi://Clutter';
@@ -55,7 +56,7 @@ export function thumbnail(bytes,gif,w,h,f) {
             if(io.is_cancelled())return;
             halt();
             if(!key.hover){if(still)draw(still);return;}
-            if(!St.Settings.get().enable_animations||St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE)return;
+            if(!St.Settings.get().enable_animations||prefersReducedMotion())return;
             const run=source;
             playing=true;
             GdkPixbuf.PixbufAnimation.new_from_stream_async(Gio.MemoryInputStream.new_from_bytes(bytes),io,(_s,res)=>{

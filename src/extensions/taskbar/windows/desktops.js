@@ -376,7 +376,7 @@ export class DesktopStrip {
         t.box.add_child(entry);
         t.caption.hide();
         if(t.close)t.close.hide();
-        const input=Main.extensionManager.lookup('kimpanel@kde.org')?.stateObj?.kimpanel?.inputpanel;
+        const input=Main.extensionManager.lookup('kimpanel@gwinome.local')?.stateObj?.kimpanel?.inputpanel;
         input?.attachSearch?.(s.root,entry);
         s.edit={entry,t,input};
         entry.clutter_text.set_max_length(80);

@@ -52,7 +52,7 @@ journalctl -b _COMM=gnome-shell --since '10 minutes ago' --no-pager |
 
 | 症状 | 优先检查与下一步 |
 | --- | --- |
-| `--check` 失败 | 对照 [依赖表](INSTALL.md)。找不到类型库时看 GJS 报错中的命名空间。缺少 `.pc` 时核对 GTK、Fcitx 的开发包。Shell 主版本必须是 51。 |
+| `--check` 失败 | 对照 [依赖表](INSTALL.md)。找不到类型库时看 GJS 报错中的命名空间。缺少 `.pc` 时核对 GTK、Fcitx 的开发包。默认要求 Shell 51。Shell 50 的实验流程需 --compat-50，其他版本保持拦截。 |
 | Cargo 构建失败 | 区分下载、编译和链接错误。缓存不完整时不用 `--offline`，保留 `--locked`。内存不足可试 `CARGO_BUILD_JOBS=2`。查看日志里第一处错误。 |
 | 安装提示已有文件、软链接或修改 | 查看列出的具体目标和安装清单。确认 XDG 目录、原始安装方式及用户编辑。先保留用户版本，冲突未解决前不要强制覆盖、手改摘要或删除清单。 |
 | 扩展找不到 | 对比 `gnome-extensions info` 中的路径、UUID 和安装目录，检查用户扩展总开关。首次安装和更新后保存工作并重新登录，Wayland 下锁屏不能刷新模块。 |
@@ -62,7 +62,11 @@ journalctl -b _COMM=gnome-shell --since '10 minutes ago' --no-pager |
 | 快捷面板闪烁或跨屏偏移 | 分别记录主副屏比例和触发位置。检查 [motion.js](../src/extensions/taskbar/ui/motion.js)、[material.js](../src/extensions/taskbar/ui/material.js) 与 [窗口圆角](window-corners.md)。经用户同意，可记录原材质后切到 `solid` 比较，最后恢复原值。 |
 | Chrome 工具栏下偶发一条黑线 | 在空白测试页检查工具栏与网页之间是否有一整行透明像素。透明行在浅色背景上可能看不出来。记录显示与文字缩放比例，对照 [Chromium 557320979](https://issues.chromium.org/issues/557320979)。[兼容处理](../src/extensions/taskbar/windows/browserSeam.js)只在原生 Wayland 的 Chrome、Chromium 普通窗口中按缩放比例启用，跳过全屏。实心黑线或其他应用中的线条应单独排查。 |
 | 截图工具无响应或无法录屏 | 先按 Esc 退出已有选区。核对 [snip.js](../src/extensions/taskbar/capture/snip.js) 与 [snip.rs](../src/native/winbar/src/snip.rs) 版本，检查原生 GNOME 录屏服务、PipeWire 和系统保存策略。 |
-| 桌面图标不显示 | 核对 `ding@rastersoft.com` 的状态，检查 `app/ding.js` 和 `app/winbar-desktop` 的执行权限，并核实桌面目录存在。 |
+| 桌面图标不显示 | 核对 `ding@gwinome.local` 的状态，检查 `app/ding.js` 和 `app/winbar-desktop` 的执行权限，并核实桌面目录存在。 |
+| 开始和截图按钮不响应 | 在隔离会话运行 `bash tests/snip.sh`。核对 St.ButtonMask 数值、弹窗抓取及 org.gtk.Actions 的 capture。50 使用 ONE/TWO/THREE，51 使用 PRIMARY/MIDDLE/SECONDARY。 |
+| 控制中心子页报错或毛玻璃缺失 | 50 的 PopupMenuBase 没有 51 的 open 方法。检查 quickPages.js、减少动效和资源缩放信号的版本分支。检查高对比度、backdrop-source、winbar-acrylic 类、背景层裁剪及 Shell 警告。 |
+| 窗口按钮仍在左侧 | 同时检查 org.gnome.desktop.wm.preferences 的 button-layout 和 GTK 3/4 settings.ini 中的 gtk-decoration-layout。检查是否还有旧主题覆盖。 |
+| 输入候选随拼音漂移 | 按[输入法验收](APPEARANCE.md#输入法验收)核对进程模块及实际扩展 UUID。如果仍在使用上游 Kimpanel，检查是否有待安装更新覆盖定制版。真实拼音测试运行 `bash tests/pinyin.sh`。 |
 | 能选表情但无法直接输入 | 确认 Fcitx 5 及 winexpress 模块已加载，Kimpanel 扩展已启用。检查是否正在预编辑或已经失焦。密码框和敏感输入的保护必须保留。 |
 
 ## 隔离验证

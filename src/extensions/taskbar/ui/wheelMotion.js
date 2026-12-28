@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from './accessibility.js';
 // Only animate native St scrolling containers. A Wayland client, workspace
 // switcher, volume slider or task strip retains its own wheel handling.
 import Clutter from 'gi://Clutter';
@@ -27,7 +28,7 @@ export class WheelMotion {
         }
         if(!view)return false;
         const settings=St.Settings.get();
-        if(!settings.enable_animations||settings.reduced_motion===St.ReducedMotion.REDUCE||
+        if(!settings.enable_animations||prefersReducedMotion()||
             (e.get_state()&blocked)||e.get_scroll_source()!==Clutter.ScrollSource.WHEEL){
             this.end(view);return false;
         }

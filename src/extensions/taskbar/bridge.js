@@ -1,3 +1,4 @@
+import * as Buttons from './ui/buttons.js';
 import {prepareStyle} from './ui/prepareStyle.js';
 import {material} from './ui/material.js';
 import {TaskFace,TaskArtwork} from './bar/taskFace.js';
@@ -564,7 +565,7 @@ export class Bridge {
         }
         if(k!=='task'&&klass==='win-tile')klass+=' win-hover-native';
         const actor=new St.Button({style_class:klass,child,track_hover:true,reactive:true,can_focus:true,
-            accessible_name:name,button_mask:St.ButtonMask.PRIMARY|St.ButtonMask.MIDDLE|St.ButtonMask.SECONDARY});
+            accessible_name:name,button_mask:Buttons.primary|Buttons.middle|Buttons.secondary});
         if(mirrors)actor.connect('captured-event',(_a,e)=>this.mixer.rightClick(e,mirrors));
         if(face)face.bind(actor);
         else if(k!=='desktop')press(actor,pic??child,actor);

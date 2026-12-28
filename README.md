@@ -4,7 +4,7 @@
 
 > 本项目与 Microsoft Windows 无关，由开发者独立维护，未经 Microsoft 授权、赞助或背书。WinUI 3 是界面设计与交互的参考。程序使用 GNOME Shell、GJS、Rust 和 GTK 4 实现，不需要 Windows 或 WinUI 3 运行时。
 
-[推荐用 AI 安装](#推荐用-ai-安装) · [安装与卸载](docs/INSTALL.md) · [动效设计](docs/fluent-motion.md) · [AI 排错指南](docs/AI_TROUBLESHOOTING.md) · [参与贡献](CONTRIBUTING.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[推荐用 AI 安装](#推荐用-ai-安装) · [安装与卸载](docs/INSTALL.md) · [复现参考桌面](docs/APPEARANCE.md) · [动效设计](docs/fluent-motion.md) · [AI 排错指南](docs/AI_TROUBLESHOOTING.md) · [参与贡献](CONTRIBUTING.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 ## 推荐用 AI 安装
 
@@ -12,11 +12,13 @@
 
 ```text
 请为当前桌面账号完整安装 https://github.com/srcenchen/GWINOME，所有组件全选，无需逐项询问。
-先读 AGENTS.md、docs/INSTALL.md 和 docs/COMPONENTS.md，核对发行版、GNOME Shell 51.x 和 Wayland 会话。
+先读 AGENTS.md、docs/INSTALL.md、docs/COMPONENTS.md 和 docs/APPEARANCE.md，核对发行版、GNOME Shell 和 Wayland 会话。
+默认使用 Shell 51，遇到 Shell 50 时在检查、补依赖和安装命令都加 --compat-50，独立验证版本差异。
 请自行检查依赖、处理冲突并用普通用户执行以下命令。
 ./install.sh --check --with-gtk --with-desktop --with-fcitx
 ./install.sh --with-gtk --with-desktop --with-fcitx
-逐项适配、安装和验证可用的独立实验。Explorer 原型不可用，禁止安装，保留系统默认文件管理器。
+以参考桌面为目标，执行 ./install.sh --verify-appearance，核对图标、光标、字体、标题栏、透明效果、输入法定位和各屏缩放。
+请自行逐项适配、安装和验证可用的独立实验，按目标版本修改补丁并测试，记录无法复现的差异。Explorer 原型不可用，禁止安装，保留系统默认文件管理器。
 保留原配置和恢复办法。需要 sudo 时让我在本机终端确认，不要替我注销。
 完成后列出已安装、待重新登录验证和未能安装的项目，说明原因与卸载方法。
 ```
@@ -25,17 +27,17 @@
 
 ## 支持哪些系统
 
-GWINOME 需要 **GNOME Shell 51.x 和 Wayland**。先运行 `gnome-shell --version` 查看桌面版本。发行版决定用哪个包管理器，能否加载扩展取决于 Shell 版本。KDE Plasma、Cinnamon、COSMIC 等其他桌面不能直接加载本扩展。
+GWINOME 默认要求 **GNOME Shell 51.x 和 Wayland**。Shell 50 的实验性兼容流程见[安装教程](docs/INSTALL.md#核对桌面版本)。先运行 `gnome-shell --version` 查看桌面版本。发行版决定用哪个包管理器，能否加载扩展取决于 Shell 版本。KDE Plasma、Cinnamon、COSMIC 等其他桌面不能直接加载本扩展。
 
 | 发行版 | 依赖安装 | 验证情况 |
 | --- | --- | --- |
 | CachyOS | `pacman` | **已实测** · Shell 51.2，隔离 Wayland 会话 |
 | Arch Linux、EndeavourOS、Manjaro | `pacman` | 理论兼容 |
-| Debian、Ubuntu 及其衍生版 | `apt-get` | 理论兼容，需已提供 GNOME 51 的版本 |
+| Debian、Ubuntu 及其衍生版 | `apt-get` | 51 理论兼容，Ubuntu 26.04.1 的 Shell 50.1 已部分验证 |
 | Fedora Workstation | `dnf` | 理论兼容 |
 | openSUSE Tumbleweed | `zypper` | 理论兼容 |
 
-实测覆盖构建、安装、扩展启停、任务栏设置和卸载。其余发行版只验证了识别与安装命令的生成，欢迎反馈实机结果。原子化系统或其他发行版请先[手动准备依赖](docs/INSTALL.md#手动准备依赖)。
+实测覆盖构建、安装、扩展启停、任务栏设置和卸载。Ubuntu 50.1 的范围见安装教程，其他发行版只验证了识别与安装命令的生成，欢迎反馈实机结果。原子化系统或其他发行版请先[手动准备依赖](docs/INSTALL.md#手动准备依赖)。
 
 ## 手动安装（备选）
 
@@ -78,9 +80,10 @@ gnome-extensions info taskbar-start@local
 | 组件 | AI 安装时的处理方式 |
 | --- | --- |
 | 基础组件 | 安装任务栏扩展、Rust 辅助程序和「运行」「任务栏设置」「任务管理器」「截图工具」四个应用入口 |
+| 图标、光标和外观 | `./install.sh --all` 和三项全选均包含 Win11、Mac-Static、adw-gtk3 和右侧窗口按钮，亦可单选 `--with-themes` |
 | GTK 3/4 样式 | 使用 `--with-gtk` 安装窗口按钮、输入框和控件样式 |
 | 桌面图标 | 使用 `--with-desktop` 安装 DING、右键菜单和新建文件功能 |
-| 输入法 | 使用 `--with-fcitx` 安装 Kimpanel 候选面板和 Fcitx 5 表情输入模块 |
+| 输入法 | 使用 `--with-fcitx` 安装 Kimpanel、候选框定位和表情模块，合并拼音、翻页和皮肤预设 |
 | [独立实验](docs/COMPONENTS.md#独立实验) | 由 AI 单独处理设置首页、计算器、应用内动效等项目。Explorer 原型不可用，禁止安装 |
 
 独立实验需要匹配的上游源码或应用版本，实际可用范围因机器而异。AI 会记录未能安装的项目和原因。安装脚本会保护已有同名文件，不会替换系统应用、修改默认文件管理器、重写浏览器配置或安装 Windows 字体和壁纸。

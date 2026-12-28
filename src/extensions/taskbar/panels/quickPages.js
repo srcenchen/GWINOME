@@ -13,6 +13,17 @@ import {quiet} from '../bar/taskCycle.js';
 import {wirelessPage,radioTheme} from '../radio/page.js';
 
 const Proto=PopupMenu.PopupMenuBase.prototype;
+// Shell 50 keeps the state transition in QuickToggleMenu itself. Its native
+// height animation would fight our page slide, so only mirror the state here.
+function setPageOpen(sub,open,opts){
+    const method=open?Proto.open:Proto.close;
+    if(method)return method.call(sub,opts);
+    if(sub.isOpen===open)return false;
+    if(open)sub.actor.show();
+    sub.isOpen=open;
+    sub.emit('open-state-changed',open);
+    return true;
+}
 const C=Clutter.ActorAlign.CENTER;
 const animations=opts=>opts?.animate!==false&&!quiet();
 function patch(obj,method,replacement,undo){
@@ -175,7 +186,7 @@ export function quickPages(menu,f,monitor,restore){
             if(sub.isOpen||sub.isEmpty())return false;
             if(!menu.isOpen||!grid.mapped||grid.height<80*f)return originalOpen.call(sub,opts);
             if(page){
-                if(!Proto.open.call(sub,opts))return false;
+                if(!setPageOpen(sub,true,opts))return false;
                 page.radio?.mount();
                 slide(false,opts);
                 return true;
@@ -186,7 +197,7 @@ export function quickPages(menu,f,monitor,restore){
             }
             rest();
             page=showing=make();
-            if(!Proto.open.call(sub,opts)){finish();return false;}
+            if(!setPageOpen(sub,true,opts)){finish();return false;}
             page.radio?.mount();
             slide(false,opts);
             return true;
@@ -194,7 +205,7 @@ export function quickPages(menu,f,monitor,restore){
         patch(sub,'close',function(opts={}){
             if(!page)return originalClose.call(sub,opts);
             if(!sub.isOpen)return false;
-            if(!Proto.close.call(sub,opts))return false;
+            if(!setPageOpen(sub,false,opts))return false;
             page.radio?.closing();
             if(!menu.isOpen)finish();
             else slide(true,opts);

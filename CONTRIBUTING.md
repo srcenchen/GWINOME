@@ -31,6 +31,8 @@ cargo test --locked --manifest-path src/native/task-manager/Cargo.toml
 
 修改截图工具时运行 `bash tests/snip.sh`。它在隔离的无头 Shell 中验证图标分辨率、文字输入、反复编辑和移动、撤销重做、取消与导出。测试结束后自动清理临时目录。
 
+全选组件或外观变更请运行 `bash tests/appearance.sh`。输入法改动请运行 `bash tests/pinyin.sh`，使用隔离的 Fcitx 和虚拟键盘验证候选定位及提交。两项测试需预先缓存 Cargo 依赖。
+
 | 改动区域 | 至少验证 |
 | --- | --- |
 | 任务栏、窗口和菜单 | 启用、停用、重新启用，检查 Super、Esc、键盘焦点、应用启动及面板恢复 |

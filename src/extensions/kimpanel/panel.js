@@ -17,7 +17,7 @@ const arrange = [point(.55, .55), point(0, 1)];
 
 function useMotion() {
     const {enable_animations, reduced_motion} = St.Settings.get();
-    return enable_animations && reduced_motion !== St.ReducedMotion.REDUCE;
+    return enable_animations && (!St.ReducedMotion || reduced_motion !== St.ReducedMotion.REDUCE);
 }
 
 function createLabel(params) {

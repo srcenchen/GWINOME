@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // GNOME 51 owns the focus grab, dismissal, positioning and interactive moves.
 // Adapt only the standard WM menu of an ordinary application window.
 import Clutter from 'gi://Clutter';
@@ -11,7 +12,7 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 const directory=Gio.File.new_for_uri(import.meta.url).get_parent();
 const context=()=>St.ThemeContext.get_for_stage(global.stage);
-const still=()=>!St.Settings.get().enable_animations||St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE;
+const still=()=>!St.Settings.get().enable_animations||prefersReducedMotion();
 const valid=w=>w?.get_compositor_private()?.get_parent()!=null;
 const shift=Clutter.ModifierType.SHIFT_MASK;
 const commands=[

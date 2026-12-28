@@ -1,3 +1,4 @@
+import {prefersReducedMotion} from '../ui/accessibility.js';
 // Reuse the taskbar's keyboard grab and live thumbnails. The window manager
 // keeps the real active window until the user confirms a choice.
 import K from 'gi://Clutter';
@@ -7,7 +8,7 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {move,settle} from '../ui/motion.js';
 
-export const quiet=()=>!St.Settings.get().enable_animations||St.Settings.get().reduced_motion===St.ReducedMotion.REDUCE;
+export const quiet=()=>!St.Settings.get().enable_animations||prefersReducedMotion();
 // A focus change changes the MRU order in the taskbar model. Keep each
 // preview in its original spot across mouse and keyboard invocations.
 export const orderOf=node=>[...(node?.windows??[])].sort((a,b)=>a-b);
