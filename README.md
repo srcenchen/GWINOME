@@ -8,22 +8,23 @@
 
 ## 推荐用 AI 安装
 
-**AI 安装默认全选，直接复制下面的提示词即可。** 在目标 Linux 桌面上打开能操作本机终端的 AI 助手（如 Codex），由它检查兼容性、补齐依赖、处理冲突并验证各组件。
+目标是复现参考桌面的外观和交互。**安装分两部分。** `./install.sh --all` 安装任务栏、截图、图标、光标、GTK 样式、桌面图标和拼音输入法。设置首页、Qt 标题栏、应用动效等需要 AI 按目标机版本另行构建、部署和验证。字体、壁纸和显示缩放也会影响最终效果，见[参考值与验收表](docs/APPEARANCE.md)。
+
+在目标桌面账号中打开能操作终端的 AI 助手，复制下面的提示词。通过 SSH 安装时，写明目标账号和主机，并让助手先识别正在使用的图形会话。
 
 ```text
-请为当前桌面账号完整安装 https://github.com/srcenchen/GWINOME，所有组件全选，无需逐项询问。
-先读 AGENTS.md、docs/INSTALL.md、docs/COMPONENTS.md 和 docs/APPEARANCE.md，核对发行版、GNOME Shell 和 Wayland 会话。
-默认使用 Shell 51，遇到 Shell 50 时在检查、补依赖和安装命令都加 --compat-50，独立验证版本差异。
-请自行检查依赖、处理冲突并用普通用户执行以下命令。
-./install.sh --check --with-gtk --with-desktop --with-fcitx
-./install.sh --with-gtk --with-desktop --with-fcitx
-以参考桌面为目标，执行 ./install.sh --verify-appearance，核对图标、光标、字体、标题栏、透明效果、输入法定位和各屏缩放。
-请自行逐项适配、安装和验证可用的独立实验，按目标版本修改补丁并测试，记录无法复现的差异。Explorer 原型不可用，禁止安装，保留系统默认文件管理器。
-保留原配置和恢复办法。需要 sudo 时让我在本机终端确认，不要替我注销。
-完成后列出已安装、待重新登录验证和未能安装的项目，说明原因与卸载方法。
+请为目标桌面账号全选安装 https://github.com/srcenchen/GWINOME，按参考桌面复现外观与交互。
+先读 AGENTS.md、docs/INSTALL.md 的 AI 全选流程和 docs/APPEARANCE.md。
+使用最新 origin/main，记录提交号。已有源码先查分支、未提交改动和安装清单，不覆盖旧工作区。
+核对目标账号、Wayland 会话及软件版本。检查、补依赖、安装均用 --with-gtk --with-desktop --with-fcitx，Shell 50 加 --compat-50。
+保留原配置和回退办法。请自行处理依赖和冲突，不要为绕过错误减少组件或关闭版本检查。
+按 docs/COMPONENTS.md 逐项适配可用的独立组件，尤其是设置主页、Qt 5/6 标题栏、应用和浏览器入口。
+禁止安装 Explorer 原型，保留默认文件管理器。应用显示名不加项目名前缀。不要替我注销。
+先验证安装文件，再在新登录会话按验收表实测点击、悬停、截图、窗口按钮和拼音定位。
+交付时列出已实测、待重新登录、受阻和有差异的项目，附证据、备份位置和回退方法。
 ```
 
-安装完成后，保存工作并自行注销。重新登录后，把[验证提示词](docs/INSTALL.md#重新登录后让-ai-验证)发给助手，让它继续启用扩展、检查运行状态并排错。
+保存工作并自行注销。重新登录后，使用[继续验证提示词](docs/INSTALL.md#重新登录后让-ai-验证)。**请以新会话中的实际效果为准。** 旧会话可能继续运行缓存的代码，即使文件已经更新、扩展显示 `ACTIVE`。
 
 ## 支持哪些系统
 
@@ -41,7 +42,7 @@ GWINOME 默认要求 **GNOME Shell 51.x 和 Wayland**。Shell 50 的实验性兼
 
 ## 手动安装（备选）
 
-在 GNOME 桌面中用普通用户运行。首次安装需要 Bash、Python 3.10+ 和网络。脚本先检查环境，缺包时会显示对应命令，只有包管理器会请求 `sudo` 权限。**请勿运行 `sudo ./install.sh`。**
+在 GNOME 桌面中用普通用户运行。首次安装需要 Bash、Python 3.10+ 和网络。脚本先检查环境，缺包时会显示对应命令，只有包管理器会请求 `sudo` 权限。**请勿运行 `sudo ./install.sh`。** 下例是 Shell 51 的基础安装。完整复现请按[AI 全选安装流程](docs/INSTALL.md#ai-全选安装流程)执行。
 
 ```bash
 git clone https://github.com/srcenchen/GWINOME.git
@@ -75,7 +76,7 @@ gnome-extensions info taskbar-start@local
 
 ## 安装范围
 
-**AI 安装会处理下表所有项目。** 手动运行 `./install.sh` 时，首次安装只包含基础组件，可自行追加参数。
+**AI 全选需逐项处理下表。** 手动运行 `./install.sh` 时，首次安装只包含基础组件，可自行追加参数。
 
 | 组件 | AI 安装时的处理方式 |
 | --- | --- |

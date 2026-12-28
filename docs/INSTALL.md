@@ -8,35 +8,114 @@ GWINOME 是基于 WinUI 3 设计语言的 GNOME 桌面美化学习项目，与 M
 
 ### AI 全选安装流程
 
-1. **核对环境。** 检查发行版、GNOME Shell 版本、Wayland 会话、已启用的扩展和[目标文件](#文件位置与升级)。记录现有主题、输入法和面板状态。桌面环境不兼容时说明原因，保留版本检查。
-2. **一次安装全部脚本组件。** 以普通用户执行下面两条命令。第一条只检查环境，若仅缺系统依赖，继续用第二条补齐。遇到同名文件时，先辨别来源并备份，保留可恢复的原件，解决冲突后用相同参数重试。不要悄悄去掉选项。遇到 Shell 50 时在检查、补依赖与安装命令都加 `--compat-50`。
+按顺序完成下面五步。**脚本全选只覆盖[脚本组件](#选装组件)。** 要复现参考桌面，还要安装匹配本机的独立组件，并在新会话中验证。用户指定分支、提交或安装范围时以其要求为准。仅升级已有安装见[文件位置与升级](#文件位置与升级)。
+
+#### 1. 找准目标账号和图形会话
+
+在目标机用桌面账号运行。记录发行版、Shell 和控制中心各自的版本、显示器缩放、已启用的扩展和原有输入法。以下示例使用 Bash。
 
 ```bash
-./install.sh --check --with-gtk --with-desktop --with-fcitx
-./install.sh --with-gtk --with-desktop --with-fcitx
+id -un
+grep -E '^(ID|VERSION_ID)=' /etc/os-release
+gnome-shell --version
+/usr/bin/gnome-control-center --version
+loginctl list-sessions
 ```
 
-3. **单独部署实验组件。** 按[参考桌面与适配方向](APPEARANCE.md)逐项核对[源码导览中的独立实验](COMPONENTS.md#独立实验)，包括设置首页、计算器和应用内动效。**Explorer 原型不可用，禁止安装。** 跳过该原型，不注册桌面入口或更改默认文件管理器。由助手准备匹配版本的上游源码和构建依赖，优先安装到用户目录，保留系统原版。逐项记录部署路径、原配置备份、验证结果和撤销方法。这些变更不在脚本的安装清单里。
-4. **汇报结果。** 遇到版本不匹配、上游资源缺失或无法安全解决的冲突时，保留原有环境并继续其他独立项目。列出已完成、待登录验证、未完成的组件及具体原因。仅编译成功的项目仍需部署和验证。
-
-需要提权时请在本机终端核对包管理器的变更并输入密码，切勿将密码发到聊天中。若助手无法操作交互式终端，第一条命令由你在仓库目录运行，第二条由助手接着执行。
+SSH 终端的 `XDG_SESSION_TYPE` 可能是 `tty` 或空值。用 `loginctl show-session 会话号 -p Name -p Type -p Class -p Active -p Remote` 找到目标用户本地正在使用的 Wayland 会话。确认账号一致后，在使用 systemd 用户总线的系统上可按下面的方法连接。自定义 XDG 路径须与桌面一致。
 
 ```bash
-./install.sh --deps-only --with-gtk --with-desktop --with-fcitx
-./install.sh --skip-deps --with-gtk --with-desktop --with-fcitx
+export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+test -S "$XDG_RUNTIME_DIR/bus" && export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+gnome-extensions list --enabled
+systemctl --user show-environment | grep -E '^(WAYLAND_DISPLAY|XDG_(CONFIG|DATA|STATE)_HOME)='
 ```
+
+用 `xdg-user-dir DESKTOP` 核对桌面目录是否存在。按目标语言和 XDG 配置处理，不能假定目录一定叫 Desktop。若用户已禁用桌面目录，不要擅自把主目录作为桌面。
+
+连接不上或存在多个图形会话时，先核实目标。不要硬编码 UID、显示器编号或 `wayland-0`，不要把 SSH 终端设成 Wayland 就当桌面已就绪。无图形会话时可先构建和隔离测试，暂缓依赖真实会话的操作。
+
+#### 2. 确认要安装的代码，备份旧状态
+
+首次安装按[获取源码](#手动获取源码并安装)克隆仓库，先不要运行基础安装。已有 Git 工作区时，在源码根目录核对以下内容。
+
+```bash
+git remote get-url origin
+git status --short --branch
+git fetch origin main
+git log -1 --oneline HEAD
+git log -1 --oneline origin/main
+git worktree list
+```
+
+- 默认使用官方仓库最新的 `origin/main`。工作区干净且位于未分叉的 `main` 时可执行 `git merge --ff-only origin/main`。存在本地改动、旧适配补丁或其他开发分支时，选一个未占用的目录，例如 `git worktree add --detach ../GWINOME-install origin/main`，进入新目录再构建。保留旧目录，核对仍需移植的修改，不用强制重置或覆盖旧源码。
+- 记录实际构建目录和 `git rev-parse HEAD`。若目标是复现尚未合并的参考机版本，要取得对应提交或完整源码。归档安装记录来源和摘要。不能仅凭目录名、扩展版本号或另一个分支的提交时间判断版本。
+- 按[路径表](#文件位置与升级)检查旧清单、软链接和同名文件。把会修改的原件、链接、入口、相关偏好原值和启用状态备份到仓库外的用户私有目录。记录原本不存在的项目。禁止清空 GTK、浏览器、输入法或扩展目录。未解决的冲突要列出，不能改清单摘要或偷偷省掉选项。
+
+#### 3. 安装全部脚本组件
+
+在同一个 Bash 终端内复用参数。以下命令仅在检测到 Shell 50 时追加兼容参数。其他不支持的主版本由安装脚本拦截，见[版本范围](#核对桌面版本)。
+
+```bash
+opts=(--with-gtk --with-desktop --with-fcitx)
+if [[ $(LC_ALL=C gnome-shell --version) =~ [[:space:]]50(\.|$) ]]; then
+    opts+=(--compat-50)
+fi
+./install.sh --check "${opts[@]}"
+```
+
+`--check` 不会安装依赖，也不会验证所有目标路径是否冲突。仅缺依赖时，先执行下面两条命令，复查通过后再安装。需要提权时由用户在目标机的包管理器提示中确认。整个安装脚本、构建和卸载均用普通用户运行。
+
+```bash
+./install.sh --deps-only "${opts[@]}"
+./install.sh --check "${opts[@]}"
+```
+
+```bash
+./install.sh --skip-deps "${opts[@]}"
+./install.sh --verify-appearance
+```
+
+依赖已齐可跳过补包。离线时将 `--skip-deps` 换成 `--offline`，提前缓存两个 Rust 工程的依赖。`--verify-appearance` 不带组件参数。逐行查看输出中的参考值差异，不能只看退出码。若遇到错误，按[排错指南](AI_TROUBLESHOOTING.md)解决后保留原参数重试。
+
+#### 4. 核对部署文件并完成独立适配
+
+在**刚刚构建的目录**里对照安装文件。下例抽查容易被旧副本覆盖的 JS 和本次编译的辅助程序。`cmp` 成功时没有输出。安装副本的 metadata 和编译后的 schema 可因兼容模式及全选预设与源码不同。
+
+```bash
+(
+    set -eu
+    ext="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/taskbar-start@local"
+    for file in extension.js ui/material.js windows/windowCorners.js radio/source.js capture/snip.js; do
+        cmp "src/extensions/taskbar/$file" "$ext/$file"
+    done
+    cmp "${CARGO_TARGET_DIR:-$PWD/target}/release/winbar" "$ext/winbar"
+    test -s "$ext/schemas/gschemas.compiled"
+)
+```
+
+按[独立实验清单](COMPONENTS.md#独立实验)逐项实施[适配步骤](APPEARANCE.md#独立组件由-ai-逐项适配)。优先核对设置主页、Qt 5/6 标题栏、应用及浏览器入口。先在隔离环境验证，再部署到用户目录并检查实际启动路径。保留系统原版、应用 ID 和默认文件管理器。**Explorer 原型不可用，禁止安装。** 不使用已移除的 Dolphin 集成或旧部署脚本。
+
+每个独立组件记录版本、入口、依赖、目标文件、备份和撤销办法。无法匹配时说明具体阻碍，继续其他项目。不要把编译目录、临时路径、私有工具链的 PATH 或 LD_LIBRARY_PATH 写到全局登录环境。
+
+#### 5. 重新登录并验收
+
+先说明哪些文件已写入、哪些只做了隔离测试。保存工作后由用户自行注销并重新登录。**锁屏、重新打开终端、单独重启 winbar 或反复开关扩展均无法保证刷新已缓存的 JS 模块。** 不要强杀 Shell、强制注销或重启电脑。暂时不能注销时，明确标记待验证项和临时降级设置，留下恢复步骤。
+
+在新会话中[启用并验证](#启用与验证)，逐项执行[参考桌面验收表](APPEARANCE.md#逐项验收)，填写[交付记录](APPEARANCE.md#交付和回退)。SSH 连接若跨越注销，重新核对图形会话与总线。
 
 ### 重新登录后让 AI 验证
 
-保存工作并自行注销。重新登录后，把下面这段话发给助手。
+重新登录后，把下面这段话发给助手。
 
 ```text
-我已重新登录，请继续验证 GWINOME 的全选安装。
-核对安装清单和已有面板扩展，依次启用本次安装的 DING、Kimpanel 和任务栏。
-执行 ./install.sh --verify-appearance，根据 docs/APPEARANCE.md 自行适配字体和缩放。
-逐个检查扩展是否 ACTIVE、winbar 是否运行，并验证 GTK 样式、桌面图标、Fcitx 5 和各项独立实验。
-遇到异常请按 docs/AI_TROUBLESHOOTING.md 自行排查，保留原输入法和个人配置。
-请汇总验证结果，列明还需我实际操作才能确认的功能，并提供各组件的回退办法。
+我已重新登录，请继续上次的 GWINOME 全选安装验收。
+先核对目标会话、上次构建目录、提交号、安装清单和独立组件记录，确认实际加载的是新版。
+按 docs/INSTALL.md 启用本次安装的扩展，执行 ./install.sh --verify-appearance 并解释差异。
+逐行执行 docs/APPEARANCE.md 的验收表。实测开始按钮、控制中心小箭头、单个网络、三处模糊和悬停残影。
+分别测试两个截图快捷键与应用入口，检查拼音候选、GTK 和 Qt 标题栏、设置主页和现有浏览器入口。
+如果出现问题，请自行排查、针对目标版本适配并复测。不要把降级、预览窗口或只有 ACTIVE 当作通过。
+列出实机通过、仅隔离验证、待验证、受阻和与参考机有差异的项目，附证据及回退办法。
 ```
 
 ## 核对桌面版本
@@ -183,7 +262,7 @@ Fedora Silverblue 等 OSTree 系统、NixOS、Gentoo 和无法识别的发行版
 
 ## 启用与验证
 
-先用 `gnome-extensions list --enabled` 记录已有扩展，停用 Dash to Panel 等同类面板扩展。保存工作，**注销并重新登录**。锁屏无法让 Shell 重新发现扩展。已使用上游 ding@rastersoft.com 或 kimpanel@kde.org 时先停用它们，避免两份扩展接管相同界面。旧安装仅在清单匹配时迁移。只执行安装完成时列出的启用命令。两项可选扩展在主扩展之前启用。
+先用 `gnome-extensions list --enabled` 记录已有扩展。核对面板、Dock、开始菜单、模糊、快捷键与输入法冲突，只停用确实重复接管的项目，记录原状态和恢复办法。保存工作，**注销并重新登录**。锁屏无法让 Shell 重新发现扩展。已使用上游 ding@rastersoft.com 或 kimpanel@kde.org 时先停用它们，避免两份扩展接管相同界面。旧安装仅在清单匹配时迁移。只执行安装完成时列出的启用命令。两项可选扩展在主扩展之前启用。
 
 ```bash
 # 只在安装了 --with-desktop 时执行
@@ -218,7 +297,9 @@ gnome-extensions info taskbar-start@local
 | `~/.local/lib/fcitx5/` 和 `~/.local/share/fcitx5/{addon,themes}/` | winexpress、pinyinanchor 及备用皮肤 |
 | `~/.config/fcitx5/` 和 `~/.config/environment.d/99-gwinome-fcitx5.conf` | 逐键配置和用户模块路径 |
 
-升级时，停用已安装的扩展，更新源码，再运行 `./install.sh`。脚本沿用上次选装项。注销并重新登录后再启用。要减少选装项，先卸载，再按所需组合安装。
+仅升级时先按[全选流程前两步](#ai-全选安装流程)确认源码、安装账号和清单，备份旧安装。脚本会沿用已有组件。Shell 51 用 `./install.sh --check` 和 `./install.sh`，Shell 50 用 `./install.sh --check --compat-50` 和 `./install.sh --compat-50`。要从基础安装扩展到完整桌面，使用全选参数并补做独立适配。要减少选装项，先按原范围卸载，再按所需组合安装。
+
+更新后保存工作、注销并重新登录，检查扩展路径和实际交互。重新验证上次改过的用户入口、插件和补丁，尤其是升级过 Qt 或控制中心的机器。安装清单里的 version 是清单格式号，不能据此推断源码提交。
 
 遇到“已存在”或“安装后被修改”时，请先确认文件来源。保留原文件可改用独立账号，或略过相关可选组件。确需替换时，先将提示中的具体文件或目录移到项目外安全位置，保存好备份后再重试。不要直接删除整个 GTK 配置或扩展目录。旧版手工部署有独立的备份与恢复机制，本脚本不会接管它。
 

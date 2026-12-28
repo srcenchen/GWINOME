@@ -67,7 +67,7 @@
 | [settings-home](../src/experiments/settings-home/) 与 [settings-motion](../src/experiments/settings-motion/) | 针对 GNOME 控制中心 51.2.1 和 50.3 的主页与导航补丁。需单独准备上游归档、源码树和构建依赖，参阅[图标和源码说明](../src/experiments/settings-home/SOURCES.md) |
 | [calculator](../src/experiments/calculator/README.md) | Rust 和 GTK 4 计算器前端，构建时另备 CalcManager 源码 |
 | [tabs-live](../src/experiments/tabs-live/)、[gtk3-live](../src/experiments/gtk3-live/)、[gtk4-live](../src/experiments/gtk4-live/) 和 [scroll](../src/experiments/scroll/) | 标签页、滚轮与控件动效，依赖各应用的匹配版本 |
-| [qt](../src/experiments/qt/) 与 [qt-pages](../src/experiments/qt-pages/) | Qt Wayland 窗口装饰和输入法设置窗口样式，涉及 Qt 私有接口 |
+| [Qt 5/6 标题栏适配](../src/experiments/qt/README.md) 与 [qt-pages](../src/experiments/qt-pages/) | Qt Wayland 窗口装饰和输入法设置窗口样式，涉及 Qt 私有接口 |
 | [browser-progress](../src/experiments/browser-progress/) 和 [indicator](../src/extensions/indicator/) | 浏览器下载进度、AppIndicator 图标适配。需要另外集成启动器或上游扩展 |
 
 AI 按[每项适配方向](APPEARANCE.md#独立组件由-ai-逐项适配)自行解决上游版本、用户入口和回退问题。修改应用前核对上游版本与授权，保留原始设置。
