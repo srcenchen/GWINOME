@@ -1,0 +1,157 @@
+/*
+ *SPDX-FileCopyrightText: 2018 Sergio Costas Rodriguez <rastersoft@gmail.com>
+ *
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+.file-label, label.file-label:backdrop {
+    text-shadow: 0px 0px 3px black;
+    color: white;
+}
+
+.file-label-dark, label.file-label-dark:backdrop {
+    text-shadow: 0px 0px 3px white;
+    color: black;
+}
+
+.nodropborder:drop(active) {
+    box-shadow: none;
+}
+
+.not-found {
+    color: rgb(255, 0, 0);
+}
+
+/* Must put some alpha, never zero, to ensure that Gtk4 doesn't
+   ignore a "fully empty and transparent window" */
+window.desktopwindow {
+    background-color: rgba(0, 0, 0, 0.005);
+}
+
+window.testwindow {
+    background-color: rgba(0, 0, 0, 1);
+}
+
+/* Light desktop. Keep the window backing transparent for the actual wallpaper. */
+window.desktopwindow .file-item {
+    padding: 0 1px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+}
+window.desktopwindow .file-item .icon-item { padding: 2px 2px 1px; }
+window.desktopwindow .file-label, window.desktopwindow .file-label-dark {
+    font-size: 12px;
+    font-weight: 400;
+}
+window.desktopwindow .file-label {
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,.92), 0 0 3px rgba(0,0,0,.72);
+}
+window.desktopwindow .file-item-hover { background-color: rgba(255,255,255,.12); border-color: rgba(255,255,255,.13); }
+window.desktopwindow .desktop-icons-selected, window.desktopwindow .desktop-icons-selected-keyboard {
+    background-color: rgba(240,247,255,.24);
+    border-color: rgba(255,255,255,.21);
+}
+window.desktopwindow .desktop-icons-selected.file-item-hover,
+window.desktopwindow .desktop-icons-selected-keyboard.file-item-hover { background-color: rgba(240,247,255,.33); }
+window.desktopwindow .desktop-icons-selected-keyboard:not(:backdrop) { border-color: white; border-style: dotted; }
+@media (prefers-reduced-motion: no-preference) {
+    window.desktopwindow .file-item {
+        transition: background-color 125ms cubic-bezier(.1,.9,.2,1), border-color 100ms ease-out;
+    }
+    window.desktopwindow .file-item .icon-item { transition: transform 145ms cubic-bezier(.1,.9,.2,1); }
+    window.desktopwindow .file-item:active .icon-item { transform: scale(.955); transition-duration: 75ms; }
+}
+@media (prefers-contrast: more) {
+    window.desktopwindow .file-item-hover { border-color: white; }
+    window.desktopwindow .desktop-icons-selected, window.desktopwindow .desktop-icons-selected-keyboard {
+        background-color: #004a88;
+        border-color: white;
+    }
+    window.desktopwindow .file-item .file-label-dark { color: white; text-shadow: 0 1px 2px black; }
+}
+
+label.desk-drag-count {
+    border: 1px solid white;
+    border-radius: 12px;
+    min-width: 16px;
+    min-height: 20px;
+    padding: 0 2px;
+    background-color: #0067c0;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+popover.desktopmenu > contents, popover.fileitemmenu > contents,
+popover.desktopmenu popover > contents, popover.fileitemmenu popover > contents {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.105);
+    padding: 4px;
+    border-radius: 9px;
+    box-shadow: 0 4px 13px rgba(0,0,0,.13), 0 1px 3px rgba(0,0,0,.07);
+    color: #1b1b1b;
+}
+popover.desktopmenu modelbutton, popover.fileitemmenu modelbutton {
+    font-size: 14px;
+    font-weight: 400;
+    color: #1c1c1c;
+    margin: 0;
+    min-height: 32px;
+    min-width: 214px;
+    padding: 0 11px;
+    border-radius: 4px;
+    transition: background-color 100ms cubic-bezier(.2,.8,.2,1);
+}
+popover.desktopmenu modelbutton:hover, popover.fileitemmenu modelbutton:hover,
+.desk-commands > button:hover { background: #f1f2f3; }
+popover.desktopmenu modelbutton:active, popover.fileitemmenu modelbutton:active,
+.desk-commands > button:active { background: #e9eaeb; }
+popover.desktopmenu modelbutton:disabled, popover.fileitemmenu modelbutton:disabled {color:#929292;}
+popover.desktopmenu modelbutton image, popover.fileitemmenu modelbutton image {margin-right:10px; -gtk-icon-size:16px;}
+popover.desktopmenu separator, popover.fileitemmenu separator {margin:4px 0; min-height:1px; background:#e9e9e9;}
+popover.desktopmenu accelerator, popover.fileitemmenu accelerator {font-size:12px;color:#686868;}
+.desk-commands {margin:1px 5px;}
+.desk-commands > button {border-radius:5px;min-width:31px;min-height:34px;padding:0;transition:background-color 105ms ease-out;}
+.desk-commands > button image {transition: transform 180ms cubic-bezier(.1,.9,.2,1);}
+.desk-commands > button:active image {transform:scale(.88);transition-duration:80ms;}
+@keyframes desk-menu-enter {
+    from {opacity:.28; transform:translateY(-7px);}
+    to {opacity:1; transform:translateY(0);}
+}
+@keyframes desk-submenu-enter {
+    from {opacity:.36; transform:translateX(-6px);}
+    to {opacity:1; transform:translateX(0);}
+}
+@media (prefers-reduced-motion: no-preference) {
+    popover.desktopmenu > contents, popover.fileitemmenu > contents {
+        animation:desk-menu-enter 165ms cubic-bezier(.12,.72,.18,1);
+    }
+    popover.desktopmenu popover > contents, popover.fileitemmenu popover > contents {
+        animation:desk-submenu-enter 132ms cubic-bezier(.12,.72,.18,1);
+    }
+}
+popover.desk-rename > contents {
+    background: white;
+    padding: 0;
+    border: 1px solid rgba(0,0,0,.15);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.12);
+}
+popover.desk-rename entry, popover.desk-rename entry:focus-within {
+    min-height: 23px;
+    padding: 0 4px;
+    background: white;
+    color: #191919;
+    border-radius: 4px;
+    font-size: 12px;
+    box-shadow: inset 0 -2px 0 #0067c0;
+}
+popover.desk-rename entry.error:focus-within {box-shadow:inset 0 -2px 0 #bb2319;}
+popover.desk-rename entry selection {background:#0067c0;color:white;}
+
+window.desktopwindow.desktop-no-motion *,
+window.desktopwindow.desktop-no-motion .file-item .icon-item {
+    transition: none;
+    animation: none;
+}
+window.desktopwindow.desktop-no-motion .file-item:active .icon-item { transform: none; }

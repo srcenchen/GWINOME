@@ -1,0 +1,17 @@
+[package]
+name = "personal"
+version = "1.0.0"
+publish = false
+license = "GPL-2.0-or-later"
+edition = "2024"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+gtk4 = "0.10.3"
+
+[profile.release]
+opt-level = "s"
+codegen-units = 8
+panic = "abort"

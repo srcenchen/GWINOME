@@ -1,0 +1,593 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2024-04-06 20:47+0300\n"
+"Last-Translator: Yevhen Popok <xalt7x.service@gmail.com>\n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : "
+"n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Poedit 3.4.2\n"
+
+msgid ""
+"\n"
+"<b>Enable option, \"Allow Executing File as a Program\"</b>"
+msgstr ""
+"\n"
+"<b>Увімкніть опцію \"Виконання файлу як програми\"</b>"
+
+msgid ""
+"\n"
+"<b>Set Permissions, in \"Others Access\", \"Read Only\" or \"None\"</b>"
+msgstr ""
+"\n"
+"<b>Змініть Права доступу в \"Інші, Доступ\" на \"Лише читання\" або "
+"\"Немає\"</b>"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "Дія при запуску програми зі стільниці"
+
+msgid "Add an emblem to allow to identify soft links."
+msgstr "Додавати емблеми для визначення мʼяких посилань."
+
+msgid "Add an emblem to links"
+msgstr "Додавати емблеми до посилань"
+
+msgid "Add an emblem to soft links"
+msgstr "Додати емблему до мʼяких посилань"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "Додавати нові диски з протилежної сторони екрана"
+
+msgid "Allow Launching"
+msgstr "Дозволяти запуск"
+
+msgid "Always"
+msgstr "Завжди"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr ""
+"Завжди зберігати вирівнювання піктограм за їх останнім порядком вирівнювання"
+
+msgid "Always keep Icons Stacked, Similar types are grouped"
+msgstr "Завжди тримати піктограми в Стосі, подібні за типом - групувати"
+
+msgid "An Array of strings types, Don't Stack these types of files"
+msgstr "Масив рядкових значень, не додавати до Стосу такі типи файлів"
+
+msgid "Archive name"
+msgstr "Назва архіву"
+
+msgid "Arrange By..."
+msgstr "Вирівняти за..."
+
+msgid "Arrange Icons"
+msgstr "Вирівняти піктограми"
+
+msgid "Arrange Order"
+msgstr "Порядок вирівнювання"
+
+msgid "Ask what to do"
+msgstr "Запитати, що робити"
+
+msgid "AutoAr is not installed"
+msgstr "AutoAr не встановлено"
+
+msgid "Bottom-left corner"
+msgstr "Нижній лівий кут"
+
+msgid "Bottom-right corner"
+msgstr "Нижній правий кут"
+
+msgid "Broken Desktop File"
+msgstr "Пошкоджений файл запуску"
+
+msgid "Broken Link"
+msgstr "Пошкоджене посилання"
+
+msgid "Can not email a Directory"
+msgstr "Неможливо надіслати теку електронною поштою"
+
+msgid "Can not open this File because it is a Broken Symlink"
+msgstr "Неможливо відкрити файл, оскільки це пошкоджене символічне посилання"
+
+msgid "Can't open the file"
+msgstr "Не вдалося відкрити файл"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Cancelled compression"
+msgstr "Стиснення скасовано"
+
+msgid "Change Background…"
+msgstr "Змінити тло…"
+
+msgid "Clear Current Selection before New Search"
+msgstr "Очистити поточний вибір перед новим пошуком"
+
+msgid "Click type for open files"
+msgstr "Вид клацання, щоб відкривати файли"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Command not found"
+msgstr "Команду не знайдено"
+
+msgid "Common Properties"
+msgstr "Спільні властивості"
+
+msgid "Compatible with all operating systems."
+msgstr "Сумісно з усіма операційними системами."
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "Стиснути {0} файл"
+msgstr[1] "Стиснути {0} файли"
+msgstr[2] "Стиснути {0} файлів"
+msgstr[3] "Стиснути {0} файл"
+
+msgid "Compress {0} folder"
+msgid_plural "Compress {0} folders"
+msgstr[0] "Стиснути {0} теку"
+msgstr[1] "Стиснути {0} теки"
+msgstr[2] "Стиснути {0} тек"
+msgstr[3] "Стиснути {0} теку"
+
+msgid "Compressing files"
+msgstr "Стиснення файлів"
+
+msgid "Compression completed"
+msgstr "Стиснення завершено"
+
+msgid "Copy"
+msgstr "Копіювати"
+
+msgid "Could not apply discrete GPU environment"
+msgstr "Не вдалося застосувати середовище дискретної графічної плати"
+
+msgid "Could not find discrete GPU data"
+msgstr "Не вдалося знайти дані дискретної графічної плати"
+
+msgid "Create archive"
+msgstr "Створити архів"
+
+msgid "Creating destination folder"
+msgstr "Створення теки призначення"
+
+msgid "Cut"
+msgstr "Вирізати"
+
+msgid "Delete permanently"
+msgstr "Вилучити остаточно"
+
+msgid "Desktop Icons NG is running under X11Wayland"
+msgstr "Desktop Icons NG працює під X11Wayland"
+
+msgid "Desktop Icons Settings"
+msgstr "Налаштування піктограм стільниці"
+
+msgid "Display Settings"
+msgstr "Параметри екрана"
+
+msgid "Display the content of the file"
+msgstr "Показати вміст файлу"
+
+msgid "Don't Allow Launching"
+msgstr "Не дозволяти запуск"
+
+msgid "Don't show this message anymore."
+msgstr "Більше не показувати це повідомлення."
+
+msgid "Double click"
+msgstr "Подвійне клацання"
+
+msgid "Eject"
+msgstr "Витягти"
+
+msgid "Empty Trash"
+msgstr "Спорожнити смітник"
+
+msgid "Enter a password here"
+msgstr "Введіть пароль тут"
+
+msgid "Error during compression"
+msgstr "Помилка під час стискання"
+
+msgid "Error during extraction"
+msgstr "Помилка під час розпакування"
+
+msgid "Error while reading Desktop file"
+msgstr "Помилка читання файлу запуску"
+
+msgid "Error while trying to create a Document"
+msgstr "Помилка при спробі створення документа"
+
+msgid "Error while trying to create a Folder"
+msgstr "Помилка при спробі створення теки"
+
+msgid "Extract Here"
+msgstr "Розпакувати сюди"
+
+msgid "Extract To..."
+msgstr "Розпакувати до..."
+
+msgid "Extracting files"
+msgstr "Розпакування файлів"
+
+msgid "Extraction cancelled"
+msgstr "Розпакування скасовано"
+
+msgid "Extraction completed"
+msgstr "Розпакування завершено"
+
+msgid "Failed to set execution flag"
+msgstr "Не вдалося встановити прапорець виконання"
+
+msgid "Failed to set metadata::trusted flag"
+msgstr "Не вдалося встановити прапорець metadata::trusted"
+
+msgid "Find Files on Desktop"
+msgstr "Пошук файлів на стільниці"
+
+msgid "Folder Creation Failed"
+msgstr "Створення теки зазнало невдачі"
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "Підсвічувати місце падіння під час перетягування"
+
+msgid "Home"
+msgstr "Домівка"
+
+msgid "Icon size"
+msgstr "Розмір піктограм"
+
+msgid "Icons Arranged by this property"
+msgstr "Піктограми вирівнюються за цією властивістю"
+
+msgid "Invalid Permissions on Desktop File"
+msgstr "Некоректні права доступу на файлу запуску"
+
+msgid ""
+"It seems that you have your system configured to force GTK to use X11. This "
+"works, but it's suboptimal. You should check your system configuration to "
+"fix this."
+msgstr ""
+"Схоже, що ваша система налаштована таким чином, що GTK примусово "
+"використовує X11. Це можливий, але неоптимальний режим роботи. Вам необхідно "
+"перевірити конфігурацію системи, щоб виправити це."
+
+msgid "Keep Arranged..."
+msgstr "Зберігати вирівнювання..."
+
+msgid "Keep Icons Arranged"
+msgstr "Зберігати вирівнювання піктограм"
+
+msgid "Keep Icons Stacked"
+msgstr "Тримати піктограми в Стосі"
+
+msgid "Keep Stacked by type..."
+msgstr "Групувати в Стосі за типом..."
+
+msgid "Large"
+msgstr "Великий"
+
+msgid "Launch the file"
+msgstr "Запустити файл"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "Запустити через дискретну графічну плату"
+
+msgid "Local files only"
+msgstr "Лише локальні файли"
+
+msgid "Move to Trash"
+msgstr "Перемістити в смітник"
+
+msgid "Nautilus File Manager not found"
+msgstr "Файловий менеджер Nautilus не знайдено"
+
+msgid "Never"
+msgstr "Ніколи"
+
+msgid "New Document"
+msgstr "Створити документ"
+
+msgid "New Folder"
+msgstr "Створити теку"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "Створити теку з {0} обʼєктом"
+msgstr[1] "Створити теку з {0} обʼєктами"
+msgstr[2] "Створити теку з {0} обʼєктами"
+msgstr[3] "Створити теку з {0} обʼєктом"
+
+msgid "New icons alignment"
+msgstr "Вирівнювання для нових піктограм"
+
+msgid "New icons start corner"
+msgstr "Початковий кут для нових піктограм"
+
+msgid "No Extraction Folder"
+msgstr "Відсутня теки призначення"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Open All With Other Application..."
+msgstr "Відкрити все в іншій програмі..."
+
+msgid "Open All..."
+msgstr "Відкрити все..."
+
+msgid "Open With Other Application"
+msgstr "Відкрити в іншій програмі"
+
+msgid "Open in Terminal"
+msgstr "Відкрити в терміналі"
+
+msgid ""
+"Paint the label text in black instead of white. Useful when using light "
+"backgrounds."
+msgstr ""
+"Використовувати для написів чорний колір замість білого. Корисно для світлих "
+"шпалер."
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Password protected .zip, must be installed on Windows and Mac."
+msgstr "Захищений паролем .zip, але треба встановити на Windows та Mac."
+
+msgid "Paste"
+msgstr "Вставити"
+
+msgid "Properties"
+msgstr "Властивості"
+
+msgid "Redo"
+msgstr "Повторити"
+
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgid "Rename…"
+msgstr "Перейменувати…"
+
+msgid "Run as a program"
+msgstr "Запустити як програму"
+
+msgid "Select"
+msgstr "Виділити"
+
+msgid "Select All"
+msgstr "Виділити все"
+
+msgid "Select Extract Destination"
+msgstr "Виберіть ціль для розпакування"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr "Вибране включає теку, для початку стисніть її до файлу."
+
+msgid "Send to..."
+msgstr "Надіслати до..."
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "Оберіть, від якого кута починати розміщення піктограм."
+
+msgid "Set the size for the desktop icons."
+msgstr "Встановити розмір піктограм стільниці."
+
+msgid "Settings"
+msgstr "Параметри"
+
+msgid "Settings shared with Nautilus"
+msgstr "Спільні з Nautilus налаштування"
+
+msgid "Show All in Files"
+msgstr "Показати все у Файлах"
+
+msgid "Show Desktop in Files"
+msgstr "Показати Стільницю у Файлах"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "Додати пункт \"Вилучити остаточно\" у контекстне меню"
+
+msgid "Show a popup if running on X11Wayland"
+msgstr "Показувати спливаюче вікно, якщо запущено під X11Wayland"
+
+msgid "Show external drives in the desktop"
+msgstr "Показувати зовнішні диски на стільниці"
+
+msgid "Show hidden files"
+msgstr "Показувати приховані файли"
+
+msgid "Show image thumbnails"
+msgstr "Показувати мініатюри зображень"
+
+msgid "Show in Files"
+msgstr "Показати у Файлах"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "Показувати змонтовані мережеві розділи на стільниці."
+
+msgid "Show network drives in the desktop"
+msgstr "Показувати мережеві диски на стільниці"
+
+msgid "Show personal folder"
+msgstr "Показувати теку користувача"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "Показувати диски, підключені до компʼютера."
+
+msgid "Show the personal folder in the desktop"
+msgstr "Показувати теку користувача на стільниці"
+
+msgid "Show the personal folder in the desktop."
+msgstr "Показувати теку користувача на стільниці."
+
+msgid "Show the trash icon in the desktop"
+msgstr "Показувати піктограму смітника на стільниці"
+
+msgid "Show the trash icon in the desktop."
+msgstr "Показувати піктограму смітника на стільниці."
+
+msgid "Show trash icon"
+msgstr "Показувати піктограму смітника"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "Показувати прямокутник у місці призначення під час перетягування"
+
+msgid "Single click"
+msgstr "Одинарне клацання"
+
+msgid "Size for the desktop icons"
+msgstr "Розмір піктограм стільниці"
+
+msgid "Small"
+msgstr "Малий"
+
+msgid "Smaller archives but Linux and Mac only."
+msgstr "Менші архіви, але тільки для Linux та Mac."
+
+msgid "Smaller archives but must be installed on Windows and Mac."
+msgstr "Менші архіви, але треба встановити на Windows та Mac."
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "Сортувати Домівку/Диски/Смітник..."
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "Сортувати спеціальні теки - Домівку/Смітник/Диски."
+
+msgid "Sort by Modified Time"
+msgstr "Сортувати за часом останньої зміни"
+
+msgid "Sort by Name"
+msgstr "Сортувати за назвою"
+
+msgid "Sort by Name Descending"
+msgstr "Сортувати за назвою в порядку спадання"
+
+msgid "Sort by Size"
+msgstr "Сортувати за розміром"
+
+msgid "Sort by Type"
+msgstr "Сортувати за типом"
+
+msgid "Stack This Type"
+msgstr "Додати цей тип до Стосу"
+
+msgid "Standard"
+msgstr "Стандартний"
+
+msgid "Template Creation Failed"
+msgstr "Створення шаблона зазнало невдачі"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr "Файловий менеджер Nautilus є необхідним для роботи з Desktop Icons NG."
+
+msgid ""
+"This .desktop File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr ""
+"Цей файл .desktop має некоректні права доступу. Клацніть правою клавішею, "
+"щоб відредагувати Властивості, а потім:\n"
+
+msgid ""
+"This .desktop file has errors or points to a program without permissions. It "
+"can not be executed.\n"
+"\n"
+"\t<b>Edit the file to set the correct executable Program.</b>"
+msgstr ""
+"В цьому файлі .desktop є помилки чи посилання на програму без прав доступу. "
+"Його не можна запустити.\n"
+"\n"
+"\t<b>Вкажіть в файлі коректну програму.</b>"
+
+msgid ""
+"This .desktop file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"Цей файл .desktop не є довіреним, його не можна запустити. Для виправлення "
+"клацніть правою клавішею, а потім\n"
+"\n"
+"<b>Увімкніть \"Дозволяти запуск\"</b>"
+
+msgid "Tiny"
+msgstr "Дуже малий"
+
+msgid ""
+"To be able to work with compressed files, install file-roller and/or gir-1.2-"
+"gnomeAutoAr"
+msgstr ""
+"Для роботи зі стиснутими файлами, встановіть file-roller та/чи gir-1.2-"
+"gnomeAutoAr"
+
+msgid "Top-left corner"
+msgstr "Верхній лівий кут"
+
+msgid "Top-right corner"
+msgstr "Верхній правий кут"
+
+msgid "Trash"
+msgstr "Смітник"
+
+msgid "Type of Files to not Stack"
+msgstr "Типи файлів, що не додаються до Стосу"
+
+msgid "Unable to extract File, extraction Folder Does not Exist"
+msgstr "Не вдалося видобути файл, оскільки теки призначення не існує"
+
+msgid "Undo"
+msgstr "Скасувати"
+
+msgid "Unmount"
+msgstr "Демонтувати"
+
+msgid "Unstack This Type"
+msgstr "Вилучити цей тип зі Стосу"
+
+msgid "Use black for label text"
+msgstr "Чорний колір для написів"
+
+msgid "Use dark text in icon labels"
+msgstr "Використати темний текст на підписах до піктограм"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr ""
+"При додаванні дисків та розділів на стільницю, розміщувати їх з протилежної "
+"сторони екрана."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"При вирівнюванні піктограм на стільниці, сортувати та змінювати положення "
+"Домівки, Смітника та підключених локальних і мережевих дисків"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"Під час перетягування, місце куди буде переміщено піктограму, буде "
+"позначатися напівпрозорим прямокутником."
+
+msgid ""
+"Whether DING should show a popup if it is running on X11Wayland, or the user "
+"decided to not show it anymore."
+msgstr ""
+"Чи потрібно DING показувати спливаюче вікно при роботі під X11Wayland, або ж "
+"користувач вже визначився, що надалі показувати його не потрібно."

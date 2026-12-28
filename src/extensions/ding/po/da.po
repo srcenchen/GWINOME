@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: desktop-icons master\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2019-03-04 14:55+0200\n"
+"Last-Translator: scootergrisen\n"
+"Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Allow Launching"
+msgstr "Tillad opstart"
+
+msgid "Cancel"
+msgstr "Annullér"
+
+msgid "Change Background…"
+msgstr "Skift baggrund …"
+
+msgid "Copy"
+msgstr "Kopiér"
+
+msgid "Cut"
+msgstr "Klip"
+
+msgid "Delete permanently"
+msgstr "Slet permanent"
+
+msgid "Display Settings"
+msgstr "Skærmindstillinger"
+
+msgid "Eject"
+msgstr "Skub ud"
+
+msgid "Empty Trash"
+msgstr "Tøm papirkurven"
+
+msgid "Extract Here"
+msgstr "Pak ud her"
+
+msgid "Extract To..."
+msgstr "Pak ud i …"
+
+msgid "Home"
+msgstr "Hjem"
+
+msgid "Icon size"
+msgstr "Ikonstørrelse"
+
+msgid "Large"
+msgstr "Store"
+
+msgid "Move to Trash"
+msgstr "Flyt til papirkurven"
+
+msgid "New Document"
+msgstr "Nyt dokument"
+
+msgid "New Folder"
+msgstr "Ny mappe"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Open"
+msgstr "Åbn"
+
+msgid "Open With Other Application"
+msgstr "Åbn med et andet program"
+
+msgid "Open in Terminal"
+msgstr "Åbn i terminal"
+
+msgid "Paste"
+msgstr "Indsæt"
+
+msgid "Properties"
+msgstr "Egenskaber"
+
+msgid "Redo"
+msgstr "Omgør"
+
+msgid "Rename…"
+msgstr "Omdøb …"
+
+msgid "Select"
+msgstr "Vælg"
+
+msgid "Send to..."
+msgstr "Send til …"
+
+msgid "Set the size for the desktop icons."
+msgstr "Angiv størrelsen på skrivebordsikoner."
+
+msgid "Settings"
+msgstr "Indstillinger"
+
+msgid "Show Desktop in Files"
+msgstr "Vis skrivebordet i Filer"
+
+msgid "Show in Files"
+msgstr "Vis i Filer"
+
+msgid "Show personal folder"
+msgstr "Vis personlig mappe"
+
+msgid "Show the personal folder in the desktop"
+msgstr "Vis den personlige mappe på skrivebordet"
+
+msgid "Show the personal folder in the desktop."
+msgstr "Vis den personlige mappe på skrivebordet."
+
+msgid "Show the trash icon in the desktop"
+msgstr "Vis papirkurvsikonet på skrivebordet"
+
+msgid "Show the trash icon in the desktop."
+msgstr "Vis papirkurvsikonet på skrivebordet."
+
+msgid "Show trash icon"
+msgstr "Vis papirkurvsikon"
+
+msgid "Size for the desktop icons"
+msgstr "Størrelsen på skrivebordsikoner"
+
+msgid "Small"
+msgstr "Små"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Undo"
+msgstr "Fortryd"
+
+msgid "Unmount"
+msgstr "Afmontér"

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Preserve GNOME's command-line, accessibility and diagnostic entry points.
+stock=/usr/bin/gnome-calculator
+app="$HOME/.local/lib/desktop-calculator/winbar-calculator"
+if [ "$#" -gt 0 ] || [ "${WINBAR_NATIVE_CALC:-0}" = 1 ] || [ ! -x "$app" ]; then
+    exec "$stock" "$@"
+fi
+if [ "$(/usr/bin/gsettings get org.gnome.desktop.a11y.interface high-contrast 2>/dev/null)" = true ]; then
+    exec "$stock"
+fi
+for lib in @DEPS@; do
+    if [ ! -r "/usr/lib/$lib" ]; then exec "$stock"; fi
+done
+exec "$app"

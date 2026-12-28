@@ -1,0 +1,14 @@
+[package]
+name = "winbar-calculator"
+version = "1.0.0"
+edition = "2024"
+publish = false
+license = "GPL-2.0-or-later"
+
+[dependencies]
+gtk4 = { version = "0.10.3", features = ["v4_12"] }
+
+[profile.release]
+strip = true
+opt-level = "s"
+lto = "thin"

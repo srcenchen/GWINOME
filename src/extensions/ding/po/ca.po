@@ -1,0 +1,589 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2025-03-08 10:24+0200\n"
+"Last-Translator: Jordi Mas i Hernàndez <jmas@softcatala.org>\n"
+"Language-Team: Catalan <info@softcatala.org>\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 2.2.1\n"
+
+msgid ""
+"\n"
+"<b>Enable option, \"Allow Executing File as a Program\"</b>"
+msgstr ""
+"\n"
+"<b>Activa l'opció, «Permet l'execució del fitxer com a programa»</b>"
+
+msgid ""
+"\n"
+"<b>Set Permissions, in \"Others Access\", \"Read Only\" or \"None\"</b>"
+msgstr ""
+"\n"
+"<b>Estableix permisos, a «Accés d'altres», «Només lectura» o «Cap»</b>"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "Acció a fer quan s'iniciï un programa des de l'escriptori"
+
+msgid "Add an emblem to allow to identify soft links."
+msgstr "Afegeix un emblema per a permetre identificar els enllaços tous."
+
+msgid "Add an emblem to links"
+msgstr "Afegeix un emblema als enllaços"
+
+msgid "Add an emblem to soft links"
+msgstr "Afegeix un emblema als enllaços tous"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "Afegeix noves unitats al costat oposat de la pantalla"
+
+msgid "Allow Launching"
+msgstr "Permet que s'iniciï"
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr "Mantén sempre les icones organitzades per l'últim ordre organitzat"
+
+msgid "Always keep Icons Stacked, Similar types are grouped"
+msgstr "Mantén sempre les icones apilades, els tipus similars s'agrupen"
+
+msgid "An Array of strings types, Don't Stack these types of files"
+msgstr "Una matriu de tipus de cadenes, no s'apilen aquests tipus de fitxers"
+
+msgid "Archive name"
+msgstr "Nom de l'arxiu"
+
+msgid "Arrange By..."
+msgstr "Organitza per..."
+
+msgid "Arrange Icons"
+msgstr "Organitza les icones"
+
+msgid "Arrange Order"
+msgstr "Organitza l'ordre"
+
+msgid "Ask what to do"
+msgstr "Preguntar què fer"
+
+msgid "AutoAr is not installed"
+msgstr "L'AutoAr no està instal·lat"
+
+msgid "Bottom-left corner"
+msgstr "Cantonada inferior esquerra"
+
+msgid "Bottom-right corner"
+msgstr "Cantonada inferior dreta"
+
+msgid "Broken Desktop File"
+msgstr "Fitxer d'escriptori trencat"
+
+msgid "Broken Link"
+msgstr "Enllaç trencat"
+
+msgid "Can not email a Directory"
+msgstr "No es pot enviar un directori per correu electrònic"
+
+msgid "Can not open this File because it is a Broken Symlink"
+msgstr "No es pot obrir aquest fitxer perquè és un enllaç simbòlic trencat"
+
+msgid "Can't open the file"
+msgstr "No es pot obrir el fitxer"
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid "Cancelled compression"
+msgstr "Compressió cancel·lada"
+
+msgid "Change Background…"
+msgstr "Canvia el fons de l'escriptori…"
+
+msgid "Clear Current Selection before New Search"
+msgstr "Neteja la selecció actual abans de la cerca nova"
+
+msgid "Click type for open files"
+msgstr "Feu clic al tipus per a obrir fitxers"
+
+msgid "Close"
+msgstr "Tanca"
+
+msgid "Command not found"
+msgstr "No s'ha trobat l'ordre"
+
+msgid "Common Properties"
+msgstr "Propietats comunes"
+
+msgid "Compatible with all operating systems."
+msgstr "Compatible amb tots els sistemes operatius."
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "Comprimeix {0} fitxer"
+msgstr[1] "Comprimeix {0} fitxers"
+
+msgid "Compress {0} folder"
+msgid_plural "Compress {0} folders"
+msgstr[0] "Comprimeix {0} carpeta"
+msgstr[1] "Comprimeix {0} carpetes"
+
+msgid "Compressing files"
+msgstr "S'estan comprimint els fitxers"
+
+msgid "Compression completed"
+msgstr "Compressió completada"
+
+msgid "Copy"
+msgstr "Copia"
+
+msgid "Could not apply discrete GPU environment"
+msgstr "No s'ha pogut aplicar l'entorn GPU separat"
+
+msgid "Could not find discrete GPU data"
+msgstr "No s'han pogut trobar dades de la GPU separada"
+
+msgid "Create archive"
+msgstr "Crea un arxiu"
+
+msgid "Creating destination folder"
+msgstr "S'està creant la carpeta de destinació"
+
+msgid "Cut"
+msgstr "Retalla"
+
+msgid "Delete permanently"
+msgstr "Suprimeix permanentment"
+
+msgid "Desktop Icons NG is running under X11Wayland"
+msgstr "Les icones d'escriptori NG s'estan executant sota X11Wayland"
+
+msgid "Desktop Icons Settings"
+msgstr "Paràmetres de les icones de l'escriptori"
+
+msgid "Display Settings"
+msgstr "Paràmetres de la pantalla"
+
+msgid "Display the content of the file"
+msgstr "Mostra el contingut del fitxer"
+
+msgid "Don't Allow Launching"
+msgstr "No permetis que s'iniciï"
+
+msgid "Don't show this message anymore."
+msgstr "Ja no mostris aquest missatge."
+
+msgid "Double click"
+msgstr "Doble clic"
+
+msgid "Eject"
+msgstr "Expulsa"
+
+msgid "Empty Trash"
+msgstr "Buida la paperera"
+
+msgid "Enter a password here"
+msgstr "Introduïu una contrasenya aquí"
+
+msgid "Error during compression"
+msgstr "Error durant la compressió"
+
+msgid "Error during extraction"
+msgstr "Error durant l'extracció"
+
+msgid "Error while reading Desktop file"
+msgstr "S'ha produït un error en llegir el fitxer d'escriptori"
+
+msgid "Error while trying to create a Document"
+msgstr "Error en intentar crear un document"
+
+msgid "Error while trying to create a Folder"
+msgstr "Error en intentar crear una carpeta"
+
+msgid "Extract Here"
+msgstr "Extreu aquí"
+
+msgid "Extract To..."
+msgstr "Extreu a..."
+
+msgid "Extracting files"
+msgstr "S'estan extraient els fitxers"
+
+msgid "Extraction cancelled"
+msgstr "S'ha cancel·lat l'extracció"
+
+msgid "Extraction completed"
+msgstr "Extracció completada"
+
+msgid "Failed to set execution flag"
+msgstr "No s'ha pogut establir l'indicador d'execució"
+
+msgid "Failed to set metadata::trusted flag"
+msgstr "No s'ha pogut establir l'indicador de metadata::trusted"
+
+msgid "Find Files on Desktop"
+msgstr "Cerca fitxers a l'escriptori"
+
+msgid "Folder Creation Failed"
+msgstr "Ha fallat la creació de la carpeta"
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "Ressalta el lloc on es deixarà durant l'arrossegament"
+
+msgid "Home"
+msgstr "Inici"
+
+msgid "Icon size"
+msgstr "Mida d'icona"
+
+msgid "Icons Arranged by this property"
+msgstr "Icones organitzades per aquesta propietat"
+
+msgid "Invalid Permissions on Desktop File"
+msgstr "Permisos no vàlids per al fitxer d'escriptori"
+
+msgid ""
+"It seems that you have your system configured to force GTK to use X11. This "
+"works, but it's suboptimal. You should check your system configuration to "
+"fix this."
+msgstr ""
+"Sembla que teniu el vostre sistema configurat per a forçar GTK a utilitzar "
+"X11. Això funciona, però és subòptim. Comproveu-ho la configuració del "
+"sistema per a corregir-ho."
+
+msgid "Keep Arranged..."
+msgstr "Mantén-les organitzades..."
+
+msgid "Keep Icons Arranged"
+msgstr "Mantén les icones organitzades"
+
+msgid "Keep Icons Stacked"
+msgstr "Mantén les icones apilades"
+
+msgid "Keep Stacked by type..."
+msgstr "Mantén apilat pel tipus..."
+
+msgid "Large"
+msgstr "Gran"
+
+msgid "Launch the file"
+msgstr "Executa el fitxer"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "Llança usant targeta gràfica dedicada"
+
+msgid "Local files only"
+msgstr "Només fitxers locals"
+
+msgid "Move to Trash"
+msgstr "Mou a la paperera"
+
+msgid "Nautilus File Manager not found"
+msgstr "No s'ha trobat el gestor de fitxers del Nautilus"
+
+msgid "Never"
+msgstr "Mai"
+
+msgid "New Document"
+msgstr "Document nou"
+
+msgid "New Folder"
+msgstr "Carpeta nova"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "Carpeta nova amb {0} element"
+msgstr[1] "Carpeta nova amb {0} elements"
+
+msgid "New icons alignment"
+msgstr "Alineació de les icones noves"
+
+msgid "New icons start corner"
+msgstr "Angle d'inici de les icones noves"
+
+msgid "No Extraction Folder"
+msgstr "Sense carpeta d'extracció"
+
+msgid "OK"
+msgstr "D'acord"
+
+msgid "Open"
+msgstr "Obre"
+
+msgid "Open All With Other Application..."
+msgstr "Obre amb una altra aplicació..."
+
+msgid "Open All..."
+msgstr "Obre-ho tot..."
+
+msgid "Open With Other Application"
+msgstr "Obre amb una altra aplicació"
+
+msgid "Open in Terminal"
+msgstr "Obre al Terminal"
+
+msgid ""
+"Paint the label text in black instead of white. Useful when using light "
+"backgrounds."
+msgstr ""
+"Pinta el text de l'etiqueta en negre en lloc de blanc. Útil quan s'utilitzen "
+"fons clars."
+
+msgid "Password"
+msgstr "Contrasenya"
+
+msgid "Password protected .zip, must be installed on Windows and Mac."
+msgstr ""
+"S'ha d'instal·lar el .zip protegit amb contrasenya al Windows i al Mac."
+
+msgid "Paste"
+msgstr "Enganxa"
+
+msgid "Properties"
+msgstr "Propietats"
+
+msgid "Redo"
+msgstr "Refés"
+
+msgid "Rename"
+msgstr "Canvia el nom"
+
+msgid "Rename…"
+msgstr "Canvia el nom…"
+
+msgid "Run as a program"
+msgstr "Executa com a programa"
+
+msgid "Select"
+msgstr "Selecciona"
+
+msgid "Select All"
+msgstr "Selecciona-ho tot"
+
+msgid "Select Extract Destination"
+msgstr "Selecciona la destinació de l'extracció"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr ""
+"La selecció inclou un directori, comprimeix primer el directori en un fitxer."
+
+msgid "Send to..."
+msgstr "Envia a..."
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "Estableix la cantonada des d'on s'iniciaran les icones."
+
+msgid "Set the size for the desktop icons."
+msgstr "Estableix la mida per les icones de l'escriptori."
+
+msgid "Settings"
+msgstr "Paràmetres"
+
+msgid "Settings shared with Nautilus"
+msgstr "Paràmetres compartits amb el Nautilus"
+
+msgid "Show All in Files"
+msgstr "Mostra-ho tot al Fitxers"
+
+msgid "Show Desktop in Files"
+msgstr "Mostra l'escriptori al Fitxers"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "Mostra un element de menú contextual per a suprimir-lo permanentment"
+
+msgid "Show a popup if running on X11Wayland"
+msgstr "Mostra una finestra emergent si s'executa a X11Wayland"
+
+msgid "Show external drives in the desktop"
+msgstr "Mostra les unitats externes a l'escriptori"
+
+msgid "Show hidden files"
+msgstr "Mostra els fitxers ocults"
+
+msgid "Show image thumbnails"
+msgstr "Mostra les miniatures de les imatges"
+
+msgid "Show in Files"
+msgstr "Mostra al Fitxers"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "Mostra els volums de xarxa muntats a l'escriptori."
+
+msgid "Show network drives in the desktop"
+msgstr "Mostra les unitats de xarxa a l'escriptori"
+
+msgid "Show personal folder"
+msgstr "Mostra la carpeta personal"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "Mostra les unitats de disc connectades a l'ordinador."
+
+msgid "Show the personal folder in the desktop"
+msgstr "Mostra la carpeta personal a l'escriptori"
+
+msgid "Show the personal folder in the desktop."
+msgstr "Mostra la carpeta personal a l'escriptori."
+
+msgid "Show the trash icon in the desktop"
+msgstr "Mostra la icona de la paperera a l'escriptori"
+
+msgid "Show the trash icon in the desktop."
+msgstr "Mostra la icona de la paperera a l'escriptori."
+
+msgid "Show trash icon"
+msgstr "Mostra la icona de la paperera"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "Mostra un rectangle al lloc de destinació durant el DnD"
+
+msgid "Single click"
+msgstr "Un sol clic"
+
+msgid "Size for the desktop icons"
+msgstr "Mida de les icones d'escriptori"
+
+msgid "Small"
+msgstr "Petita"
+
+msgid "Smaller archives but Linux and Mac only."
+msgstr "Arxius més petits però només a Linux i Mac."
+
+msgid "Smaller archives but must be installed on Windows and Mac."
+msgstr "Arxius més petits però s'han d'instal·lar al Windows i al Mac."
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "Ordena Inici/Discs/Paperera..."
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "Ordena les carpetes especials - Inici/Paperera/Discs."
+
+msgid "Sort by Modified Time"
+msgstr "Ordena per temps modificat"
+
+msgid "Sort by Name"
+msgstr "Ordena per nom"
+
+msgid "Sort by Name Descending"
+msgstr "Ordena per nom descendentment"
+
+msgid "Sort by Size"
+msgstr "Ordena per mida"
+
+msgid "Sort by Type"
+msgstr "Ordena per tipus"
+
+msgid "Stack This Type"
+msgstr "Apila aquest tipus"
+
+msgid "Standard"
+msgstr "Estàndard"
+
+msgid "Template Creation Failed"
+msgstr "Ha fallat la creació de la plantilla"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr ""
+"El gestor de fitxers Nautilus és obligatori per a treballar amb les icones "
+"de l'escriptori NG."
+
+msgid ""
+"This .desktop File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr ""
+"Aquest fitxer .desktop té permisos incorrectes. Feu clic dret per a editar "
+"les propietats, després:\n"
+
+msgid ""
+"This .desktop file has errors or points to a program without permissions. It "
+"can not be executed.\n"
+"\n"
+"\t<b>Edit the file to set the correct executable Program.</b>"
+msgstr ""
+"Aquest fitxer .desktop té errors o apunta a un programa sense permisos. No "
+"es pot executar.\n"
+"\n"
+"\t<b>Edita el fitxer per a establir el programa executable correcte.</b>"
+
+msgid ""
+"This .desktop file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"Aquest fitxer .desktop no és de confiança, no es pot llançar. Per a "
+"habilitar el llançament,\n"
+"feu clic amb el botó dret i, a continuació:\n"
+"\n"
+"<b>Activeu «Permet el llançament»</b>"
+
+msgid "Tiny"
+msgstr "Diminuta"
+
+msgid ""
+"To be able to work with compressed files, install file-roller and/or gir-1.2-"
+"gnomeAutoAr"
+msgstr ""
+"Per a poder treballar amb fitxers comprimits, instal·leu file-roller i/o "
+"gir-1.2-gnomeAutoAr"
+
+msgid "Top-left corner"
+msgstr "Cantonada superior esquerra"
+
+msgid "Top-right corner"
+msgstr "Cantonada superior dreta"
+
+msgid "Trash"
+msgstr "Paperera"
+
+msgid "Type of Files to not Stack"
+msgstr "Tipus de fitxers que no s'han d'apilar"
+
+msgid "Unable to extract File, extraction Folder Does not Exist"
+msgstr "No s'ha pogut extreure el fitxer, la carpeta d'extracció no existeix"
+
+msgid "Undo"
+msgstr "Desfés"
+
+msgid "Unmount"
+msgstr "Desmunta"
+
+msgid "Unstack This Type"
+msgstr "Treu de la pila aquest tipus"
+
+msgid "Use black for label text"
+msgstr "Utilitza el negre per al text de l'etiqueta"
+
+msgid "Use dark text in icon labels"
+msgstr "Usa el text fosc a les etiquetes de les icones"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr ""
+"Quan s'afegeixin unitats i volums a l'escriptori, afegiu-los a la part "
+"oposada de la pantalla."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"En organitzar les icones a l'escriptori, per a ordenar i canviar la posició "
+"de l'Inici, la Paperera i o unitats externes"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"En fer una operació d'arrossegar i deixar anar, marca el lloc a la graella "
+"on la icona es posarà amb un rectangle semitransparent."
+
+msgid ""
+"Whether DING should show a popup if it is running on X11Wayland, or the user "
+"decided to not show it anymore."
+msgstr ""
+"Si DING hauria de mostrar una finestra emergent si s'està executant a "
+"X11Wayland, o l'usuari ha decidit no mostrar-la més."

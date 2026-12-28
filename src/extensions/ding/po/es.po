@@ -1,0 +1,703 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-11-08 22:20+0100\n"
+"Last-Translator: Sergio Costas <rastersoft@gmail.com>\n"
+"Language-Team: Español; Castellano <rastersoft@gmail.com>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid ""
+"\n"
+"<b>Enable option, \"Allow Executing File as a Program\"</b>"
+msgstr ""
+"\n"
+"<b>Activa la opción \"Permitir ejecutar el archivo como un programa\"</b>"
+
+msgid ""
+"\n"
+"<b>Set Permissions, in \"Others Access\", \"Read Only\" or \"None\"</b>"
+msgstr ""
+"\n"
+"<b>Cambiar los permisos, en \"Otros accesos\", a \"Sólo lectura\" o "
+"\"Ninguno\"</b>"
+
+msgid "\"{programName}\" is needed for Desktop Icons"
+msgstr "Desktop Icons necesita el programa \"{programName}\""
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "Acción a realizar al lanzar un programa desde el escritorio"
+
+msgid "Add an emblem to allow to identify soft links."
+msgstr "Añadir un emblema para identificar los enlaces simbólicos."
+
+msgid "Add an emblem to links"
+msgstr "Añadir un emblema a los enlaces"
+
+msgid "Add an emblem to soft links"
+msgstr "Añadir un emblema a los enlaces simbólicos"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "Añadir nuevas unidades en el lado opuesto de la pantalla"
+
+msgid "Allow Launching"
+msgstr "Permitir lanzar"
+
+msgid "Always"
+msgstr "Siempre"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr "Mantener los iconos ordenados según la última opción utilizada"
+
+msgid "Always keep Icons Stacked, Similar types are grouped"
+msgstr "Mantener los iconos apilados, tipos similares se agruparán"
+
+msgid "An Array of strings types, Don't Stack these types of files"
+msgstr ""
+"Un array de cadenas con tipos de fichero, No apilar estos tipos de fichero"
+
+msgid "Archive name"
+msgstr "Nombre de archivo"
+
+msgid "Arrange By..."
+msgstr "Ordenar por..."
+
+msgid "Arrange Icons"
+msgstr "Ordenar Iconos"
+
+msgid "Arrange Order"
+msgstr "Orden para los iconos"
+
+msgid "Ask what to do"
+msgstr "Preguntar qué hacer"
+
+msgid "AutoAr is not installed"
+msgstr "AutoAr no está instalado"
+
+msgid "Bottom-left corner"
+msgstr "Esquina inferior-izquierda"
+
+msgid "Bottom-right corner"
+msgstr "Esquina inferior-derecha"
+
+msgid "Broken Desktop File"
+msgstr "Fichero .desktop dañado"
+
+msgid "Broken Link"
+msgstr "Enlace roto"
+
+msgid "Can not email a Directory"
+msgstr "No se puede enviar un directorio"
+
+msgid "Can not open this File because it is a Broken Symlink"
+msgstr "No se puede abrir este fichero porque es un enlace roto"
+
+msgid "Can't open the file"
+msgstr "No se puede abrir el fichero"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Cancelled compression"
+msgstr "Compresión cancelada"
+
+msgid "Change Background…"
+msgstr "Cambiar el fondo..."
+
+msgid "Clear Current Selection before New Search"
+msgstr "Limpiar la selección actual para nueva búsqueda"
+
+msgid "Click type for open files"
+msgstr "Tipo de click para abrir ficheros"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Command not found"
+msgstr "Comando no encontrado"
+
+msgid "Common Properties"
+msgstr "Propiedades Comunes"
+
+msgid "Compatible with all operating systems."
+msgstr "Compatible con todos los sistemas operativos."
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "Comprimir {0} archivo"
+msgstr[1] "Comprimir {0} archivos"
+
+msgid "Compress {0} folder"
+msgid_plural "Compress {0} folders"
+msgstr[0] "Comprimir {0} carpetas"
+msgstr[1] "Comprimir {0} archivos"
+
+msgid "Compressing files"
+msgstr "Comprimiendo ficheros"
+
+msgid "Compressing files into '{outputFile}'"
+msgstr "Comprimiendo ficheros en '{outputFile}'"
+
+msgid "Compressing files into '{outputFile}' has been cancelled by the user."
+msgstr ""
+"La compresión de ficheros en'{outputFile}' ha sido cancelada por el usuario."
+
+msgid "Compressing files into '{outputFile}' has been completed."
+msgstr "La compresión en '{outputFile}' se ha completado."
+
+msgid "Compression completed"
+msgstr "Compresión completada"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Could not apply discrete GPU environment"
+msgstr "No se ha podido aplicar el entorno para GPU discreta"
+
+msgid "Could not find discrete GPU data"
+msgstr "No se ha podido encontrar datos de la GPU discreta"
+
+msgid "Create archive"
+msgstr "Crear archivo"
+
+msgid "Creating destination folder"
+msgstr "Creando carpeta de destino"
+
+msgid "Cut"
+msgstr "Cortar"
+
+msgid "Delete permanently"
+msgstr "Borrar permanentemente"
+
+msgid "Desktop Icons NG is running under X11Wayland"
+msgstr "Desktop Icons NG está funcionando con X11Wayland"
+
+msgid "Desktop Icons Settings"
+msgstr "Preferencias de Iconos en el Escritorio"
+
+msgid "Display Settings"
+msgstr "Preferencias de pantalla"
+
+msgid "Display the content of the file"
+msgstr "Mostrar el contenido del fichero"
+
+msgid "Don't Allow Launching"
+msgstr "No permitir lanzar"
+
+msgid "Don't show this message anymore."
+msgstr "No volver a mostrar este mensaje."
+
+msgid "Don't use sandboxing"
+msgstr "No utilizar sandboxing"
+
+msgid "Double click"
+msgstr "Click doble"
+
+msgid "Eject"
+msgstr "Expulsar"
+
+msgid "Empty Trash"
+msgstr "Vaciar la papelera"
+
+msgid "Enter a password here"
+msgstr "Escriba una clave aquí"
+
+msgid "Error during compression"
+msgstr "Error durante la compresión"
+
+msgid "Error during extraction"
+msgstr "Se ha producido un error durante la extracción"
+
+msgid "Error while reading Desktop file"
+msgstr "Error al leer el fichero Desktop"
+
+msgid "Error while trying to create a Document"
+msgstr "Error al intentar crear un Documento"
+
+msgid "Error while trying to create a Folder"
+msgstr "Se produjo un error al intentar crear la carpeta {:}."
+
+msgid "Extract Here"
+msgstr "Extraer aquí"
+
+msgid "Extract To..."
+msgstr "Extraer a..."
+
+msgid "Extracting '{fullPathFile}' has been cancelled by the user."
+msgstr "La extracción de '{fullPathFile}' ha sido cancelada por el usuario."
+
+msgid "Extracting '{fullPathFile}' has been completed."
+msgstr "Terminada la extracción de '{fullPathFile}'."
+
+msgid "Extracting files"
+msgstr "Extrayendo ficheros"
+
+msgid "Extracting files into '{outputPath}'"
+msgstr "Extrayendo ficheros en '{outputPath}'"
+
+msgid "Extraction cancelled"
+msgstr "Extracción cancelada"
+
+msgid "Extraction completed"
+msgstr "Extracción completada"
+
+msgid "Failed to set execution flag"
+msgstr "No se ha podido activar el flag de ejecución"
+
+msgid "Failed to set metadata::sandbox flag"
+msgstr "No se ha podido activar el flag metadata::sandbox"
+
+msgid "Failed to set metadata::trusted flag"
+msgstr "No se ha podido activar el flag metadata::trusted"
+
+msgid "Find Files on Desktop"
+msgstr "Buscar ficheros en el Escritorio"
+
+msgid "Folder Creation Failed"
+msgstr "Falló la creación de la carpeta"
+
+msgid ""
+"For this functionality to work in Desktop Icons, you must install "
+"\"{programName}\" in your system."
+msgstr ""
+"Para disponer de esta funcionalidad en Desktop Icons, es necesario que "
+"instales \"{programName}\" en tu sistema."
+
+msgid "GnomeDesktop-4.0 GIR file not found"
+msgstr "Fichero GIR GnomeDesktop-4.0 no encontrado"
+
+msgid ""
+"GnomeDesktop-4.0.gir file is missing. Please, install the required package "
+"in your system."
+msgstr ""
+"No se ha encontrado el fichero GnomeDesktop-4.0.gir. Por favor, instálalo en "
+"tu sistema."
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "Resaltar el lugar de destino durante Drag'n'Drop"
+
+msgid "Home"
+msgstr "Carpeta personal"
+
+msgid "Icon size"
+msgstr "Tamaño de los iconos"
+
+msgid "Icons Arranged by this property"
+msgstr "Ordenar los iconos en base a esta propiedad"
+
+msgid "Invalid Permissions on AppImage File"
+msgstr "Permisos no válidos en el fichero AppImage"
+
+msgid "Invalid Permissions on Desktop File"
+msgstr "Permisos no válidos en el fichero .desktop"
+
+msgid ""
+"It seems that you have your system configured to force GTK to use X11. This "
+"works, but it's suboptimal. You should check your system configuration to "
+"fix this."
+msgstr ""
+"Parece que este sistema está configurado para forzar a GTK a usar X11.Aunque "
+"esto funciona, es subóptimo. Revise la configuración para corregir esto."
+
+msgid "Keep Arranged..."
+msgstr "Mantener ordenados"
+
+msgid "Keep Icons Arranged"
+msgstr "Mantener los iconos ordenados"
+
+msgid "Keep Icons Stacked"
+msgstr "Mantener los iconos apilados"
+
+msgid "Keep Stacked by type..."
+msgstr "Mantener agrupados por tipo..."
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Launch the file"
+msgstr "Ejecutar el fichero"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "Lanzar con la Tarjeta Gráfica Dedicada"
+
+msgid "Local files only"
+msgstr "Sólo ficheros locales"
+
+msgid "Move to Trash"
+msgstr "Mover a la papelera"
+
+msgid "Nautilus File Manager not found"
+msgstr "No se encontró el Gestor de ficheros Nautilus"
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "New Document"
+msgstr "Documento nuevo"
+
+msgid "New Folder"
+msgstr "Nueva carpeta"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "Nueva carpeta con {0} elemento"
+msgstr[1] "Nueva carpeta con {0} elementos"
+
+msgid "New filename"
+msgstr "Nuevo nombre de fichero"
+
+msgid "New icons alignment"
+msgstr "Alineamiento de nuevos iconos"
+
+msgid "New icons start corner"
+msgstr "Esquina para los nuevos iconos"
+
+msgid "No Extraction Folder"
+msgstr "No existe la carpeta de destino"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open All With Other Application..."
+msgstr "Abrir todo con otra aplicación"
+
+msgid "Open All..."
+msgstr "Abrir todo..."
+
+msgid "Open With Other Application"
+msgstr "Abrir con otra aplicación"
+
+msgid "Open in Terminal"
+msgstr "Abrir en una terminal"
+
+msgid ""
+"Paint the label text in black instead of white. Useful when using light "
+"backgrounds."
+msgstr ""
+"Pintar el texto de las etiquetas en negro en lugar de blanco. Útil cuando se "
+"utilizan fondos de color claro."
+
+msgid "Passphrase required for {filename}"
+msgstr "Se necesita una clave para {filename}"
+
+msgid "Password"
+msgstr "Clave"
+
+msgid "Password protected .zip, must be installed on Windows and Mac."
+msgstr "Zip protegido con clave, compatible con Windows y Mac."
+
+msgid "Paste"
+msgstr "Pegar"
+
+msgid "Properties"
+msgstr "Propiedades"
+
+msgid "Redo"
+msgstr "Rehacer"
+
+msgid "Removing partial file '{outputFile}'"
+msgstr "Borrando fichero parcial '{outputFile}'"
+
+msgid "Rename"
+msgstr "Renombrar…"
+
+msgid "Rename file"
+msgstr "Renombrar fichero"
+
+msgid "Rename folder"
+msgstr "Renombrar carpeta"
+
+msgid "Rename…"
+msgstr "Renombrar…"
+
+msgid "Run as a program"
+msgstr "Ejecutar como un programa"
+
+msgid "Select"
+msgstr "Seleccionar"
+
+msgid "Select All"
+msgstr "Seleccionar Todo"
+
+msgid "Select Extract Destination"
+msgstr "Seleccionar el destino para extraer"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr ""
+"La selección incluye un directorio. Debe comprimirse a un fichero primero."
+
+msgid "Send to..."
+msgstr "Enviar a..."
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr ""
+"Establece la esquina a partir de la cual los nuevos iconos se irán añadiendo."
+
+msgid "Set the size for the desktop icons."
+msgstr "Establece el tamaño de los iconos del escritorio."
+
+msgid "Settings"
+msgstr "Preferencias"
+
+msgid "Settings shared with Nautilus"
+msgstr "Configuración compartida con Nautilus"
+
+msgid "Show All in Files"
+msgstr "Mostrar todo en Files"
+
+msgid "Show Desktop in Files"
+msgstr "Mostrar el escritorio en Archivos"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "Permitir borrar permanentemente desde el menú contextual"
+
+msgid "Show a popup if running on X11Wayland"
+msgstr "Mostrar un popup si Ding se ejecuta en X11Wayland"
+
+msgid "Show external drives in the desktop"
+msgstr "Mostrar unidades externas en el escritorio"
+
+msgid "Show hidden files"
+msgstr "Mostrar archivos ocultos"
+
+msgid "Show image thumbnails"
+msgstr "Mostrar miniaturas de imágenes"
+
+msgid "Show in Files"
+msgstr "Mostrar en Files"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "Muestra en el escritorio las unidades de red montadas."
+
+msgid "Show network drives in the desktop"
+msgstr "Mostrar unidades de red en el escritorio"
+
+msgid "Show personal folder"
+msgstr "Mostrar la carpeta personal"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "Mostrar los discos duros conectados al ordenador."
+
+msgid "Show the personal folder in the desktop"
+msgstr "Mostrar la carpeta personal en el escritorio"
+
+msgid "Show the personal folder in the desktop."
+msgstr "Mostrar la carpeta personal en el escritorio."
+
+msgid "Show the trash icon in the desktop"
+msgstr "Mostrar la papelera en el escritorio"
+
+msgid "Show the trash icon in the desktop."
+msgstr "Mostrar la papelera en el escritorio."
+
+msgid "Show trash icon"
+msgstr "Mostrar la papelera"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "Mostrar un rectángulo en el punto de destino durante DnD"
+
+msgid "Single click"
+msgstr "Click simple"
+
+msgid "Size for the desktop icons"
+msgstr "Tamaño de los iconos del escritorio"
+
+msgid "Small"
+msgstr "Pequeño"
+
+msgid "Smaller archives but Linux and Mac only."
+msgstr "Archivos más pequeños, pero válidos sólo para Linux y Mac."
+
+msgid "Smaller archives but must be installed on Windows and Mac."
+msgstr "Ficheros más pequeños, pero sólo se pueden instalar en Windows y Mac."
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "Ordenar Home/Unidades/Papelera..."
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "Ordenar carpetas especiales - Home/Papelera/Unidades"
+
+msgid "Sort by Modified Time"
+msgstr "Ordenar por fecha de modificación"
+
+msgid "Sort by Name"
+msgstr "Ordenar por nombre"
+
+msgid "Sort by Name Descending"
+msgstr "Ordenar por nombre inverso"
+
+msgid "Sort by Size"
+msgstr "Ordenar por tamaño"
+
+msgid "Sort by Type"
+msgstr "Ordenar por tipo"
+
+msgid "Stack This Type"
+msgstr "Agrupar este tipo"
+
+msgid "Standard"
+msgstr "Estándar"
+
+msgid "Template Creation Failed"
+msgstr "Ha fallado la creación de la plantilla"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr ""
+"El gestor de ficheros Nautilus es necesario para que Desktop Icons NG "
+"funcione."
+
+msgid "The output file '{outputFile}' already exists."
+msgstr "El fichero '{outputFile}' ya existe."
+
+msgid ""
+"This .appimage File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr ""
+"Este fichero AppImage tiene permisos incorrectos. Haz click con el botón "
+"derecho para editar la Propiedades, y luego:\n"
+
+msgid ""
+"This .appimage file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"Este fichero appImage no es confiable, por lo que no se puede lanzar. Para "
+"permitirlo, haz click con el botón derecho, y luego:\n"
+"\n"
+"<b>Escoge \"Permitir lanzar\"</b>"
+
+msgid ""
+"This .desktop File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr ""
+"Este fichero .desktop tiene permisos incorrectos. Haz click con el botón "
+"derecho para editar la Propiedades, y luego:\n"
+
+msgid ""
+"This .desktop file has errors or points to a program without permissions. It "
+"can not be executed.\n"
+"\n"
+"\t<b>Edit the file to set the correct executable Program.</b>"
+msgstr ""
+"Este fichero .desktop tiene errores o apunta a un programa sin los permisos "
+"necesarios. No se puede lanzar.\n"
+"\n"
+"\t<b>Edita el fichero para que apunte al ejecutable correcto.</b>"
+
+msgid ""
+"This .desktop file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"Este fichero .desktop no es confiable, por lo que no se puede lanzar. Para "
+"permitirlo, haz click con el botón derecho, y luego:\n"
+"\n"
+"<b>Escoge \"Permitir lanzar\"</b>"
+
+msgid "Tiny"
+msgstr "Diminuto"
+
+msgid ""
+"To be able to work with compressed files, install file-roller and/or gir-1.2-"
+"gnomeAutoAr"
+msgstr ""
+"Para poder trabajar con ficheros comprimidos, instale file-roller y/o "
+"gir-1.2-gnomeAutoAr"
+
+msgid "Top-left corner"
+msgstr "Esquina superior-izquierda"
+
+msgid "Top-right corner"
+msgstr "Esquina superior-derecha"
+
+msgid "Trash"
+msgstr "Papelera"
+
+msgid "Type of Files to not Stack"
+msgstr "Tipos de ficheros que no se deben apilar"
+
+msgid "Unable to extract File, extraction Folder Does not Exist"
+msgstr "No se puede extraer el fichero, no existe la carpeta de destino"
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Unmount"
+msgstr "Desmontar"
+
+msgid "Unstack This Type"
+msgstr "Desagrupar este tipo"
+
+msgid "Use black for label text"
+msgstr "Utilizar negro para el texto de las etiquetas"
+
+msgid "Use dark text in icon labels"
+msgstr "Utilizar texto oscuro en las etiquetas de los iconos"
+
+msgid "Use sandboxing if available"
+msgstr "Usar sandboxing si está disponible"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr ""
+"Al añadir unidades y volúmenes al escritorio, añadirlos en el lado opuesto "
+"de la pantalla."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"Al ordenar los iconos en el escritorio, cambiar la posición de Home, "
+"papelera y unidades externas y de red"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"Durante una operación de Arrastrar'y'Soltar, muestra en qué lugar se "
+"depositará el icono."
+
+msgid ""
+"Whether DING should show a popup if it is running on X11Wayland, or the user "
+"decided to not show it anymore."
+msgstr ""
+"Si DING debe mostrar un popup indicando que está corriendo en X11Wayland,o "
+"si el usuario ha decidido no mostrarlo nunca más."
+
+msgid "{VisibleName} Application"
+msgstr "{VisibleName} Aplicación"
+
+msgid "{VisibleName} Application Selected"
+msgstr "{VisibleName} Aplicación Seleccionada"
+
+msgid "{VisibleName} Drive"
+msgstr "{VisibleName} Unidad"
+
+msgid "{VisibleName} Drive Selected"
+msgstr "{VisibleName} Unidad Seleccionada"
+
+msgid "{VisibleName} File"
+msgstr "{VisibleName} Fichero"
+
+msgid "{VisibleName} File Selected"
+msgstr "{VisibleName} Fichero Seleccionado"
+
+msgid "{VisibleName} Folder"
+msgstr "{VisibleName} Carpeta"
+
+msgid "{VisibleName} Folder Selected"
+msgstr "{VisibleName} Carpeta Seleccionada"
+
+msgid "{VisibleName} Group"
+msgstr "{VisibleName} Grupo"

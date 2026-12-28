@@ -1,0 +1,170 @@
+/* Light GTK 4 preference surfaces. Native widgets handle focus,
+   gestures, keyboard activation, delayed state confirmation and RTL. */
+@media (prefers-color-scheme: light) and (prefers-contrast: no-preference) {
+  list.boxed-list:not(.osd) {
+    border-radius:5px;
+    background-color:rgba(255,255,255,.78);
+    box-shadow:0 0 0 1px rgba(0,0,0,.058);
+  }
+  list.boxed-list > row:first-child, list.boxed-list > row:first-child.expander row.header {
+    border-top-left-radius:5px; border-top-right-radius:5px;
+  }
+  list.boxed-list > row:last-child, list.boxed-list > row:last-child.expander:not(:checked) row.header {
+    border-bottom-left-radius:5px; border-bottom-right-radius:5px;
+  }
+  list.boxed-list > row.activatable:not(.button):not(:selected):hover {background-color:rgba(0,0,0,.031);}
+  list.boxed-list > row.activatable:not(.button):not(:selected):active {background-color:rgba(0,0,0,.055);}
+  switch {
+    background:#00000006; border:0; box-shadow:inset 0 0 0 1px #00000072;
+    min-height:20px; min-width:40px; padding:0; border-radius:999px;
+  }
+  switch:hover { background:#0000000f; }
+  switch:active { background:#00000018; }
+  switch:checked {background:#0067c0; box-shadow:none;}
+  switch:checked:hover { background:#1975c5; }
+  switch:checked:active { background:#3385cd; }
+  switch > slider {
+    min-height:0; min-width:0; padding:0; border:0; margin:4px;
+    background:#0000009e; box-shadow:none; border-radius:999px;
+  }
+  switch:hover > slider { margin:3px; background:#0000009e; }
+  switch:active > slider, row.activatable:active switch > slider { margin:3px 0 3px 3px; }
+  switch:checked > slider {background:#fff;}
+  switch:checked:active > slider, row.activatable:active switch:checked > slider { margin:3px 3px 3px 0; }
+  switch:dir(rtl):active > slider, row.activatable:active switch:dir(rtl) > slider { margin:3px 3px 3px 0; }
+  switch:dir(rtl):checked:active > slider, row.activatable:active switch:dir(rtl):checked > slider { margin:3px 0 3px 3px; }
+
+  checkbutton > check, .split-row radio, checkbutton > radio {
+    -gtk-icon-source:none;
+    background-color:#00000006; background-repeat:no-repeat;
+    background-position:center; background-size:0px 0px;
+    box-shadow:inset 0 0 0 1px #00000072;
+    padding:0; border:none; min-height:20px; min-width:20px;
+  }
+  checkbutton > check { border-radius:4px; background-image:url("lights/choice-mark.svg"); }
+  .split-row radio, checkbutton > radio { border-radius:50%; background-image:url("lights/choice-circle.svg"); }
+  checkbutton:hover > check, checkbutton:hover > radio {background-color:#0000000f;}
+  checkbutton:active > check, checkbutton:active > radio {background-color:#00000018;}
+  checkbutton > check:checked, checkbutton > check:indeterminate, .split-row radio:checked, checkbutton > radio:checked {
+    background-color:#0067c0; background-size:12px 12px; box-shadow:none;
+  }
+  checkbutton > check:indeterminate { background-image:url("lights/choice-dash.svg"); }
+  checkbutton:hover > check:checked, checkbutton:hover > check:indeterminate, checkbutton:hover > radio:checked {background-color:#1975c5;}
+  checkbutton:hover > radio:checked, .split-row .activatable:hover radio:checked { background-size:14px 14px; }
+  checkbutton:active > check:checked, checkbutton:active > check:indeterminate, checkbutton:active > radio:checked {background-color:#3385cd;}
+  checkbutton:active > radio:checked, row.activatable:active checkbutton > radio:checked {background-size:10px 10px;}
+  checkbutton:active > radio:not(:checked), row.activatable:active checkbutton > radio:not(:checked) {background-size:4px 4px;}
+}
+@media (prefers-color-scheme: light) and (prefers-contrast: no-preference) and (prefers-reduced-motion: no-preference) {
+  switch, list.boxed-list > row.activatable:not(.button) {
+    transition:background-color 83ms linear,box-shadow 83ms linear,outline-color 167ms cubic-bezier(0,0,0,1),outline-width 167ms cubic-bezier(0,0,0,1),outline-offset 167ms cubic-bezier(0,0,0,1);
+  }
+  switch > slider {transition:margin 250ms cubic-bezier(0,0,0,1),background-color 83ms linear;}
+  checkbutton > check, .split-row radio, checkbutton > radio {
+    transition:background-color 83ms linear,background-size 250ms cubic-bezier(0,0,0,1),box-shadow 83ms linear;
+  }
+}
+@media (prefers-color-scheme: light) and (prefers-contrast: no-preference) and (prefers-reduced-motion: reduce) {
+  switch, switch > slider, checkbutton > check, .split-row radio, checkbutton > radio, list.boxed-list > row.activatable:not(.button) {transition:none;}
+}
+/* Keep each slider's value, marks and drag span in the toolkit. The
+   20px visual plus a 1px rim leaves the original travel distance intact. */
+@media (prefers-color-scheme: light) and (prefers-contrast: no-preference) {
+  scale > trough {background-color:#00000072;}
+  scale > trough > highlight {background-color:#0067c0;}
+  scale > trough > slider, scale.marks-before > trough > slider, scale.marks-after > trough > slider {
+    background-color:#fff; background-repeat:no-repeat; background-position:center;
+    background-image:url("lights/choice-accent.svg"); background-size:10.32px 10.32px;
+    border-radius:50%; transform:none;
+    box-shadow:0 0 0 1px rgba(0,0,0,.085), 0 1px 3px rgba(0,0,0,.13);
+  }
+  scale:hover > trough > slider {background-size:14px 14px;}
+  scale:active > trough > slider, scale > trough > slider:active {background-size:8.52px 8.52px;}
+  scale:disabled > trough > slider {background-size:14px 14px;box-shadow:0 0 0 1px rgba(0,0,0,.08);}
+
+  toggle-group:not(.flat) {
+    background-color:rgba(0,0,0,.044);border-radius:6px;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.044);
+  }
+  toggle-group:not(.flat) > toggle {
+    border-radius:4px; background-size:0 3px; background-position:50% bottom;
+    background-image:url("lights/underline-symbolic.svg"); background-repeat:no-repeat;
+  }
+  toggle-group:not(.flat) > toggle:checked {
+    background-color:white; background-size:18px 3px;
+    box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.045);
+  }
+  toggle-group:not(.flat) > toggle:disabled {opacity:.55;}
+}
+@media (prefers-color-scheme: light) and (prefers-contrast: no-preference) and (prefers-reduced-motion: no-preference) {
+  scale > trough > slider {
+    transition: background-size 167ms cubic-bezier(0,0,0,1),
+      outline-width 167ms ease-out, outline-color 167ms ease-out, outline-offset 167ms ease-out;
+  }
+  scale:hover > trough > slider, scale:active > trough > slider, scale > trough > slider:active {transition-duration:250ms;}
+  toggle-group:not(.flat) > toggle {transition:none;}
+  toggle-group:not(.flat) > toggle > image, toggle-group:not(.flat) > toggle > label {
+    transition:transform 167ms cubic-bezier(0,0,0,1);
+  }
+  toggle-group:not(.flat) > toggle:active > image, toggle-group:not(.flat) > toggle:active > label {transform:scale(.955);}
+}
+@media (prefers-color-scheme: light) and (prefers-contrast: no-preference) and (prefers-reduced-motion: reduce) {
+  scale > trough > slider, toggle-group:not(.flat) > toggle {transition:none;animation:none;}
+}
+
+/* Follow the selected UI family in the desktop's bundled GTK utilities. */
+window.manager, window.calc, window.calc .result, window.winrun, window.explorer {
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+/* Animate only the painted baseline. The editable and IM cursor stay still. */
+@media (prefers-contrast: no-preference) {
+  entry:not(.error):not(.warning):not(:disabled),
+  window.winrun .input {
+    background-image:linear-gradient(to right,#0067c0,#0067c0);
+    background-size:0% 2px;
+    background-repeat:no-repeat;
+    background-position:center bottom;
+    background-origin:padding-box;
+  }
+}
+@media (prefers-contrast: no-preference) {
+  entry:not(.error):not(.warning):not(:disabled):focus-within,
+  window.winrun .input:focus-within {
+    background-size:100% 2px;
+    outline:none;
+    box-shadow:none;
+  }
+}
+@media (prefers-contrast: no-preference) and (prefers-color-scheme: dark) {
+  entry:not(.error):not(.warning):not(:disabled),
+  window.winrun .input {
+    background-image:linear-gradient(to right,#60cdff,#60cdff);
+  }
+}
+@media (prefers-contrast: no-preference) and (prefers-reduced-motion: no-preference) {
+  entry:not(.error):not(.warning):not(:disabled),
+  window.winrun .input {
+    transition:background-size 167ms cubic-bezier(1,0,1,1), background-color 83ms linear, border-color 83ms linear;
+  }
+}
+@media (prefers-contrast: no-preference) and (prefers-reduced-motion: reduce) {
+  entry:not(.error):not(.warning):not(:disabled),
+  window.winrun .input {
+    transition:none;
+  }
+}
+@media (prefers-contrast: no-preference) and (prefers-reduced-motion: no-preference) {
+  entry:not(.error):not(.warning):not(:disabled):focus-within,
+  window.winrun .input:focus-within {
+    transition:background-size 167ms cubic-bezier(0,0,0,1), background-color 83ms linear, border-color 83ms linear;
+  }
+}
+@media (prefers-contrast: no-preference) and (prefers-reduced-motion: reduce) {
+  entry:not(.error):not(.warning):not(:disabled):focus-within,
+  window.winrun .input:focus-within {
+    transition:none;
+  }
+}
+/* Win+R draws the edge on its containing field. */
+window.winrun .input entry { background-image:none; }

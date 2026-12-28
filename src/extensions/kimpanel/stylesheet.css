@@ -1,0 +1,36 @@
+.popup-menu-boxpointer.kimpanel-popup-boxpointer {
+  -arrow-rise: 0;
+  -arrow-base: 0;
+  -arrow-border-width: 0;
+  -arrow-border-radius: 0;
+  -boxpointer-gap: 2px;
+}
+.popup-menu-content.kimpanel-popup-content {
+  padding: 5px;
+  border-radius: 9px;
+  color: #17191c;
+  background-color: #ffffff;
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.065);
+}
+.ime-mode { height: 24px; padding: 3px 7px; color: #18191c; }
+.kimpanel-label {font-weight:normal; padding: 4px 8px; }
+.ime-choice, .ime-control {
+  height: 34px;
+  padding: 0;
+  border-radius: 5px;
+  color: #18191c;
+  transition-duration: 83ms;
+}
+.ime-choice:hover, .ime-control:hover { background-color: #f4f5f6; }
+.ime-choice:selected { background-color: #edf0f4; }
+.ime-choice:selected:hover { background-color: #e8ebef; }
+.ime-choice:active, .ime-control:active { background-color: #e4e7ed; }
+.ime-accent {width: 2px; height: 16px; border-radius: 1px; background-color: #0067c0; }
+.ime-number {font-size: 12px; font-family:"Microsoft YaHei"; font-weight: 400; padding: 0 5px 0 6px; color: #66696e;}
+.ime-word {padding-right: 9px; max-width: 220px;}
+.ime-actions {padding-left: 2px;}
+.ime-control {width: 26px;}
+.ime-chevron {icon-size: 14px;}
+.minwidth-zero {min-width: 0;}
+.icon-disable {color:rgba(150,150,150,0.5);}

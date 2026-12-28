@@ -1,0 +1,13 @@
+[package]
+name="win-explorer"
+version="1.0.0"
+edition="2024"
+publish=false
+license = "GPL-2.0-or-later"
+[dependencies]
+gtk={package="gtk4",version="0.10",features=["v4_16"]}
+[profile.release]
+strip=true
+opt-level=2
+[profile.dev]
+debug=0

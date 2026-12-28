@@ -1,0 +1,29 @@
+#!/bin/sh
+# Only style this ordinary user program. Don't export a global Qt style.
+stock=/usr/bin/fcitx5-config-qt
+dir="$HOME/.local/lib/desktop-input"
+plugin="$dir/styles/libinputstyle.so"
+if [ "${WINBAR_NATIVE_INPUT:-}" = 1 ] || [ -n "${QT_STYLE_OVERRIDE:-}" ] ||
+   [ ! -r "$plugin" ] || [ ! -x /usr/bin/sha256sum ] ||
+   [ "$(/usr/bin/sha256sum "$stock" /usr/lib/libQt6Widgets.so.6 "$plugin" 2>/dev/null)" != "@APP@  $stock
+@LIB@  /usr/lib/libQt6Widgets.so.6
+@STYLE@  $plugin" ]; then
+    exec "$stock" "$@"
+fi
+for option in "$@"; do
+    case "$option" in
+        -style|-style=*|--style|--style=*) exec "$stock" "$@" ;;
+    esac
+done
+# Qt also rescales the Wayland surface for QT_FONT_DPI. Apply a font
+# override to text alone so the client decoration still spans the window.
+unset WININPUT_FONT_DPI
+case "${QT_QPA_PLATFORM:-wayland}:${QT_WAYLAND_DECORATION:-}:${QT_FONT_DPI:-}" in
+    wayland:sonoma:[1-9][0-9]|wayland:sonoma:[1-9][0-9][0-9])
+        if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+            export WININPUT_FONT_DPI="$QT_FONT_DPI"
+            unset QT_FONT_DPI
+        fi ;;
+esac
+export QT_PLUGIN_PATH="$dir${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+exec "$stock" -style FluentSettings "$@"

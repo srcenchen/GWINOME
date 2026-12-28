@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Run
+Name[zh_CN]=运行
+Keywords=Command;Win+R;
+Keywords[zh_CN]=命令;打开;Run;Win+R;
+Exec="@DIR@/winbar-run"
+Icon=@DIR@/icons/run.svg
+StartupWMClass=local.winbar.Run
+StartupNotify=true
+Categories=Utility;
+Terminal=false

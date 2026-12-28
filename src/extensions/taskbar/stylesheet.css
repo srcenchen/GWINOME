@@ -1,0 +1,781 @@
+#notification-container { margin:0 12px 10px 0; }
+.notification-banner { width:346px; margin:0; border-radius:9px; background-color:#ffffff; color:#1e2227; border:1px solid rgba(0,0,0,0.10); box-shadow:0 5px 16px rgba(0,0,0,0.14); }
+.kimpanel-popup-content.popup-menu-content { padding:5px; border-radius:9px; color:#17191c; background-color:#ffffff; border:1px solid rgba(0,0,0,0.12); }
+.kimpanel-candidate-item.popup-menu-item { height:1.5em; padding:5px 8px; border-radius:5px; color:#151a21; }
+.kimpanel-candidate-item.popup-menu-item:active, .kimpanel-candidate-item.popup-menu-item:hover { background-color:#e9edf5; color:#12161b; }
+.winbar, .flow-card, .flow-overflow { font-family:"Microsoft YaHei"; font-weight:400; color:#14171c; }
+.winbar {background-color:#ffffff;box-shadow:inset 0 1px 0 #e6e8ec;}
+.win-tile,.flow-chevron,.win-native,.flow-button,.flow-square,.flow-tray-item { color:#17191c; border-radius:5px; padding:0; margin:0; transition-duration:83ms; }
+.flow-chevron:hover,.flow-chevron:checked,.win-native:hover,.win-native:active,.flow-tray-item:hover { background-color:#f0f2f5; }
+.win-tile:active { background-color:#e4e7eb; }
+.win-focused,.win-focused:hover { background-color:#eff2f6;box-shadow:0 1px 0 rgba(36,58,86,0.065); }
+.win-tile {transition-duration:0ms;}
+.win-light {background-color:#f0f2f5;border-radius:5px;}
+.win-light-on {background-color:#e6ebf1;}
+.win-hover-native:hover {background-color:#f0f2f5;}
+.win-hover-native:checked {background-color:#eff2f6;}
+.win-hover-native {transition-duration:83ms;}
+.win-tile.win-focused:active {background-color:#dce5ee;}
+.win-attention {background-color:#fde7e9;}
+.win-tile.win-group,.win-tile.win-group:hover {background-color:transparent;box-shadow:none;}
+.wa-front,.wa-back,.wa-pulse {border-radius:5px;}
+.wa-rim {background-color:white;border-radius:5px;}
+.win-tile.win-group .win-light {background-color:rgba(42,60,75,0.06);}
+.wa-idle {background-color:#f6f7f9;box-shadow:0 1px 0 rgba(36,58,86,0.09);}
+.wa-focused {background-color:#eff2f6;box-shadow:0 1px 0 rgba(36,58,86,0.08);}
+.wa-attention {background-color:#fde7e9;}
+.wa-pulse {background-color:rgba(196,43,28,0.19);}
+.wa-progress {border-radius:2px;background-color:#0067c0;}
+.wa-progress.wa-alert {background-color:#c42b1c;}
+.wa-bubble {background-color:#c42b1c;border:1px solid #fff;border-radius:10px;}
+.wa-digit {font-family:"Microsoft YaHei";font-weight:600;font-size:10px;color:white;text-align:center; padding:0; margin:0;}
+.win-line {border-radius:2px;}
+.win-stack {background-color:rgba(100,116,134,0.32);border-radius:2px;}
+.win-desktop {border:0; border-left:1px solid rgba(46,62,84,0.12); }
+.win-desktop:hover {background-color:#e9edf1;}
+.win-native.panel-button,.win-native.panel-button .system-status-icon {color:#151b22; padding:0 4px;icon-size:18px;}
+.win-native.panel-button .panel-status-menu-box {spacing:0;}
+.win-native.panel-button.clock-display {padding:0; margin:0; }
+.win-native.panel-button.clock-display .clock-display-box {padding:0; margin:0;}
+.win-mirror {spacing:8px;color:#131a22;}
+.win-language {color:#151b22; font-size:16px; font-weight:400;}
+.flow-clock {padding:0 4px 0 2px;color:#111620; font-weight:400; font-size:12px; spacing:1px; }
+.flow-overflow {background-color:#ffffff;border:1px solid rgba(40,60,90,0.12);border-radius:10px;box-shadow:0 6px 22px rgba(22,42,78,0.19);padding:8px;spacing:2px;}
+.flow-tray-row {spacing:3px;}
+.flow-tray-row .panel-button,.flow-tray-item {width:38px;height:38px;color:#191c24;}
+.flow-tray-item:hover,.flow-tray-row .panel-button:hover {background-color:rgba(0,20,52,0.07);}
+.flow-button {width:42px;height:40px;}
+.flow-button:hover,.flow-button:focus,.flow-square:hover,.flow-square:focus {background-color:#f1f3f5;}
+.flow-button:active,.flow-square:active {background-color:rgba(0,0,0,0.055);}
+.flow-card {background-color:#ffffff;border:1px solid rgba(55,66,85,0.13);border-radius:10px;box-shadow:0 9px 30px rgba(9,29,50,0.22);color:#151a21;}
+.flow-body {padding:27px 30px 20px 30px;spacing:16px;}
+.flow-entry {font-size:14px;color:#11161d;background-color:#ffffff;border:1px solid rgba(18,35,60,0.11);border-radius:19px;padding:8px 14px;caret-color:#1b283c;selection-background-color:#0067a6;box-shadow:none;}
+.flow-entry:focus {border-color:rgba(0,100,190,0.5);box-shadow:none;}
+.flow-entry StIcon {icon-size:16px;padding-right:8px;color:#0067c0;}
+.flow-entry .hint-text {color:#515d68;}
+.flow-heading {font-size:15px;font-weight:650;padding-left:10px;}
+.flow-section {padding:3px 0 0 0;}
+.flow-small {border-radius:5px; padding:4px 12px; font-size:12px; color:#1b2028; background-color:#ffffff; border:1px solid rgba(0,0,0,0.08);box-shadow:0 1px 1px rgba(0,0,0,0.05);}
+.flow-small:hover,.flow-small:focus {background-color:#f1f3f6;}
+.flow-grid {spacing:4px;}
+.flow-category {font-size:13px;font-weight:600;padding:9px 0 6px 10px;color:#1b3655;border-bottom:1px solid rgba(26,39,57,0.08);}
+.flow-square {padding:9px 2px;font-size:12px;}
+.flow-square StBoxLayout {spacing:7px;}
+.flow-foot {border-radius:0 0 10px 10px;background-color:#fafafa;border-top:1px solid rgba(0,0,0,0.06);padding:10px 34px;spacing:10px;}
+.quick-settings, .datemenu-popover, .popup-menu-content, .switcher-list, .osd-window {border-radius:9px; font-family:"Microsoft YaHei";}
+.quick-settings .quick-toggle, .quick-settings .quick-toggle-menu-button {border-radius:6px; background-color:#ffffff; color:#18212a; border:1px solid rgba(0,0,0,0.07);font-size:13px;}
+.quick-settings .quick-toggle:checked, .quick-settings .quick-toggle-menu-button:checked {background-color:#0067c0;color:white;}
+.quick-settings .quick-toggle:hover, .quick-settings .quick-toggle-menu-button:hover {background-color:#d8e6f9;color:#122335;}
+.quick-settings .quick-toggle:checked:hover, .quick-settings .quick-toggle-menu-button:checked:hover {background-color:#1974c7;color:white;}
+.quick-settings .quick-toggle-has-menu {border-radius:6px 0 0 6px;}
+.quick-settings .quick-toggle-menu-button {border-radius:0 6px 6px 0;}
+.popup-menu-content,.switcher-list,.osd-window {background-color:#ffffff;color:#1b2025;}
+.popup-menu-item {border-radius:5px;}
+.popup-menu-content .popup-menu-item:hover,.popup-menu-content .popup-menu-item:focus {background-color:#f1f3f6;color:#1b2025;}
+.datemenu-popover .calendar-day {border-radius:20px;}
+.datemenu-popover .calendar-day:selected {background:#0067c0;color:white;}
+.switcher-list .item-box:selected {background-color:rgba(0,103,192,0.16);border-radius:7px;}
+
+.kimpanel-popup-boxpointer { -arrow-rise:0px;-arrow-base:0px; -arrow-border-width:0; }
+.kimpanel-candidate-item.popup-menu-item:active { box-shadow:inset 3px 0 0 #0067c0; }
+.win-tile.win-attention .win-light {background-color:#f9d5d8;}
+.win-native.panel-button .panel-status-indicators-box {spacing:0;}
+.flow-heading.flow-recommended { padding-top:10px; padding-bottom:5px; }
+.flow-recent {height:44px;padding:0 10px; border-radius:5px;color:#18212d;font-size:13px;}
+.flow-recent:hover,.flow-recent:focus,.flow-power-item:hover,.flow-power-item:focus {background:#eff2f6;}
+.flow-recent-cell,.flow-power-row {spacing:13px;}
+.flow-power,.flow-snap {padding:6px;background-color:#ffffff; border:1px solid rgba(17,28,46,0.13);border-radius:9px; box-shadow:0 5px 16px rgba(0,12,36,0.13);color:#161d24;}
+.flow-power-item {width:144px;padding:8px 11px;font-size:13px;border-radius:4px;color:#161d24;}
+.flow-snap {padding:0;}
+.popup-menu-content.win-controls {
+  border-radius:9px; color:#181a1f; border:1px solid rgba(40,47,64,0.13);
+  background-color:#ffffff; box-shadow:0 4px 16px rgba(0,0,0,0.14);
+  margin-bottom:8px; font-weight:400;
+}
+.win-controls .quick-settings-grid .quick-slider {padding:2px 0;}
+.win-controls .quick-settings-grid .icon-button {border-radius:5px;background-color:transparent;}
+.win-controls .quick-settings-grid .icon-button,
+.win-controls .quick-settings-grid .icon-button StIcon { color:#1a1a1a; }
+.win-controls .quick-settings-grid .icon-button:hover {background-color:rgba(20,30,45,0.07);}
+
+/* Live window switcher and task view */
+.win-switch-panel,.win-view-pager {
+    background-color:#ffffff;
+    border:1px solid #dfe2e6;
+    border-radius:12px;
+    box-shadow:0 5px 19px rgba(27,49,81,0.13);
+}
+.win-switch-item {
+    padding:0;
+    border-radius:8px;
+    border:2px solid transparent;
+    background-color:#ffffff;
+    transition-duration:83ms;
+}
+.win-switch-item:hover {background-color:#f0f3f5;}
+.win-switch-item:selected {
+    background-color:#eef5ff;
+    border-color:#0067c0;
+}
+.win-switch-title,.win-view-pager {
+    font-family:"Microsoft YaHei";
+    font-size:13px;
+    font-weight:400;
+    color:#16181c;
+}
+.win-switch-close {
+    color:#20242a;
+    border-radius:4px;
+    padding:0;
+    transition-duration:83ms;
+}
+.win-switch-close:hover {background-color:#c42b1c;color:white;}
+.win-view-veil {background-color:rgba(242,246,251,.24);}
+.win-night .win-view-veil {background-color:rgba(13,19,30,.36);}
+.win-view-base {background-color:#bacdde;}
+.win-night .win-view-base {background-color:#1c2430;}
+.win-view-grid .win-switch-item {
+    background-color:#ffffff;
+    box-shadow:0 3px 12px rgba(25,43,75,0.11);
+}
+.win-view-grid .win-switch-item:selected {
+    background-color:#ffffff;
+    border-color:#0067c0;
+}
+.win-view-pager {padding:5px 12px;}
+.win-thumbnails,.win-task-label {
+    background-color:#ffffff;
+    border-radius:8px;
+    border:1px solid #dfe2e6;
+    box-shadow:0 4px 16px rgba(16,37,65,0.15);
+}
+.win-thumbnails .win-switch-item {
+    border:0;
+    border-radius:6px;
+    background-color:transparent;
+}
+.win-thumbnails .win-switch-item:hover,.win-thumbnails .win-switch-item:active {
+    background-color:#f0f3f6;
+}
+.win-thumbnails .win-switch-item:selected {background-color:#e9f2fb;}
+.win-preview-cursor {border:2px solid #0067c0;border-radius:6px;}
+.win-thumbnails .win-switch-close:hover {background-color:#c42b1c;color:white;}
+.win-thumbnails .win-switch-title,.win-thumb-pages,.win-task-label {
+    font-family:"Microsoft YaHei";
+    font-size:12px;
+    font-weight:400;
+    color:#1c2128;
+}
+.win-task-label {border-radius:5px;padding:6px 10px;}
+
+.win-tray-pin .flow-tray-item,.win-tray-pin .panel-button {width:28px;height:40px;padding:0;margin:0;border-radius:4px;color:#17191c;}
+.win-tray-pin .panel-button:hover,.win-tray-pin .flow-tray-item:hover {background-color:#edf0f3;}
+.flow-tray-row .panel-button,.win-tray-pin .panel-button {padding:0;margin:0;border-radius:4px;}
+.win-tray-pin .appindicator-box,.flow-tray-row .appindicator-box {padding:0;margin:0;spacing:0;}
+.win-tray-pin .system-status-icon,.flow-tray-row .system-status-icon {padding:0;margin:0;icon-size:17px;}
+.win-tray-pin .appindicator-label {font-size:0px;}
+.win-tray-marker {background-color:#0067c0;border-radius:2px;}
+.flow-chevron:drop {background-color:rgba(0,103,192,0.16);}
+.flow-no-icons {color:#5b646f;padding:12px 10px;font-size:12px;}
+.flow-recent,.flow-small,.flow-power-item {transition-duration:83ms;}
+
+/* Keep each status glyph in the middle of its full pointer target. */
+.flow-overflow {padding:10px; spacing:8px;}
+.flow-tray-row {spacing:10px;}
+.flow-tray-row .panel-button,.win-tray-pin .panel-button,.flow-tray-item {
+  border-radius:6px; transition-duration:83ms;
+}
+.flow-tray-row .panel-button:hover,.flow-tray-item:hover {background-color:#edf0f4;}
+.flow-tray-row .panel-button .appindicator-box {padding:0 9px;spacing:0;}
+.win-tray-pin .panel-button .appindicator-box {padding:0 4px;spacing:0;}
+.flow-tray-row .panel-button .appindicator-icon {icon-size:20px;padding:0;margin:0;}
+.win-tray-pin .panel-button .appindicator-icon {icon-size:20px;padding:0;margin:0;}
+.win-native.panel-button .system-status-icon {padding:0 6px;}
+.win-native.panel-button .clock-display-box .flow-clock,
+.winbar .flow-clock {padding:0 2px;spacing:1px;text-align:center;}
+.winbar .flow-clock StLabel {min-width:82px;text-align:center;}
+.win-native.panel-button .panel-status-indicators-box Gjs_status_powerProfiles_Indicator,
+.win-native.panel-button .panel-status-indicators-box Gjs_status_powerProfiles_Indicator StIcon.system-status-icon {
+  width:0; min-width:0; max-width:0; height:0; max-height:0; padding:0; margin:0; icon-size:1px;
+  -st-icon-style:symbolic; color:rgba(0,0,0,0);
+}
+.win-start-drop { background-color:rgba(0,103,192,.045); border:1px solid rgba(0,103,192,.38);border-radius:7px; }
+.flow-empty-start {color:#59616c;padding:26px 0;font-size:13px;}
+.flow-square {transition-duration:83ms;border-radius:6px;}
+.win-pin-menu {spacing:2px;}
+.win-pin-menu .flow-power-item {width:172px; padding:8px 10px;transition-duration:83ms;}
+.win-actions {border-radius:9px;padding:6px;spacing:2px;}
+.win-tray-pin.tray-wide .flow-tray-item,.win-tray-pin.tray-wide .panel-button {width:34px;}
+.win-tray-pin.tray-wide .panel-button.win-indicator .appindicator-box,
+.flow-tray-row .panel-button.win-indicator .appindicator-box {padding:0;spacing:0;}
+.win-tray-pin .win-indicator .appindicator-box StBin,
+.flow-tray-row .win-indicator .appindicator-box StBin {max-width:0;max-height:0;padding:0;}
+/* The icon face starts 5 DIP inside the taskbar. Leave 8 DIP above it. */
+.popup-menu.panel-menu.win-indicator-menu, .popup-menu.win-indicator-menu {
+    margin:0; -arrow-rise:0px; -arrow-base:0px; -boxpointer-gap:13px;
+}
+.win-blank-menu { -arrow-rise:0px; -arrow-base:0px; -arrow-border-width:0; margin-bottom:6px; }
+.popup-menu-content.win-blank-actions {
+    padding:4px; border-radius:8px; background:#ffffff; border:1px solid #dde0e5;
+    box-shadow:0 4px 14px rgba(0,0,0,.13);
+}
+.win-blank-actions .popup-menu-item {
+    width:170px; padding:8px 12px; spacing:10px; font-size:14px;
+    font-weight:400; color:#191c21; transition-duration:83ms;
+}
+.win-blank-actions .popup-menu-icon {icon-size:16px;-st-icon-style:regular;}
+.win-focus-ring {border:2px solid #1e2024;border-radius:6px;box-shadow:inset 0 0 0 1px #ffffff;}
+
+/* Notification center and calendar occupy separate rectangular surfaces. */
+.popup-menu-content.wc-surface {background-color:transparent; border:none; box-shadow:none; spacing:0; padding:0;}
+.wc-stack {spacing:10px;color:#1b1b1b;font-weight:400;font-size:14px;}
+.wc-card {background-color:white; border-radius:9px; border:1px solid rgba(0,0,0,.12); box-shadow:0 4px 13px rgba(0,0,0,.13);color:#1b1b1b;}
+.wc-notices {padding:0 10px 8px;}
+.wc-head {height:51px; padding:0 5px 0 10px;spacing:10px;}
+.wc-title {font-size:14px;font-weight:600;}
+.wc-dnd, .wc-clear, .wc-fold, .wc-run, .wc-trim {
+    border:1px solid #e5e5e5; border-bottom-color:#d1d1d1; border-radius:5px;
+    background-color:white;color:#1b1b1b; transition-duration:83ms;
+}
+.wc-clear {padding:0 10px;height:25px;font-size:12px;}
+.wc-dnd {width:26px;height:25px;}
+.wc-dnd:checked {background-color:#0067c0; color:white;border-color:#0067c0;}
+.wc-action,.wc-day,.wc-today {background-color:transparent;transition-duration:83ms;border-radius:4px;}
+.wc-action,.wc-trim {width:32px;height:30px;}
+.wc-dnd:hover,.wc-clear:hover,.wc-fold:hover,.wc-action:hover,.wc-trim:hover,.wc-run:hover,.wc-today:hover,.wc-day:hover {background-color:#f1f2f3;}
+.wc-dnd:checked:hover {background-color:#1874c5;}
+.wc-action:active,.wc-trim:active,.wc-clear:active,.wc-run:active,.wc-fold:active { background-color:#eaeaec; }
+.wc-dnd:focus,.wc-clear:focus,.wc-action:focus,.wc-fold:focus,.wc-run:focus,.wc-trim:focus,.wc-today:focus,.wc-day:focus {box-shadow:inset 0 0 0 1.5px #1b1b1b;}
+.wc-notices .message-list-placeholder {color:#626262;font-size:14px;font-weight:400;}
+.wc-notices .message-list-placeholder StLabel {color:#626262;font-size:14px;font-weight:400;}
+.wc-notices .message-list {color:#202020;}
+.wc-notices .message-list .message {border:1px solid #ebebeb;background-color:#fafafa;color:#1b1b1b;border-radius:6px;box-shadow:none;}
+.wc-notices .message-list .message:hover {background-color:#f4f4f4;}
+.wc-top {height:49px; padding:0 16px 0 14px;border-bottom:1px solid #ebebeb; }
+.wc-today {height:32px;padding:0 6px;}
+.wc-date,.wc-month {font-size:14px;font-weight:600;}
+.wc-fold {height:24px;width:24px;}
+.wc-month-row {padding:0 15px 0 23px;spacing:12px;}
+.wc-action {color:#484848;}
+.wc-weekday,.wc-day {font-size:13px;font-weight:400;}
+.wc-day {border-radius:24px;color:#191919;}
+.wc-day.wc-other {color:#8c8c8c;}
+.wc-day.wc-current {color:white;background-color:#0067c0;}
+.wc-day.wc-current:hover {background-color:#1676c8;}
+.wc-day.wc-selected {color:#005fb8;box-shadow:inset 0 0 0 1.5px #0067c0;}
+.wc-footer {height:58px;border-top:1px solid #e7e7e7;padding:0 16px;}
+.wc-run {height:30px;padding:0 13px;}
+.wc-run-content {spacing:7px;}
+.wc-counter,.wc-run {font-size:14px;font-weight:400;}
+.popup-menu.panel-menu.wc-pointer, .popup-menu.wc-pointer {
+    margin:0; -arrow-rise:0px; -arrow-base:0px; -boxpointer-gap:0px; -arrow-border-width:0px;
+}
+.wc-notices .message .message-header .message-close-button,
+.notification-banner .message-header .message-close-button,
+.wc-notices .message .message-header .message-expand-button {
+    background-color:transparent; border-radius:4px; padding:4px; box-shadow:none; color:#4d4d4d;
+}
+.wc-notices .message .message-header .message-close-button:hover,
+.notification-banner .message-header .message-close-button:hover,
+.wc-notices .message .message-header .message-expand-button:hover {background-color:#ebeced;}
+
+.popup-menu-content.win-controls {width:320px; padding:20px 19px 7px; margin:0 12px 17px 0;}
+.win-controls .quick-settings-grid {spacing-columns:10px;spacing-rows:12px;}
+/* The native toggle owns input and focus. Only its rounded face paints
+ * the fill, including when the stock :checked:hover rule also matches. */
+.win-controls .quick-settings-grid .wc-toggle,
+.win-controls .quick-settings-grid .wc-toggle-content,
+.win-controls .quick-settings-grid .quick-toggle.button.wc-toggle-content {
+    min-width:0; min-height:0; margin:0; padding:0; spacing:0; border:0; border-radius:0;
+    background-color:transparent;box-shadow:none; color:#191919;
+}
+.win-controls .wc-toggle > .wc-toggle-stack {spacing:6px; padding:0; margin:0;}
+.win-controls .wc-toggle .wc-split {spacing:0; padding:0; margin:0;}
+.win-controls .wc-toggle .wc-face,
+.win-controls .wc-toggle .wc-split .quick-toggle-menu-button {
+    height:44px;min-height:0; min-width:0; padding:0; margin:0;
+    border:1px solid #e6e6e6; border-bottom-color:#d5d5d5; border-radius:5px;
+    background-color:#ffffff; color:#1a1a1a; transition-duration:83ms; box-shadow:none;
+}
+.win-controls .wc-toggle .wc-face .quick-toggle-icon {icon-size:18px; padding:0;margin:0;}
+.win-controls .wc-toggle .wc-caption {spacing:0; padding:0; margin:0;}
+.win-controls .wc-toggle .wc-caption .quick-toggle-title {font-size:12px; font-weight:400; color:#1a1a1a;}
+.win-controls .wc-toggle .wc-split .wc-face {border-radius:5px 0 0 5px; border-right:0;}
+.win-controls .wc-toggle .wc-split .wc-divider {min-width:1px;width:1px;margin:0; padding:0;background-color:#e5e5e5;}
+.win-controls .wc-toggle:checked .wc-split .wc-divider {background-color:#3385cb;}
+.win-controls .wc-toggle .wc-split .quick-toggle-menu-button {width:39px;border-radius:0 5px 5px 0; border-left:0;}
+.win-controls .wc-toggle .wc-split .quick-toggle-menu-button StIcon {icon-size:12px;}
+.win-controls .wc-toggle-content:hover .wc-face,
+.win-controls .wc-toggle .wc-split .quick-toggle-menu-button:hover {background-color:#f4f4f4;}
+.win-controls .wc-toggle-content:checked .wc-face,
+.win-controls .wc-toggle .wc-split .quick-toggle-menu-button:checked {background-color:#0067c0; color:white; border-color:#0067c0;}
+.win-controls .wc-toggle-content:checked:hover .wc-face,
+.win-controls .wc-toggle .wc-split .quick-toggle-menu-button:checked:hover {background-color:#1473c6; border-color:#1473c6; color:white;}
+.win-controls .wc-toggle-content:focus .wc-face,
+.win-controls .wc-toggle .wc-split .quick-toggle-menu-button:focus {box-shadow:inset 0 0 0 1px #181818;}
+.win-controls .quick-settings-system-item .wc-controls-footer {border-top:1px solid #ededed; padding-top:6px; spacing:4px;}
+.win-controls .quick-settings-system-item .wc-controls-footer .icon-button {padding:8px;}
+.quick-toggle-menu {border-radius:8px; background-color:white; color:#1b1b1b;}
+.win-controls .quick-settings-grid .quick-slider .slider {
+    color:white; -slider-handle-radius:10px; -barlevel-height:4px;
+    -barlevel-active-background-color:#0067c0; -barlevel-background-color:#989898;
+}
+.win-controls .quick-settings-grid .quick-slider .slider:hover {color:white;}
+.wc-clock-context {margin-right:12px;}
+.wc-clock-context .popup-menu-item {width:190px;min-height:22px;padding:6px 12px;}
+.wc-clock-context .popup-menu-icon {-st-icon-style:symbolic;}
+.win-controls .quick-settings-grid .wc-toggle .wc-split .quick-toggle-menu-button {
+    min-height:0; margin:0; height:44px; padding:0; border-width:1px 1px 1px 0;
+}
+.win-controls .wc-toggle .wc-split .wc-divider {height:44px;}
+
+.wc-glyph {background-size:contain;}
+.wc-quiet-glyph {background-image:url("icons/center-quiet.svg");}
+.wc-bell-glyph {background-image:url("icons/center-bell.svg");}
+.wc-stop-glyph {background-image:url("icons/center-stop.svg");}
+.wc-play-glyph {background-image:url("icons/center-play.svg");}
+.wc-chevron-glyph {background-image:url("icons/center-chevron.svg");}
+.wc-up-glyph {background-image:url("icons/center-up.svg");}
+.wc-down-glyph {background-image:url("icons/center-down.svg");}
+.wc-minus-glyph {background-image:url("icons/center-minus.svg");}
+.wc-plus-glyph {background-image:url("icons/center-plus.svg");}
+
+/* Snap layouts, Snap bar and live window selection */
+.flow-snap .flow-zone {padding:0;border:1px solid #a9acb1;background-color:#e5e6e9;border-radius:4px;transition-duration:83ms;}
+.flow-snap .flow-zone:hover,.flow-snap .flow-zone:selected,.flow-snap .flow-zone:focus {background-color:#0067c0;border-color:#005fb8;}
+.flow-snap .flow-zone:active {background-color:#00539a;}
+.flow-snap .flow-zone.sn-unavailable {background-color:#f4f4f4;border-color:#dedede;}
+.flow-zone-preview {background-color:rgba(165,208,250,.36);border:1px solid rgba(5,97,177,.68);border-radius:9px;box-shadow:0 3px 11px rgba(0,33,76,.1);}
+.sn-number {border-radius:6px;background-color:#fff;border:1px solid #c5c6c8;box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:12px;font-weight:600;color:#18191d;}
+.sn-assist {background-color:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.13);}
+.sn-assist .win-switch-item {background-color:#f6f7f9;border-radius:9px;}
+.sn-assist .win-switch-item:selected {background-color:#e7f1fb;border-color:#0067c0;}
+.sn-page-count {text-align:center;font-size:12px;color:#424242;}
+.sn-mini {background-color:#c3def8;border-radius:4px;}
+.sn-mini-tile {background-color:#f3f4f6;}
+.sn-divider {background-color:#ffffff;border-radius:5px;box-shadow:0 1px 6px rgba(0,0,0,.22);}
+.sn-grip {border-radius:3px;background-color:#747474;}
+.sn-divider:hover .sn-grip {background-color:#0067c0;}
+
+/* Start and Windows Search share a single focused entry and anchor. */
+.fd-rec-head {height:31px;padding:6px 10px 4px 0;}
+.fd-rec-empty {font-size:13px;color:#555b63;padding:29px 0;}
+.fd-rec,.fd-action,.fd-launch,.fd-next,.fd-back {
+    border-radius:5px;transition-duration:83ms;color:#18191b;
+}
+.fd-rec {padding:2px 11px;}
+.fd-rec-cell,.fd-cell,.fd-action-row {spacing:13px;}
+.fd-rec:hover,.fd-rec:focus,.fd-action:hover,.fd-action:focus,
+.fd-back:hover,.fd-back:focus,.fd-result:hover,.fd-chip:hover {background-color:#f2f3f5;}
+.fd-pane {spacing:14px;}
+.fd-filters {spacing:7px;}
+.fd-back {width:32px;height:32px;}
+.fd-chip {padding:6px 14px;border:1px solid rgba(10,25,48,.12);border-radius:17px;background:#fff;font-size:13px;color:#242629;transition-duration:83ms;}
+.fd-chip:focus,.fd-action:focus,.fd-launch:focus,.fd-next:focus {box-shadow:inset 0 0 0 1px #4784bc;}
+.fd-chip:checked {background-color:#0067c0;border-color:#0067c0;color:#fff;}
+.fd-chip:checked:hover {background-color:#1276ca;}
+.fd-results {spacing:14px;}
+.fd-items {spacing:2px;padding-right:10px;}
+.fd-section {font-size:14px;font-weight:600;padding:10px 10px 6px;}
+.fd-section:first-child {padding-top:5px;}
+.fd-result {border-radius:5px;transition-duration:83ms;}
+.fd-launch {padding:0 12px;}
+.fd-next {width:32px;color:#52585c;}
+.fd-next:hover {background:#e1e4e9;}
+.fd-result:selected {background:#e7f1fb;}
+.fd-result:selected .fd-next:hover {background:#d2e7fa;}
+.fd-title {font-size:13px;color:#17191b;}
+.fd-strong {font-weight:600;font-size:14px;}
+.fd-type,.fd-property,.fd-note {font-size:12px;color:#555b63;}
+.fd-deck {background-color:#fff;border-radius:8px;border:1px solid rgba(25,39,68,.11);box-shadow:0 2px 6px rgba(0,0,0,.055);}
+.fd-hero {spacing:5px;padding:33px 10px 23px;}
+.fd-hero-name {font-size:17px;font-weight:600;padding-top:6px;}
+.fd-actions {padding:10px 7px;spacing:1px;}
+.fd-action {padding:0 16px;height:37px;}
+.fd-action-row {spacing:15px;}
+.fd-property-title {font-size:12px;font-weight:600;padding:10px 16px 1px;}
+.fd-property {padding:0 16px;}
+.fd-note {padding:8px;}
+.fd-empty {padding:96px 0 0;spacing:10px;color:#53595e;}
+.fd-empty-title {font-size:16px;color:#15191d;font-weight:600;}
+
+.fd-mark {width:3px;height:0;border-radius:2px;transition-duration:167ms;}
+.fd-result:selected .fd-mark {height:20px;background-color:#0067c0;}
+.fd-rule {height:1px;background-color:#e8e8e8;}
+.fd-home {padding:7px 9px;spacing:2px;}
+.fd-home .fd-rule {margin-top:10px;}
+.fd-short {border-radius:6px;color:#15191d;transition-duration:83ms;}
+.fd-short:hover,.fd-short:focus {background-color:#f1f3f6;}
+.fd-short-name {font-size:12px;}
+.fd-short-stack {spacing:6px;}
+
+.fd-pane StScrollBar {width:5px;}
+.fd-pane StScrollBar StButton#vhandle {border-radius:5px;background-color:rgba(27,32,39,.30);}
+.fd-pane StScrollBar StButton#vhandle:hover {background-color:rgba(27,32,39,.55);}
+.fd-menu {width:213px;}
+
+/* Taskbar jump lists and per-file commands. */
+.jl-card {
+  font-family:"Microsoft YaHei"; font-size:13px; font-weight:400; color:#181a1d;
+  background-color:white; border-radius:9px; padding:5px;
+  border:1px solid rgba(22,32,45,.13); box-shadow:0 5px 18px rgba(14,25,36,.15);
+}
+.jl-row,.jl-choice {border-radius:5px;transition-duration:83ms;}
+.jl-row:selected,.jl-row:focus,.jl-choice:hover,.jl-choice:focus {background-color:#f0f2f5;}
+.jl-row:active,.jl-choice:active {background-color:#e6e9ed;}
+.jl-name {color:#191b1e; font-size:13px;}
+.jl-action {border-radius:5px;padding:0 10px;}
+.jl-section {font-size:12px;font-weight:600;color:#24262a;padding:6px 12px 5px;}
+.jl-cell {spacing:11px;}
+.jl-pin {width:32px; border-radius:4px;margin:3px 4px 3px 0;transition-duration:83ms;}
+.jl-pin:hover,.jl-pin:focus {background-color:#dce2e9;}
+.jl-pin:active {background-color:#cbd4dd;}
+.jl-missing {color:#7f8993;}
+.jl-sep {margin:4px 0;height:1px;background-color:#e7e8ea;}
+.jl-choice {height:34px;}
+.jl-card StScrollBar {width:5px; margin-left:2px;}
+.jl-card StScrollBar StButton#vhandle {border-radius:5px;background-color:rgba(27,32,39,.32);}
+.jl-card StScrollBar StButton#vhandle:hover {background-color:rgba(27,32,39,.55);}
+
+/* Live temporary peek at the desktop. */
+.peek-frame {background-color:rgba(244,249,255,.035);border:1px solid rgba(247,251,255,.58);border-radius:8px;box-shadow:0 2px 7px rgba(20,35,62,.045);}
+.peek-frame.maximized {border-radius:0;}
+
+/* Keyboard layouts, in logical pixels */
+.il-card {font-family:"Microsoft YaHei"; color:#191a1d; background-color:#fff; border-radius:9px; border:1px solid rgba(0,0,0,.115); box-shadow:0 3px 10px rgba(0,0,0,.115);}
+.il-heading {font-size:14px;font-weight:600;}
+.il-hint {color:#686b71;font-size:12px;}
+.il-highlight {background-color:#eef1f4; border-radius:5px;}
+.il-mark {background-color:#0067c0;border-radius:2px;}
+.il-choice {border-radius:5px;transition-duration:83ms;}
+.il-choice:hover,.il-more:hover {background-color:rgba(0,15,36,0.04);}
+.il-choice:active,.il-more:active {background-color:rgba(0,15,36,0.075);}
+.il-glyph,.il-code {font-weight:500;font-size:19px;}
+.il-code {font-size:13px;}
+.il-words {spacing:1px;}
+.il-title,.il-settings {font-size:14px;}
+.il-detail {font-size:12px;color:#64676d;}
+.il-more {border-top:1px solid #eaebec; border-radius:0 0 8px 8px; background-color:#fafafb;transition-duration:83ms;}
+.il-more:focus {box-shadow:inset 0 0 0 2px #1d1e22;}
+.il-foot {padding:0 18px;}
+
+/* White Task View and the desktop flyout above the taskbar. */
+.ds-panel,.ds-menu,.ds-name {
+    font-family:"Microsoft YaHei"; color:#181a1c; background-color:#fff; border-radius:9px;
+    border:1px solid rgba(12,28,55,.12);box-shadow:0 4px 14px rgba(24,38,53,.12);
+}
+.ds-name {padding:10px 19px;font-size:14px;font-weight:500;}
+.ds-card {border-radius:6px; padding:0; transition-duration:83ms;}
+.ds-card:checked {background-color:#f0f3f6;}
+.ds-card:hover,.ds-arrow:hover,.ds-command:hover,.ds-command:focus {background-color:#e9edf1;}
+.ds-ring {border:2px solid #1c1e20;border-radius:6px;}
+.ds-card:drop {background-color:#e4f1fc; box-shadow:inset 0 0 0 2px #0067c0;}
+.ds-title {font-size:12px;font-weight:500;color:#191b1d;}
+.ds-mark {background-color:#0067c0;border-radius:2px;}
+.ds-wall,.ds-add {border-radius:5px;}
+.ds-wall {background-color:#dce6f4;}
+.ds-add {background-color:#f8f9fb;box-shadow:inset 0 0 0 1px #e6e9ed;}
+.ds-card:hover .ds-add {background-color:#fff;}
+.ds-line {background-color:#1a1c1e;}
+.ds-arrow,.ds-close,.ds-command {padding:0; border-radius:5px;transition-duration:83ms;}
+.ds-close:hover {background-color:#c42b1c;color:#fff;}
+.ds-command:active,.ds-arrow:active {background-color:#f2f3f5;}
+.ds-linebox {spacing:11px;padding:0 11px;}
+.ds-option {font-size:13px;}
+.ds-hint {font-size:12px;color:#616469;}
+.ds-entry,.ds-entry:focus {padding:0 5px;border-radius:4px;font-size:13px;color:#15171a;
+    background-color:white;border:1px solid #bbbec2;border-bottom:2px solid #0067c0;
+    selection-background-color:#0067c0;selected-color:white;}
+
+/* Quick Link menu */
+.win-blank-actions.win-tools .popup-menu-item { width:192px; padding:6px 12px; border-radius:5px; }
+.win-blank-actions.win-tools .popup-menu-item:focus, .win-blank-actions.win-tools .popup-menu-item:active,
+.win-blank-actions.win-tools .popup-menu-item:hover { background-color:#f1f3f6; color:#15171a; }
+.win-blank-actions.win-tools .popup-separator-menu-item { padding:3px 2px; }
+
+/* Hardware feedback. The non-reactive surface is measured by the bar core. */
+.hw-display { background-color:#fff; border-radius:8px; box-shadow:0 3px 10px rgba(0,0,0,.13); color:#191919; }
+.hw-value { font-family:"Microsoft YaHei"; font-size:14px; font-weight:400; text-align:center; color:#1b1b1b; }
+.hw-description {font-size:13px; font-weight:400; color:#1b1b1b;}
+.hw-track {background-color:#858585; border-radius:2px;}
+.hw-fill {background-color:#0067c0; border-radius:2px;}
+.hw-fill.hw-muted {background-color:#414141;}
+.osd-window .level {
+    -barlevel-height:4px; -barlevel-background-color:#898989;
+    -barlevel-active-background-color:#0067c0; -barlevel-overdrive-color:#c45000;
+}
+
+/* Sound output and volume mixer */
+.mx-card {background-color:#fff; border-radius:9px; box-shadow:0 5px 18px rgba(0,0,0,.14); color:#181818; font-size:14px;}
+.mx-header {padding:0 10px; spacing:5px; border-bottom:1px solid #e7e7e7;}
+.mx-title {font-size:14px; font-weight:500; margin-right:4px;}
+.mx-key {font-family:"Microsoft YaHei"; font-size:10px; font-weight:500; color:#424242; border:1px solid #ddd; padding:1px 4px; border-radius:3px;}
+.mx-button {padding:0; width:30px; height:30px; border-radius:4px; color:#202020; transition-duration:83ms;}
+.mx-section {padding:0 12px 0 16px;}
+.mx-section-name {font-weight:600; font-size:14px;}
+.mx-choice {margin:1px 4px; border-radius:5px; padding:0; transition-duration:83ms;}
+.mx-choice:selected {background-color:#eff2f6;}
+.mx-marker {background-color:#0067c0; border-radius:2px;}
+.mx-option-body {spacing:10px; padding-right:12px;}
+.mx-choice-text {font-weight:400; font-size:14px;}
+.mx-choice:hover,.mx-button:hover {background-color:#f0f0f0;}
+.mx-choice:focus,.mx-button:focus,.mx-footer:focus,.mx-slider:focus {box-shadow:inset 0 0 0 2px #1b1b1b;}
+.mx-button:active,.mx-choice:active {background-color:#e9e9e9;}
+.mx-divider {background-color:#e5e5e5; margin:7px 0 2px 0;}
+.mx-empty {font-size:13px; color:#606060; padding:10px 16px;}
+.mx-row {padding:0 15px 0 12px; spacing:7px;}
+.mx-row .mx-slider {height:24px;color:#ffffff; -slider-handle-radius:10px; -barlevel-height:4px;
+  -barlevel-active-background-color:#0067c0; -barlevel-background-color:#939393; -barlevel-overdrive-color:#0067c0; border-radius:4px;}
+.mx-row:muted .mx-slider {color:#696969;-barlevel-active-background-color:#696969;}
+.mx-tip {font-size:12px; color:#191919; background-color:#fff; padding:5px 9px; border-radius:5px; text-align:center; box-shadow:0 2px 7px rgba(0,0,0,.17);}
+.mx-card StScrollView StScrollBar {width:3px;min-width:3px;margin:0 2px 0 0;}
+.mx-card StScrollBar > .vhandle {border:0;min-width:3px;border-radius:3px;background-color:rgba(0,0,0,.32);}
+.mx-card StScrollBar > .vhandle:hover {background-color:rgba(0,0,0,.52);}
+.mx-footer {background-color:#f6f6f6; border-top:1px solid #e6e6e6; padding:0 16px; border-radius:0 0 9px 9px;}
+.mx-footer:hover {background-color:#eee;}
+.mx-more-text {font-size:13px;color:#252525;}
+
+.mx-thumb {background-color:white; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.16);}
+.mx-core {background-color:#0067c0; border-radius:6px;}
+.mx-row:muted .mx-core {background-color:#696969;}
+.mx-row:muted .mx-slider {color:white;}
+
+/* Screen snips. All actor bounds use the taskbar's logical unit scale. */
+.wb-snip-dim {background-color: rgba(0,0,0,.326);}
+.wb-snip-frame {border: 1px solid white;}
+.wb-snip-grip {border-radius: 5px; border: 1px solid white; background-color: #0067c0;}
+.wb-snip-bar, .wb-snip-menu, .wb-snip-tip {
+  background-color:white; color:#1b1b1b; border-radius:8px;
+  box-shadow:0 4px 12px 0 rgba(0,0,0,.16);
+}
+.wb-snip-menu {box-shadow:0 4px 12px 0 rgba(0,0,0,.15);}
+.wb-snip-tip {padding:5px 9px; font-size:12px; border-radius:5px;}
+.wb-snip-tab-bg {border-radius:5px; background-color:#f3f4f6; border:1px solid #e9eaeb;}
+.wb-snip-action {padding:0; margin:0; border-radius:4px; border:0; transition-duration:83ms;}
+.wb-snip-action:hover, .wb-snip-action.snip-current {background-color:rgba(0,0,0,.047);}
+.wb-snip-action:active {background-color:rgba(0,0,0,.08);}
+.wb-snip-action.snip-selected {background-color:#fefefe;box-shadow:0 1px 2px 0 rgba(0,0,0,.16);}
+.wb-snip-bar.snip-editor {box-shadow:0 4px 16px rgba(0,0,0,.21);}
+.wb-snip-action.snip-swatch-on {border-radius:16px; box-shadow:inset 0 0 0 1px #a7aeb7;}
+.wb-snip-action.snip-tool-on {background-color:#e6f2fc;box-shadow:inset 0 0 0 1px #bedbf3;}
+.wb-snip-action.snip-tool-on:hover {background-color:#d9ebfc;}
+.wb-snip-action.snip-tool-on:active {background-color:#cee5f9;}
+.wb-snip-pending-mask {background-color:#85898f;}
+.wb-snip-action.snip-start {background-color:#0067c0;color:white;font-size:14px;}
+.wb-snip-action.snip-start:hover {background-color:#1676c8;}
+.wb-snip-action:focus {box-shadow:inset 0 0 0 1px #292929;}
+.wb-snip-divider {background-color:#e6e6e6;}
+.wb-snip-blue {background-color:#0067c0;border-radius:2px;}
+.wb-snip-name {font-size:14px;font-weight:400;color:#1b1b1b;}
+.wb-snip-status {padding:0; background-color:#fff1f0;border-radius:5px;}
+.wb-snip-status:hover {background-color:#ffe3e1;}
+.wb-snip-time {font-size:12px;color:#9f1c18;font-weight:500;font-feature-settings:"tnum";}
+
+/* Windows expression panel – the user requested a fully opaque light surface. */
+.ex-panel, .ex-pop { background-color:#fff; border-radius:9px; box-shadow:0 6px 18px 1px rgba(15,27,40,.16); color:#1a1a1a; }
+.ex-grip { background-color:#8e8e8e; border-radius:2px; }
+.ex-key,.ex-x,.ex-tab,.ex-cat,.ex-clipbody { background-color:transparent; padding:0; border:0; border-radius:5px; box-shadow:none; transition-duration:83ms; }
+.ex-key:hover,.ex-x:hover,.ex-tab:hover,.ex-cat:hover,.ex-clipbody:hover { background-color:#eff0f2; }
+.ex-key:active,.ex-tab:active,.ex-cat:active,.ex-clipbody:active { background-color:#e7e9eb; transition-duration:83ms; }
+.ex-key:focus,.ex-key:checked,.ex-clipbody:focus,.ex-cat:checked { background-color:#e4effb;box-shadow:inset 0 0 0 1px rgba(0,103,192,.26); }
+.ex-blue {background-color:#0067c0; border-radius:2px;}
+.ex-field,.ex-field:focus,.ex-field:hover {color:#191919;caret-color:#171717;font-family:"Microsoft YaHei";font-size:14px; font-weight:400;background-color:#fafafa;border:1px solid #e1e2e4; border-bottom:1px solid #e1e2e4; padding:0 14px;border-radius:5px;box-shadow:none;selection-background-color:#0067c0;selected-color:white;transition-duration:83ms;}
+.ex-field:focus {background-color:white;}
+.ex-field StLabel.hint-text,.ex-field .hint-text {color:#64696f;}
+.ex-field StIcon {color:#575d66;padding:0 5px 0 0;}
+.ex-title,.ex-text,.ex-small,.ex-action,.ex-note,.ex-face,.ex-cliptext,.ex-tip,.ex-symbol,.ex-emoji { font-family:"Microsoft YaHei";font-weight:400; font-size:14px;color:#1b1b1c; }
+.ex-title {font-weight:600;}
+.ex-small,.ex-note,.ex-tip {font-size:12px;}
+.ex-note {color:#5f6166;}
+.ex-tip {background-color:white;border:1px solid #e2e4e7;border-radius:5px;padding:5px 9px;box-shadow:0 2px 7px rgba(0,0,0,.11);}
+.ex-face {font-size:13px;}
+.ex-emoji {font-size:26px;}
+.ex-symbol {font-size:20px;}
+.ex-more,.ex-clip {background-color:#fff; border:1px solid #e4e5e7; border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.06);padding:0;transition-duration:83ms;}
+.ex-more:hover {background-color:#f6f7f8;}
+.ex-clip {border-radius:7px;background-color:#fafbfc;}
+.ex-clipbody {padding:4px 9px;}
+.ex-cliptext {font-size:13px;}
+.ex-primary {background-color:#0067c0;border-radius:5px;padding:0;transition-duration:83ms;}
+.ex-primary:hover {background-color:#1576c7;}
+.ex-action {color:#fff;font-weight:500;}
+
+/* Start: the 18 pinned slots and page rail move independently of Recent. */
+.flow-grid {padding-left:9px;}
+.flow-square {padding:9px 2px 1px;}
+.flow-square StBoxLayout {spacing:5px;}
+.flow-section {padding:3px 20px 0 15px;}
+.fd-rec-head {padding:6px 20px 4px 15px;}
+.fd-rec {padding:2px 24px;}
+.flow-foot {padding:10px 32px 10px 42px;spacing:6px;}
+.sd-rail {spacing:0;}
+.sd-dot {border-radius:4px;padding:0;}
+.sd-dot:hover {background-color:rgba(0,0,0,.045);}
+.sd-point {background-color:#747474;border-radius:20px;}
+.sd-dot:checked .sd-point {background-color:#1b1b1b;}
+.sd-name {spacing:11px;}
+.sd-user {padding:5px 10px;border-radius:5px;transition-duration:83ms;}
+.sd-avatar {background-color:#e6e8ec;color:#56595e;border-radius:100px;}
+.sd-avatar StIcon {icon-size:19px;}
+.sd-badge {spacing:13px;padding:9px 10px 13px;margin-bottom:5px;border-bottom:1px solid #e5e5e5;}
+.sd-username {font-size:13px;font-weight:500;max-width:167px;}
+.sd-tool {width:33px;height:38px;}
+.sd-user:hover,.sd-user:checked,.sd-tool:checked,.sd-user:focus,.sd-row:focus,.sd-row:hover {background-color:#ededef;}
+.sd-flyout {background-color:white;padding:4px;spacing:2px;}
+.sd-row {height:34px;padding:0 11px;color:#1a1a1b;font-size:13px;border-radius:4px;transition-duration:83ms;}
+.sd-user:active,.sd-row:active {background-color:#e7e7e9;}
+.flow-card .flow-square:focus,.flow-card .fd-rec:focus,.sd-user:focus,.sd-tool:focus,.sd-row:focus,.win-pin-menu .flow-power-item:focus {box-shadow:inset 0 0 0 2px #1e1e1e;}
+
+/* Pinned folders use the same opaque surfaces as the light Start menu. */
+.fp-mini {background-color:#e7ebf1; border-radius:6px;}
+.fp-dim {background-color:rgba(0,0,0,.075);border-radius:10px;}
+.fp-card {background-color:#fff;border-radius:9px;box-shadow:0 6px 22px rgba(10,22,37,.19);color:#161616;font-family:"Microsoft YaHei";font-weight:400;}
+.fp-title,.fp-edit {font-size:19px;font-weight:600;border-radius:5px;color:#161616;padding:0 9px;transition-duration:83ms;}
+.fp-title:hover {background-color:#f3f3f3;}
+.fp-title:focus,.fp-card .flow-square:focus {box-shadow:inset 0 0 0 2px #222;}
+.fp-caption {font-size:19px;font-weight:600;max-width:288px;}
+.fp-edit,.fp-edit:focus {border:1px solid #cdcdcd;background-color:#fff;caret-color:#171717;selection-background-color:#0067c0;selected-color:white;box-shadow:inset 0 -1px 0 #0067c0;}
+.fp-merge {background-color:rgba(0,103,192,.075);border-radius:9px;border:1px solid rgba(0,103,192,.40);}
+.fp-pending {background-color:rgba(0,0,0,.04);border-radius:8px;}
+.fp-preview {background-color:white;box-shadow:0 2px 6px rgba(9,29,50,.14);border-radius:8px;}
+
+/* Transport controls sit on a separate card above Quick Settings. */
+.wm-card {background-color:#fff; border-radius:8px; color:#1a1a1a;
+    box-shadow:0 3px 15px rgba(0,0,0,0.14); font-family:"Microsoft YaHei"; font-weight:400;}
+.wm-source,.wm-artist {font-weight:400;font-size:12px;color:#1b1b1b;}
+.wm-title {font-weight:600;font-size:14px;color:#1a1a1a;}
+.wm-logo,.wm-art {-st-icon-style:regular;}
+.wm-open,.wm-button {border-radius:5px; background-color:transparent; padding:0; margin:0;transition-duration:83ms;}
+.wm-button:hover {background-color:#f2f2f2;}
+.wm-button:active {background-color:#e9e9e9;}
+.wm-open:focus,.wm-button:focus {box-shadow:inset 0 0 0 2px #0067c0;}
+.wm-glyph {background-size:contain;}
+.wm-play { background-image:url("icons/media-play.svg"); }
+.wm-pause { background-image:url("icons/media-pause.svg"); }
+.wm-previous { background-image:url("icons/media-previous.svg"); }
+.wm-back { background-image:url("icons/media-back.svg"); }
+.wm-forward { background-image:url("icons/media-forward.svg"); }
+.wm-next { background-image:url("icons/media-next.svg"); }
+/* The back control never scrolls with an expanded device list. */
+.wm-details,.wm-detail-surface {margin:0; padding:0; color:#191919; border:0; border-radius:6px;}
+.wm-heading {spacing:10px; padding:0 0 9px; border-bottom:1px solid #eaeaea;}
+.wm-heading .title {font-size:14px;font-weight:600;color:#191919;}
+.wm-heading .subtitle {font-size:12px;color:#525252;}
+.wm-heading .header {spacing-rows:0; spacing-columns:0; padding:0;}
+.wm-heading .wm-return {width:32px; height:32px;}
+.quick-toggle-menu.wm-list {padding:4px 0 3px; margin:0; border:0; box-shadow:none; background-color:transparent; spacing:1px;}
+.wm-list .popup-menu-item {min-height:28px; padding:4px 10px; margin:0; font-size:13px; color:#1b1b1b; border-radius:4px;}
+.wm-list .popup-menu-item:focus,.wm-list .popup-menu-item:hover,.wm-list .popup-menu-item:selected {background-color:#f0f1f3; color:#191919;}
+.wm-scroller StScrollBar {width:3px; min-width:3px;}
+.wm-corners {background-image:url("icons/media-corners.svg"); background-size:contain;}
+.wm-back-arrow {background-image:url("icons/media-return.svg");background-size:contain;}
+.wm-list .toggle-switch {width:40px; height:20px; border-radius:10px; background:white;box-shadow:inset 0 0 0 1px #808080;}
+.wm-list .toggle-switch:hover {background:#f4f4f4;}
+.wm-list .toggle-switch:checked {background:#0067c0;box-shadow:none;}
+.wm-list .toggle-switch:checked:hover {background:#1877ca;}
+.wm-list .toggle-switch .handle {width:12px; height:12px; margin:4px; border-radius:9px; background:#595959;box-shadow:none;transition-duration:167ms;}
+.wm-list .toggle-switch:hover .handle {width:14px; margin:3px;}
+.wm-list .toggle-switch:checked .handle {background:white;}
+.wm-list .toggle-switch StIcon {icon-size:11px;}
+.wm-list .popup-separator-menu-item {min-height:1px; height:1px; padding:3px 6px; margin:0;}
+
+/* Pinyin toolbar, drawn in stage pixels at the current monitor scale. */
+.it-bar,.it-menu,.it-tip {background-color:#fff;border:1px solid rgba(0,0,0,.13);border-radius:9px;box-shadow:0 4px 11px rgba(0,0,0,.12);color:#171717;}
+.it-bar {box-shadow:0 3px 9px rgba(0,0,0,.105);}
+.it-grip {background-color:#636363;border-radius:2px;}
+.it-rule {background-color:#e7e7e7;}
+.it-tool,.it-row {padding:0;margin:0;border-radius:5px;transition-duration:83ms;color:#171717;}
+.it-tool:hover,.it-row:hover,.it-row:focus {background-color:#eff1f3;}
+.it-tool:active,.it-row:active {background-color:#e5e8eb;}
+.it-mode {font-family:"Microsoft YaHei";font-size:25px;font-weight:400;color:#111;}
+.it-char {font-family:"Microsoft YaHei";font-size:18px;font-weight:400;color:#171717;}
+.it-title,.it-tip {font-size:14px;color:#171717;}
+.it-tip {font-size:12px;padding:6px 10px;border-radius:5px;}
+.it-key {font-size:12px;color:#60646a;}
+
+/* WinUI ContentDialog geometry. Assigned to specific system dialogs only. */
+.modal-dialog.win-content-dialog {
+    min-width:318px; max-width:546px; min-height:182px;
+    padding:0; spacing:0; border-radius:8px;
+    background-color:#ffffff; border:1px solid rgba(0,0,0,.105);
+    color:#1a1a1a; font-family:"Microsoft YaHei"; font-size:10.5pt; font-weight:400;
+    box-shadow:0 8px 25px 0 rgba(0,0,0,.19);
+}
+.modal-dialog.win-content-dialog .modal-dialog-content-box {
+    padding:24px; spacing:12px; max-width:498px;
+}
+.win-content-dialog .message-dialog-content { spacing:12px; }
+.win-content-dialog .message-dialog-content .message-dialog-title {
+    font-size:15pt; font-weight:600; text-align:left; color:#1a1a1a;
+}
+.win-content-dialog .message-dialog-content .message-dialog-description {
+    font-size:10.5pt; font-weight:400; text-align:left; color:#1a1a1a;
+}
+.win-content-dialog:rtl .message-dialog-content .message-dialog-title,
+.win-content-dialog:rtl .message-dialog-content .message-dialog-description {text-align:right;}
+.win-content-dialog .dialog-list {spacing:8px;}
+.win-content-dialog.end-session-dialog .dialog-list-title,
+.win-content-dialog.end-session-dialog .end-session-dialog-battery-warning {
+    padding:9px; margin:0; color:#623b05; background-color:#fff4ce;
+    border-radius:4px; text-align:left; font-weight:500;
+}
+.modal-dialog.win-content-dialog .modal-dialog-button-box {
+    background-color:#f3f3f3; border-radius:0 0 7px 7px;
+    border-top:1px solid #e5e5e5; padding:24px;
+}
+.modal-dialog.win-content-dialog .modal-dialog-button-box .modal-dialog-button {
+    color:#1a1a1a; font-size:10.5pt; font-weight:400; min-height:22px;
+    border:1px solid #e5e5e5; border-bottom-color:#ccc;
+    border-radius:4px; padding:4px 12px; background-color:#fdfdfd;
+    box-shadow:none; transition-duration:83ms;
+}
+.modal-dialog.win-content-dialog .modal-dialog-button-box .modal-dialog-button:hover {
+    background-color:#f8f8f8;
+}
+.modal-dialog.win-content-dialog .modal-dialog-button-box .modal-dialog-button:active {
+    background-color:#f5f5f5; color:#606060; border-color:#dedede;
+}
+.modal-dialog.win-content-dialog .modal-dialog-button-box .modal-dialog-button:default {
+    background-color:#0067c0; color:#fff; border-color:#0067c0; border-bottom-color:#0057a2;
+}
+.modal-dialog.win-content-dialog .modal-dialog-button-box .modal-dialog-button:default:hover {
+    background-color:#1976c7;
+}
+.modal-dialog.win-content-dialog .modal-dialog-button-box .modal-dialog-button:default:active {
+    background-color:#3285cd; border-color:#3285cd; color:#eff5fd;
+}
+.modal-dialog.win-content-dialog .modal-dialog-button-box .modal-dialog-button:focus {
+    box-shadow:inset 0 0 0 1px #1f1f1f; border-color:#1f1f1f;
+}
+.modal-dialog.win-content-dialog .modal-dialog-button-box .modal-dialog-button:insensitive {
+    background-color:#ededed; color:#888; border-color:#e2e2e2;
+}
+.win-content-dialog.audio-device-selection-dialog .audio-selection-box {spacing:8px;}
+.win-content-dialog.audio-device-selection-dialog .audio-selection-box .audio-selection-device {
+    border:1px solid #e5e5e5; border-radius:6px; background-color:#fbfbfb;
+    color:#191919; padding:0; transition-duration:83ms;
+}
+.win-content-dialog.audio-device-selection-dialog .audio-selection-box .audio-selection-device:hover {background-color:#f0f0f0;}
+.win-content-dialog.audio-device-selection-dialog .audio-selection-box .audio-selection-device:active {background-color:#e9e9e9;}
+.win-content-dialog.audio-device-selection-dialog .audio-selection-box .audio-selection-device .audio-selection-device-box {
+    padding:14px; spacing:8px;
+}
+.win-content-dialog.audio-device-selection-dialog .audio-selection-box .audio-selection-device .audio-selection-device-icon {
+    color:#0067c0; icon-size:32px;
+}
+.modal-dialog.win-content-dialog.win-dialog-still .modal-dialog-button-box .modal-dialog-button,
+.win-content-dialog.win-dialog-still.audio-device-selection-dialog .audio-selection-box .audio-selection-device {transition-duration:0ms;}
+
+/* Acrylic is opt-in per mapped surface. Opaque fallbacks stay legible if
+   Shell cannot provide background sampling or high contrast is requested. */
+.flow-card,.flow-overflow,.wc-card,.popup-menu-content.win-controls,.notification-banner {border-radius:8px;}
+.winbar.winbar-acrylic {background-color:rgba(243,243,243,.9);box-shadow:inset 0 1px 0 rgba(0,0,0,.08);}
+.win-night .winbar.winbar-acrylic {background-color:rgba(32,32,32,.94);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
+.flow-card.winbar-acrylic,.flow-overflow.winbar-acrylic,.win-thumbnails.winbar-acrylic,
+.popup-menu-content.win-controls.winbar-acrylic,.wc-card.winbar-acrylic,
+.message.notification-banner.winbar-acrylic {
+    background-color:rgba(252,252,252,.85);border-color:rgba(0,0,0,.09);
+}
+.win-night .flow-card.winbar-acrylic,.win-night .flow-overflow.winbar-acrylic,
+.win-night .win-thumbnails.winbar-acrylic,.win-night .popup-menu-content.win-controls.winbar-acrylic,
+.win-night .wc-card.winbar-acrylic,.win-night .message.notification-banner.winbar-acrylic {background-color:rgba(44,44,44,.91);border-color:rgba(255,255,255,.11);}

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Snipping Tool
+Name[zh_CN]=截图工具
+Comment=Select an area, a window or the full screen
+Comment[zh_CN]=截取矩形、窗口、全屏或任意形状，也可录制选区
+Keywords=Snip;Capture;Screenshots;Recording;Win+Shift+S;
+Keywords[zh_CN]=截屏;截图;录屏;屏幕录制;Snipping Tool;jietu;luping;
+Exec=gdbus call --session --dest org.gnome.Shell --object-path /local/winbar/Snips --method org.gtk.Actions.Activate capture "[]" "{}"
+Icon=accessories-screenshot
+StartupNotify=false
+Categories=Utility;
+Terminal=false

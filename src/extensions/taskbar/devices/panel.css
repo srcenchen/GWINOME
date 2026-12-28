@@ -1,0 +1,29 @@
+.bd-group { padding:0 0 0 11px; font-weight:600; color:#191919; }
+.bd-divider { background-color:#dedee0; }
+.bd-card {border-radius:4px;transition-duration:83ms;}
+.bd-card:hover {background-color:#f5f5f5;}
+.bd-card:checked {background-color:#f0f0f0;}
+.bd-card:checked:hover {background-color:#ededed;}
+.bd-row {padding:0 12px;}
+.bd-charge {spacing:8px;color:#414141;}
+.bd-sub {color:#5e5e5e;}
+.bd-action {background-color:#fdfdfd;color:#181818;border-radius:4px;padding:0;
+ border:1px solid #dedede;border-bottom-color:#bcbcbc;transition-duration:83ms;}
+.bd-action:hover {background-color:#f8f8f8;}
+.bd-action:active {background-color:#ededed;color:#636363;border-bottom-color:#dedede;}
+.bd-action:disabled {color:#888;}
+.bd-pair {background-color:#0067c0;color:#fff;border-color:#0067c0;border-bottom-color:#0058a5;}
+.bd-pair:hover {background-color:#1b75c4;}
+.bd-pair:active {background-color:#3185cf;color:#fff;}
+.bd-all {padding:0 11px;color:#1a1a1a;border-radius:4px;background-color:transparent;transition-duration:83ms;}
+.bd-all:hover {background-color:#f0f0f0;}
+.bd-all:active {background-color:#e8e8e8;}
+.wr-key .bd-action:focus,.wr-key .bd-all:focus {box-shadow:inset 0 0 0 2px #181818;}
+.wr-contrast .bd-card:checked {box-shadow:inset 0 0 0 1px #191919;}
+.wr-contrast .bd-card:hover {background-color:#ddeeff;}
+.wr-contrast .bd-action {border-color:#111;}
+.wr-contrast .bd-charge,.wr-contrast .bd-sub {color:#191919;}
+/* Include StIcon itself because the generic icon-button style also targets it. */
+.win-controls .quick-settings-grid .wc-toggle .wc-split .quick-toggle-menu-button:checked StIcon {
+    color:#ffffff; -st-icon-style:symbolic;
+}

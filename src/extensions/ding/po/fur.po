@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: desktop-icons master\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2019-03-05 22:20+0100\n"
+"Last-Translator: Fabio Tomat <f.t.public@gmail.com>\n"
+"Language-Team: Friulian <fur@li.org>\n"
+"Language: fur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2.1\n"
+
+msgid "Allow Launching"
+msgstr "Permet inviament"
+
+msgid "Cancel"
+msgstr "Anule"
+
+msgid "Change Background…"
+msgstr "Cambie sfont…"
+
+msgid "Copy"
+msgstr "Copie"
+
+msgid "Cut"
+msgstr "Taie"
+
+msgid "Delete permanently"
+msgstr "Elimine par simpri"
+
+msgid "Display Settings"
+msgstr "Impostazions visôr"
+
+msgid "Eject"
+msgstr "Pare fûr"
+
+msgid "Empty Trash"
+msgstr "Disvuede scovacere"
+
+msgid "Extract Here"
+msgstr "Tire fûr ca"
+
+msgid "Extract To..."
+msgstr "Tire fûr su…"
+
+msgid "Home"
+msgstr "Cjase"
+
+msgid "Icon size"
+msgstr "Dimension icone"
+
+msgid "Large"
+msgstr "Largje"
+
+msgid "Move to Trash"
+msgstr "Sposte te scovacere"
+
+msgid "New Document"
+msgstr "Gnûf Document"
+
+msgid "New Folder"
+msgstr "Gnove cartele"
+
+msgid "OK"
+msgstr "Va ben"
+
+msgid "Open"
+msgstr "Vierç"
+
+msgid "Open With Other Application"
+msgstr "Vierç cuntune altre aplicazion"
+
+msgid "Open in Terminal"
+msgstr "Vierç in Terminâl"
+
+msgid "Paste"
+msgstr "Tache"
+
+msgid "Properties"
+msgstr "Propietâts"
+
+msgid "Redo"
+msgstr "Torne fâ"
+
+msgid "Rename…"
+msgstr "Cambie non..."
+
+msgid "Select"
+msgstr "Selezione"
+
+msgid "Send to..."
+msgstr "Invie a…"
+
+msgid "Set the size for the desktop icons."
+msgstr "Stabilìs la dimension pes iconis dal scritori."
+
+msgid "Settings"
+msgstr "Impostazions"
+
+msgid "Show Desktop in Files"
+msgstr "Mostre Scritori in File"
+
+msgid "Show in Files"
+msgstr "Mostre in File"
+
+msgid "Show personal folder"
+msgstr "Mostre cartele personâl"
+
+msgid "Show the personal folder in the desktop"
+msgstr "Mostre la cartele personâl intal scritori"
+
+msgid "Show the personal folder in the desktop."
+msgstr "Mostre la cartele personâl intal scritori."
+
+msgid "Show the trash icon in the desktop"
+msgstr "Mostre la icone de scovacere intal scritori"
+
+msgid "Show the trash icon in the desktop."
+msgstr "Mostre la icone de scovacere intal scritori."
+
+msgid "Show trash icon"
+msgstr "Mostre la icone de scovacere"
+
+msgid "Size for the desktop icons"
+msgstr "Dimension pes iconis dal scritori"
+
+msgid "Small"
+msgstr "Piçule"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Undo"
+msgstr "Anule"
+
+msgid "Unmount"
+msgstr "Dismonte"

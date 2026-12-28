@@ -1,0 +1,52 @@
+window.explorer {
+  font-family:Inter,"Noto Sans CJK SC",sans-serif; font-size:13px; font-weight:400;
+  --accent-bg-color:#0067c0; --accent-color:#0067c0; --window-radius:8px;
+  background:#f4f6f9; color:#191c20; border-radius:8px;
+}
+window.explorer.maximized, window.explorer.maximized .titlebar11 {border-radius:0;}
+.explorer .titlebar11 {background:linear-gradient(100deg,#e4edf9,#e3e9f2 62%,#e8ebf4);min-height:40px;padding:0;margin:0;box-shadow:none;border:none;border-radius:8px 8px 0 0;}
+.explorer .titlebar11 windowcontrols.end {margin:0;}
+.explorer .titlebar11 windowcontrols button {min-width:46px;min-height:32px;}
+.explorer .strip {padding:7px 0 0 8px;}
+.explorer .tab {padding:0 5px 0 3px;border-radius:8px 8px 0 0;color:#33383d;}
+.explorer .tab:hover {background-color:rgba(255,255,255,.38);}
+.explorer .tab.selected {background:#f5f7fa;}
+.explorer .tab button {padding:0 6px;margin:4px 0;min-height:20px;min-width:14px;border-radius:4px;}
+.explorer .tab-title {font-size:12px;font-weight:400;}
+.explorer .body11 {background:#fff;color:#1a1a1a;}
+.explorer .action {padding:4px 8px;min-height:22px;min-width:16px;border-radius:4px;font-weight:400;color:#191c20;background:transparent;border:none;box-shadow:none;transition:background 95ms ease-out;}
+.explorer .action:hover {background-color:rgba(18,37,64,0.055);}
+.explorer .action:active {background-color:rgba(20,44,76,0.085);}
+.explorer .action:disabled {opacity:.48;}
+.explorer .navigation {background-color:#f5f7fa;padding:8px 12px 10px;}
+.explorer .navigation > button {min-width:18px;padding:5px 10px;}
+.explorer .navigation .address,.explorer .navigation entry {font-size:13px;min-height:32px;background:white;border-radius:5px;padding:0 10px;border:1px solid rgba(0,0,0,.05);border-bottom-color:rgba(0,0,0,.15);margin:0 2px;}
+.explorer .navigation entry:focus-within {outline:none;box-shadow:inset 0 -2px #0067c0;}
+.explorer .address entry {padding:0;margin:0;border:none;}
+.explorer .crumbs .action {padding:0 6px;min-height:26px;}
+.explorer .crumbs > image {padding:0 5px;}
+.explorer .commandbar {border-bottom:1px solid #e7e7e7;border-top:1px solid #e5e5e5;padding:7px 13px;}
+.explorer .commandbar > button {padding:5px 10px;}
+.explorer .rule {background-color:#dedede;margin:6px 7px;}
+.explorer .sidebar {padding:6px 5px;background-color:#fff;color:#1c2025;border-right:1px solid #e8e8e8;}
+.explorer .sidebar separator {margin:7px 8px;background-color:#ececec;}
+.explorer .sidebar .place {padding:3px 10px 3px 21px;min-height:25px;}
+.explorer .sidebar .place.current {background-color:#e9f2fb;}
+.explorer .sidebar .place:hover {background-color:#f1f5fa;}
+.explorer .secondary {font-size:12px;color:#5f6266;}
+.explorer .detail {padding:18px;background-color:#fff;border-left:1px solid #e7e7e7;}
+.explorer columnview,.explorer listview,.explorer gridview {background:white;color:#17191c;}
+.explorer columnview > header > button {border-radius:0;background:white;border-right:1px solid #ededed;box-shadow:none;padding:4px 10px;font-size:12px;font-weight:400;color:#38516c;min-height:24px;}
+.explorer columnview > header > button label {opacity:1;color:#3c5368;}
+.explorer columnview > header > button:hover {background:#f3f7fa;}
+.explorer columnview row {padding:0;margin:0;}
+.explorer columnview cell {padding:0;}
+.explorer .cell {padding:4px 12px;min-height:22px;}
+.explorer .tile {padding:10px 6px;min-width:91px;min-height:101px;}
+.explorer columnview row:selected,.explorer gridview child:selected {background-color:#d8ebff;color:#16181a;}
+.explorer columnview row:hover,.explorer gridview child:hover {background-color:#eaf5ff;}
+.explorer .statusbar {padding:0 9px 0 16px;border-top:1px solid #ededed;background-color:#fcfcfc;}
+.explorer .statusbar button {padding:0 5px;min-height:25px;}
+.explorer .status-text {font-size:12px;color:#43464a;}
+.explorer popover contents {color:#17191c;background-color:#f8f9fb;border:1px solid #ddd;border-radius:8px;box-shadow:0 4px 12px alpha(black,.12);}
+.explorer .menu11 button {padding:5px 12px;min-width:179px;}

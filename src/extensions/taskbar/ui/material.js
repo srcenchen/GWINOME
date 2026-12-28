@@ -1,0 +1,189 @@
+// Backdrop and foreground never share a render target. The source is the
+// window group below Shell UI, not the (possibly partially repainted) stage.
+// No CPU pixels, screenshots, redraw timers or changes to input regions.
+import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
+import Shell from 'gi://Shell';
+import St from 'gi://St';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+
+let palette=null;
+const tag='winbar-acrylic';
+const group=()=>Main.uiGroup;
+function listen(obj,name,fn,undo){
+    const id=obj.connect(name,fn);
+    undo.push(()=>obj.disconnect(id));
+}
+
+// An independently clipped plate follows geometry, never hover/focus/press.
+// Keeping the clone outside the panel also avoids affecting box measurements.
+class Plate {
+    constructor(actor,owner){
+        this.actor=actor;
+        this.owner=owner;
+        this.hooks=[];
+        this.geometry=[];
+        this.pending=0;
+        listen(actor,'notify::mapped',()=>this.sync(),this.hooks);
+        listen(actor,'destroy',()=>this.destroy(true),this.hooks);
+    }
+    destroy(dying=false){
+        if(!this.owner.plates.delete(this.actor))return;
+        this.clear();
+        if(!dying)this.actor.remove_style_class_name(tag);
+        this.hooks.splice(0).forEach(off=>off());
+    }
+    clear(){
+        if(this.pending)global.stage.disconnect(this.pending);
+        this.pending=0;
+        this.geometry.splice(0).forEach(off=>off());
+        if(!this.plane)return;
+        this.plane.destroy();
+        this.plane=null;
+    }
+    sync(){
+        this.clear();
+        const a=this.actor, owner=this.owner;
+        // Hide releases the entire scene, but retaining an unchanged tint
+        // avoids invalidating the style of every descendant on every open.
+        if(!owner.enabled()){
+            a.remove_style_class_name(tag);
+            return;
+        }
+        if(!a.has_style_class_name(tag))a.add_style_class_name(tag);
+        if(!a.mapped)return;
+        let anchor=a;
+        const chain=[];
+        while(anchor&&anchor!==group()){
+            chain.push(anchor);
+            if(anchor.get_parent()===group())break;
+            anchor=anchor.get_parent();
+        }
+        if(!anchor||anchor.get_parent()!==group()||anchor===global.window_group)return;
+        const bar=a.has_style_class_name('winbar');
+        // Never keep a live clone of other applications for the permanent
+        // taskbar. It has a reserved desktop strip, so use its own wallpaper.
+        const desktop=bar||owner.settings.get_string('backdrop-source')==='desktop';
+        const monitors=Main.layoutManager.monitors;
+        const source=desktop?Main.layoutManager._backgroundGroup:global.window_group;
+        if(!source||!monitors.length)return;
+        const width=global.stage.width,height=global.stage.height;
+        if(!width||!height)return;
+        try{
+            // St.Widget advertises the entire allocation to Mutter even
+            // when clipped. Clutter.Actor reports the explicit clip as its
+            // paint volume, keeping motion damage local to this panel.
+            const plane=this.plane=new Clutter.Actor({layout_manager:new Clutter.FixedLayout(),reactive:false,opacity:0,
+                name:'winbar-background',width,height,clip_to_allocation:true});
+            plane.set_clip(0,0,0,0);
+            // Bound the offscreen work even on a HiDPI / multi-head stage.
+            // The blur is intentionally low frequency. Only the scene is
+            // sampled at reduced resolution, never the text, icons or edges.
+            const divisor=Math.max(1,Math.ceil(Math.max(width/1600,height/900)));
+            const w=Math.ceil(width/divisor),h=Math.ceil(height/divisor);
+            const lens=new St.Widget({width:w,height:h,scale_x:width/w,scale_y:height/h,reactive:false});
+            // Clone draws the source in its native coordinate system.
+            // A smaller allocation alone crops from the upper left.
+            const image=new Clutter.Clone({source,width,height,reactive:false,scale_x:w/width,scale_y:h/height});
+            lens.add_child(image);
+            plane.add_child(lens);
+            lens.add_effect_with_name(tag,new Shell.BlurEffect({
+                mode:Shell.BlurMode.ACTOR,radius:Math.max(1,Math.round(30*owner.context.scale_factor/divisor)),brightness:1}));
+            group().insert_child_below(plane,anchor);
+            const place=()=>this.place(bar);
+            for(const node of chain){
+                for(const signal of ['notify::allocation','notify::translation-x','notify::translation-y','notify::opacity','notify::clip-rect'])
+                    listen(node,signal,place,this.geometry);
+            }
+            this.chain=chain;
+            this.place(bar);
+        }catch(error){
+            this.clear();
+            a.remove_style_class_name(tag);
+            console.warn('Winbar backdrop unavailable',error.message);
+        }
+    }
+    place(bar,retry=true){
+        const plane=this.plane,a=this.actor;
+        if(!plane||!a.mapped)return;
+        let x=0,y=0,opacity=255;
+        for(const node of this.chain){
+            if(!node.has_allocation()){
+                // Movement notifications can precede layout. The same
+                // allocation need not emit another notify on this frame.
+                if(retry&&!this.pending){
+                    this.pending=global.stage.connect('prepare-frame',()=>{
+                        global.stage.disconnect(this.pending);
+                        this.pending=0;
+                        this.place(bar,false);
+                    });
+                }
+                return;
+            }
+            x+=node.x+node.translation_x;
+            y+=node.y+node.translation_y;
+            opacity=Math.min(opacity,node.opacity);
+        }
+        const f=this.owner.context.scale_factor;
+        const inlay=bar?0:2*f;
+        // A starting panel travels through a clipped viewport. Never paint
+        // wallpaper over the taskbar or into a neighbouring monitor.
+        let left=Math.round(x)+inlay,top=Math.round(y)+inlay;
+        let right=Math.round(x+a.width)-inlay,bottom=Math.round(y+a.height)-inlay;
+        for(const node of this.chain){
+            if(!(node.clip_to_allocation&&node!==a)&&!node.has_clip)continue;
+            const [l,t]=node.get_transformed_position();
+            if(node.clip_to_allocation&&node!==a){
+                left=Math.max(left,Math.round(l));top=Math.max(top,Math.round(t));
+                right=Math.min(right,Math.round(l+node.width));bottom=Math.min(bottom,Math.round(t+node.height));
+            }
+            // The acrylic plane lives outside the popup. It must respect
+            // the same work-area clip even when the content slides inside.
+            if(node.has_clip){
+                const [cx,cy,w,h]=node.get_clip();
+                left=Math.max(left,Math.round(l+cx));top=Math.max(top,Math.round(t+cy));
+                right=Math.min(right,Math.round(l+cx+w));bottom=Math.min(bottom,Math.round(t+cy+h));
+            }
+        }
+        if(right<=left||bottom<=top||!opacity){plane.opacity=0;return;}
+        plane.set_clip(left,top,right-left,bottom-top);
+        plane.opacity=opacity;
+    }
+}
+
+export class Materials {
+    constructor(settings){
+        this.settings=settings;
+        this.contrast=new Gio.Settings({schema_id:'org.gnome.desktop.a11y.interface'});
+        this.context=St.ThemeContext.get_for_stage(global.stage);
+        this.plates=new Map();
+        this.cleanup=[];
+        const refresh=()=>{for(const p of this.plates.values())p.sync();};
+        for(const [obj,signal] of [[this.contrast,'changed::high-contrast'],[settings,'changed::backdrop-source'],
+            [this.context,'notify::scale-factor'],[Main.layoutManager,'monitors-changed'],
+            [Main.sessionMode,'updated'],[Main.overview,'showing'],[Main.overview,'hidden']])
+            listen(obj,signal,refresh,this.cleanup);
+        this.sheet=Gio.File.new_for_uri(import.meta.url).get_parent().get_child('startPort.css');
+        this.context.get_theme().load_stylesheet(this.sheet);
+        palette=this;
+    }
+    enabled(){
+        return !Main.sessionMode.isLocked&&!Main.sessionMode.isGreeter&&!Main.overview.visible&&
+            !this.contrast.get_boolean('high-contrast')&&this.settings.get_string('backdrop-source')!=='solid';
+    }
+    add(actor){
+        const p=new Plate(actor,this);
+        this.plates.set(actor,p);
+        p.sync();
+        return ()=>p.destroy();
+    }
+    destroy(){
+        palette=null;
+        this.cleanup.splice(0).forEach(off=>off());
+        for(const p of this.plates.values())p.destroy();
+        this.context.get_theme().unload_stylesheet(this.sheet);
+    }
+}
+export function material(actor){
+    return palette?.add(actor)??(()=>{});
+}

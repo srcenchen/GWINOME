@@ -1,0 +1,128 @@
+/* Windows 11 Task Manager, light theme at logical 96 dpi */
+window.manager {
+ --surface:#eef4f9; --paper:#fff;--chrome:#f7fafc;--ink:#1b1b1c;
+ --stroke:#e9e9e9;--minor:#616161;--heat:#c6ebff;--accent:#0067c0;
+ color:var(--ink); background:var(--surface);font-family:"Segoe UI Variable","Segoe UI","Noto Sans CJK SC",sans-serif;
+ font-size:12px;
+}
+window.manager.dark {--surface:#21262c;--paper:#1b1b1b;--chrome:#282b2e;--stroke:#383e42;--minor:#cbcbcb;--heat:#14394f;--ink:#f3f3f3;--accent:#60cdff;}
+window.manager .cap,window.manager windowhandle.titlebar{
+ background:transparent;min-height:44px;border:0;box-shadow:none;margin:0;padding:0;color:var(--ink);
+}
+.manager windowcontrols.end{margin:0;}
+.manager .brand-name{margin-left:10px;font-size:12px;}
+.manager button.hamburger,.manager button.nav,.manager button.col,.manager button.tool,.manager .view>button,.manager button.metric{
+ background:none;border:none;border-radius:4px;min-height:0;min-width:0;
+ color:inherit;box-shadow:none;font-weight:normal;padding:0;margin:0;
+}
+.manager button.hamburger{margin:4px 10px 4px 4px;min-width:40px;}
+.manager .query{margin-left:24px;background:var(--chrome);min-height:32px;font-size:14px;color:var(--ink);padding:0 11px;
+ box-shadow:inset 0 0 0 1px alpha(currentColor,.08), inset 0 -1px alpha(currentColor,.42);border:0;border-radius:4px;}
+.manager .query:focus-within{box-shadow:inset 0 0 0 1px alpha(currentColor,.1),inset 0 -2px var(--accent);background:var(--paper);}
+.manager .query image{ -gtk-icon-size:14px; }
+.manager .navigation{padding:2px 5px 6px 4px;}
+.manager button.nav{min-height:36px;min-width:40px;}
+.manager .navicon{padding:0 12px;}
+.manager .navtext{min-width:125px;}
+.manager button.nav.chosen,.manager button.metric.current{background:alpha(currentColor,.037);}
+.manager button.hamburger:hover,.manager button.nav:hover,.manager button.tool:hover,.manager .view>button:hover,.manager button.metric:hover{
+ background:alpha(currentColor,.055);
+}
+.manager button.nav:active,.manager button.tool:active,.manager .view>button:active{background:alpha(currentColor,.08);}
+.manager .content{
+ border-left:1px solid alpha(currentColor,.09);
+ border-top:1px solid alpha(currentColor,.09);
+ border-radius:8px 0 0 0;
+ background:var(--paper);color:var(--ink);
+}
+.manager .toolbar{padding:0px 12px 0px 16px;min-height:49px;
+ border-radius:8px 0 0 0;background:var(--chrome);box-shadow: inset 0 -1px var(--stroke);}
+.manager .heading{font-size:14px;font-weight:600;}
+.manager button.tool,.manager .view>button{margin:8px 0px;padding:0px 9px;}
+.manager .toolbar separator{margin:10px 3px;background-color:var(--stroke);}
+.manager button.tool:disabled{opacity:.45;color:var(--ink);}
+.manager button.col{border-radius:0;box-shadow:inset -1px 0 var(--stroke),inset 0 -1px var(--stroke);}
+.manager .header{box-shadow: inset 0 -1px var(--stroke);}
+.manager .column-text{padding:3px 6px 5px;}
+.manager .col:first-child .column-text{padding-left:16px;}
+.manager .total{font-size:16px;}
+.manager .total.arrow{font-size:10px;color:var(--minor);}
+.manager .total.net-total{font-size:11px;}
+.manager .field{color:var(--minor);}
+.manager .col:hover{background:alpha(currentColor,.038);}
+.manager .view{background:none;color:inherit;}
+.manager .empty{margin:26px;color:var(--minor);}
+.manager .tasks, .manager .listing {background-color:var(--paper);color:var(--ink);}
+.manager .tasks > row{padding:0;margin:0;border:0;border-radius:0;min-height:0;color:var(--ink);background:none;}
+.manager .taskrow .task-name{box-shadow:inset -1px 0 var(--stroke);}
+.manager .task-name-text{margin:0 6px;}
+.manager .section .task-name-text{font-size:16px; margin-left:16px;margin-top:5px;}
+.manager .fold{min-width:24px;margin-left:5px;opacity:.62;}
+.manager .process-icon{margin-left:12px;}
+.manager .fold + .process-icon{margin-left:6px;}
+.manager .nested .fold{margin-left:21px;}
+.manager .data {padding:0 6px;box-shadow:inset -1px 0 alpha(currentColor,.065);}
+.manager .data.cold{background:var(--heat);}
+.manager .data.cool{background:mix(var(--heat),var(--accent),0.07);}
+.manager .data.blue{background:mix(var(--heat),var(--accent),0.14);}
+.manager .data.mid{background:mix(var(--heat),var(--accent),0.24);}
+.manager .data.hot{background:mix(var(--heat),var(--accent),0.37);}
+.manager .data.peak{background:mix(var(--heat),var(--accent),0.52);}
+.manager .dark .data.peak{color:white;}
+.manager .tasks > row:hover .taskrow:not(.section){background:alpha(var(--accent),.07);}
+.manager .tasks > row:selected .taskrow{background:alpha(var(--accent),.14);box-shadow:inset 3px 0 var(--accent);}
+.manager .tasks > row:selected .data{background:alpha(var(--accent),.12);}
+.manager .prefs{padding:20px;}
+.manager .metric-scroll{margin-top:10px;padding:0 4px;}
+.manager button.metric{border-radius:2px;}
+.manager .metric-row{padding:5px 9px 5px 8px;}
+.manager .metric-name{font-size:16px;line-height:1;}
+.manager .metric-value,.manager .minor,.manager .annotation,.manager .status{color:var(--minor);}
+.manager .metric-value{font-size:12px;line-height:1;}
+.manager .metric-text{padding-top:0;}
+.manager .metric-name.long{font-size:14px;}
+.manager .chart{padding:14px 23px 10px 26px;}
+.manager .chart-title{font-size:28px;line-height:1;font-weight:400;}
+.manager .chart-top{margin-left:-2px;margin-bottom:0;}
+.manager .model{font-size:16px;padding-top:6px;}
+.manager .plot + .plot{margin-top:6px;}
+.manager .minor,.manager .detail{font-size:12px;line-height:1;}
+.manager .timescale{margin-top:2px;}
+.manager .facts{margin-top:17px;}
+.manager .big{font-size:20px;line-height:1;margin-bottom:6px;}
+.manager .axis{padding-bottom:1px;}
+.manager .specs{padding-top:1px;}
+.manager .chart .numbers{min-width:244px;}
+@keyframes detail-a{from{opacity:.52;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes detail-b{from{opacity:.52;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference){
+ .manager .chart.reveal-a{animation: detail-a 220ms cubic-bezier(.1,.9,.2,1);}
+ .manager .chart.reveal-b{animation: detail-b 220ms cubic-bezier(.1,.9,.2,1);}
+}
+@media (prefers-contrast:more){
+ .manager button.metric.current{outline:2px solid currentColor;outline-offset:-2px;}
+}
+.manager .subheading{font-size:14px;font-weight:600;margin-top:8px;}
+.manager .pref-line{border-radius:7px;border:1px solid var(--stroke);padding:16px;background:var(--chrome);font-size:13px;}
+.manager .annotation{padding:8px 16px;}
+.manager .popup button{font-weight:normal;}
+@keyframes manager-arrive{from{opacity:.54;transform:translateY(14px);} to{opacity:1;transform:translateY(0);}}
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
+ .manager .body.arrive{animation: manager-arrive 230ms cubic-bezier(0,0,.05,1);}
+ .manager button.nav,.manager .taskrow,.manager .data,.manager button.col,.manager button.tool,.manager button.metric{transition:background-color 150ms cubic-bezier(.16,.84,.22,1);}
+ .manager .navicon{transition:transform 130ms ease-out;}
+ .manager .nav:active .navicon{transform:scale(.88);}
+}
+@media (prefers-contrast:more) {
+ .manager .taskrow .data{background:transparent;}
+ .manager button.nav.chosen,.manager .tasks > row:selected{outline:2px solid currentColor;outline-offset:-2px;}
+}
+.manager .context {min-width:172px;padding:2px;}
+.manager .context .tool{padding:7px 12px;margin:1px;}
+.manager .context separator{margin:4px 0;}
+
+.manager .summary .chart{padding:9px 12px 10px;}
+.manager .summary .chart-title{font-size:19px;}
+.manager .summary .model{font-size:13px;padding-top:2px;}
+.manager .summary .plot + .plot{margin-top:2px;}
+.manager .summary .metric-scroll{margin:3px 0;}

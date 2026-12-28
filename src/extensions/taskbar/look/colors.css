@@ -1,0 +1,156 @@
+/* Keep geometry independent of the palette. The class belongs to uiGroup,
+   so floating panels, secondary taskbars and newly created menus inherit it. */
+.win-night .winbar { background-color:#202020; box-shadow:inset 0 1px 0 #383838; color:#fafafa; }
+.win-night .winbar .win-native.panel-button,
+.win-night .winbar .win-native.panel-button .system-status-icon,
+.win-night .win-mirror, .win-night .win-language, .win-night .flow-clock,
+.win-night .winbar .flow-clock StLabel, .win-night .flow-chevron,
+.win-night .flow-tray-row .panel-button, .win-night .flow-tray-item,
+.win-night .win-tile, .win-night .flow-button, .win-night .flow-square { color:#fafafa; }
+.win-night .flow-chevron StIcon { -st-icon-style:symbolic; color:#fafafa; }
+.win-night .win-light, .win-night .win-native:hover, .win-night .win-hover-native:hover,
+.win-night .flow-chevron:hover, .win-night .flow-tray-row .panel-button:hover,
+.win-night .flow-tray-item:hover, .win-night .win-desktop:hover,
+.win-night .win-tile.win-group .win-light { background-color:rgba(255,255,255,.075); }
+.win-night .win-focused, .win-night .win-focused:hover, .win-night .win-light-on,
+.win-night .win-hover-native:checked, .win-night .win-native:active,
+.win-night .flow-chevron:checked, .win-night .wa-focused { background-color:#383838; }
+.win-night .win-tile:active, .win-night .win-tile.win-focused:active,
+.win-night .winbar .wa-idle { background-color:#303030; }
+.win-night .wa-rim {background-color:#202020;}
+.win-night .wa-progress {background-color:#60cdff;}
+.win-night .wa-progress.wa-alert {background-color:#ff808b;}
+.win-night .wa-attention,.win-night .win-attention {background-color:#522529;}
+.win-night .win-tile.win-group, .win-night .win-tile.win-group:hover {background-color:transparent;}
+
+/* Quick settings. Keep the two halves of a split control in the same state. */
+.win-night .popup-menu-content.win-controls, .win-night .quick-toggle-menu,
+.win-night .wc-card, .win-night .wm-card, .win-night .mx-card,
+.win-night .flow-overflow, .win-night .flow-card, .win-night .flow-power,
+.win-night .popup-menu-content.win-blank-actions, .win-night .notification-banner,
+.win-night .win-thumbnails, .win-night .win-task-label, .win-night .mx-tip,
+.win-night .fd-deck, .win-night .wc-clock-context .popup-menu-content {
+    color:#fafafa; background-color:#282828; border-color:rgba(255,255,255,.09);
+    box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+.win-night .win-controls .quick-settings-grid .wc-toggle,
+.win-night .win-controls .quick-settings-grid .wc-toggle-content {
+    background-color:transparent; border-color:transparent; color:#fafafa;
+}
+.win-night .win-controls .wc-toggle .wc-face,
+.win-night .win-controls .wc-toggle .wc-split .quick-toggle-menu-button,
+.win-night .wc-dnd, .win-night .wc-clear, .win-night .wc-fold, .win-night .wc-run,
+.win-night .wc-trim, .win-night .flow-small, .win-night .fd-chip {
+    color:#fafafa; background-color:#353535; border-color:#414141; border-bottom-color:#252525;
+}
+.win-night .win-controls .wc-caption .quick-toggle-title,
+.win-night .win-controls .wc-toggle .wc-caption .quick-toggle-title,
+.win-night .win-controls .quick-settings-grid .icon-button,
+.win-night .win-controls .quick-settings-grid .icon-button StIcon,
+.win-night .wm-heading .title, .win-night .wm-list .popup-menu-item,
+.win-night .mx-more-text,.win-night .mx-button {color:#fafafa;}
+.win-night .win-controls .wc-toggle .wc-split .wc-divider {background-color:#545454;}
+.win-night .win-controls .wc-toggle:checked .wc-split .wc-divider {background-color:#4fa9d4;}
+.win-night .win-controls .wc-toggle-content:hover .wc-face,
+.win-night .win-controls .wc-toggle .wc-split .quick-toggle-menu-button:hover {background-color:#424242;}
+.win-night .win-controls .wc-toggle-content:checked .wc-face,
+.win-night .win-controls .wc-toggle .wc-split .quick-toggle-menu-button:checked,
+.win-night .wc-dnd:checked, .win-night .fd-chip:checked {
+    background-color:#60cdff; border-color:#60cdff; color:#101010;
+}
+.win-night .win-controls .wc-toggle-content:checked:hover .wc-face,
+.win-night .win-controls .wc-toggle .wc-split .quick-toggle-menu-button:checked:hover,
+.win-night .wc-dnd:checked:hover, .win-night .fd-chip:checked:hover {
+    background-color:#78d4ff; border-color:#78d4ff; color:#101010;
+}
+.win-night .win-controls .wc-toggle-content:focus .wc-face,
+.win-night .win-controls .wc-toggle .wc-split .quick-toggle-menu-button:focus,
+.win-night .wc-action:focus, .win-night .wc-trim:focus, .win-night .wc-run:focus,
+.win-night .wc-day:focus, .win-night .flow-power-item:focus {box-shadow:inset 0 0 0 1px #fafafa;}
+.win-night .win-controls .quick-settings-system-item .wc-controls-footer,
+.win-night .wc-footer, .win-night .flow-foot,.win-night .mx-footer {border-top-color:#404040;}
+.win-night .win-controls .quick-settings-grid .quick-slider .slider,
+.win-night .mx-row .mx-slider {color:#4a4a4a;-barlevel-active-background-color:#60cdff;-barlevel-background-color:#929292;}
+.win-night .mx-thumb {background-color:#484848;}
+.win-night .mx-core {background-color:#60cdff;}
+.win-night .wm-details,.win-night .wm-detail-surface,.win-night .mx-footer,
+.win-night .flow-foot {background-color:#222222;color:#fafafa;}
+.win-night .wm-heading,.win-night .mx-header,.win-night .wc-top,
+.win-night .flow-category {border-bottom-color:#404040;}
+
+/* Notification and calendar surfaces, including off-month dates. */
+.win-night .wc-stack, .win-night .wc-today, .win-night .wc-weekday, .win-night .wc-day,
+.win-night .wc-notices .message-list, .win-night .wc-action, .win-night .wm-title,
+.win-night .wc-notices .message-list .message StLabel,
+.win-night .notification-banner StLabel, .win-night .wm-source, .win-night .wm-artist {color:#f6f6f6;}
+.win-night .wc-day.wc-other {color:#a6a6a6;}
+.win-night .wc-day.wc-current {background-color:#60cdff;color:#101010;}
+.win-night .wc-day.wc-current:hover {background-color:#7ed6ff;color:#101010;}
+.win-night .wc-day.wc-selected {color:#8bdcff;box-shadow:inset 0 0 0 1.5px #60cdff;}
+.win-night .wc-notices .message-list .message {background-color:#333333;color:#fff;border-color:#404040;}
+.win-night .wc-notices .message-list-placeholder, .win-night .wc-notices .message-list-placeholder StLabel,
+.win-night .wm-heading .subtitle, .win-night .mx-key, .win-night .flow-entry .hint-text,
+.win-night .fd-type, .win-night .fd-property, .win-night .fd-note, .win-night .fd-empty,
+.win-night .fd-rec-empty {color:#c1c1c1;}
+
+/* Menus opened from the taskbar use the same palette, including keyboard focus. */
+.win-night .flow-category, .win-night .flow-recent, .win-night .flow-power-item,
+.win-night .fd-title,.win-night .fd-next,.win-night .fd-empty-title,
+.win-night .win-blank-actions .popup-menu-item, .win-night .win-switch-title,
+.win-night .win-thumb-pages,.win-night .win-thumbnails .win-switch-title {color:#f6f6f6;}
+.win-night .flow-entry {color:#ffffff;caret-color:#ffffff;background-color:#363636;border-color:#505050;}
+.win-night .flow-entry:focus {background-color:#1e1e1e;border-color:#60cdff;}
+.win-night .flow-entry StIcon {color:#60cdff;}
+.win-night .wc-dnd:hover, .win-night .wc-clear:hover, .win-night .wc-fold:hover,
+.win-night .wc-action:hover, .win-night .wc-trim:hover, .win-night .wc-run:hover,
+.win-night .wc-today:hover, .win-night .wc-day:hover, .win-night .wm-button:hover,
+.win-night .win-controls .quick-settings-grid .icon-button:hover,
+.win-night .wm-list .popup-menu-item:hover, .win-night .wm-list .popup-menu-item:focus,
+.win-night .wc-notices .message-list .message:hover,
+.win-night .flow-button:hover, .win-night .flow-button:focus, .win-night .flow-square:hover,
+.win-night .flow-square:focus, .win-night .flow-recent:hover, .win-night .flow-recent:focus,
+.win-night .flow-power-item:hover, .win-night .flow-power-item:focus,
+.win-night .flow-small:hover, .win-night .flow-small:focus, .win-night .fd-result:hover,
+.win-night .fd-back:hover, .win-night .fd-chip:hover, .win-night .mx-footer:hover,
+.win-night .win-blank-actions.win-tools .popup-menu-item:hover,
+.win-night .win-thumbnails .win-switch-item:hover {background-color:#404040;color:#ffffff;}
+.win-night .fd-result:selected, .win-night .win-thumbnails .win-switch-item:selected {background-color:#24475b;}
+.win-night .wc-bell-glyph {background-image:url("center-bell.svg");}
+.win-night .wc-stop-glyph {background-image:url("center-stop.svg");}
+.win-night .wc-play-glyph {background-image:url("center-play.svg");}
+.win-night .wc-chevron-glyph {background-image:url("center-chevron.svg");}
+.win-night .wc-up-glyph {background-image:url("center-up.svg");}
+.win-night .wc-down-glyph {background-image:url("center-down.svg");}
+.win-night .wc-minus-glyph {background-image:url("center-minus.svg");}
+.win-night .wc-plus-glyph {background-image:url("center-plus.svg");}
+.win-night .wm-play {background-image:url("media-play.svg");}
+.win-night .wm-pause {background-image:url("media-pause.svg");}
+.win-night .wm-previous {background-image:url("media-previous.svg");}
+.win-night .wm-back {background-image:url("media-back.svg");}
+.win-night .wm-forward {background-image:url("media-forward.svg");}
+.win-night .wm-next {background-image:url("media-next.svg");}
+.win-night .wm-back-arrow {background-image:url("media-return.svg");}
+.win-controls .wc-toggle .wc-caption .quick-toggle-title {min-height:18px;}
+.win-night .win-controls .wc-toggle .wc-split .quick-toggle-menu-button:checked StIcon,
+.win-night .win-controls .wc-toggle-content:checked .wc-face StIcon {color:#101010;}
+
+/* Detail pages are reparented by the quick settings menu. */
+.win-night .wr-surface, .win-night .wp-card {background-color:#282828;color:#fafafa;}
+.win-night .wr-title, .win-night .wr-control, .win-night .wr-more, .win-night .wr-auto,
+.win-night .wr-toggle, .win-night .wr-choose, .win-night .wr-action,
+.win-night .bd-group, .win-night .bd-pair, .win-night .bd-all,
+.win-night .wp-row, .win-night .wp-back, .win-night .wp-link {color:#fafafa;}
+.win-night .wr-card:checked, .win-night .bd-card:checked, .win-night .wp-row:checked {background-color:#383838;}
+.win-night .wr-card:hover, .win-night .bd-card:hover, .win-night .wr-control:hover,
+.win-night .wr-more:hover, .win-night .wp-row:hover, .win-night .wp-link:hover,
+.win-night .wp-back:hover, .win-night .bd-all:hover {background-color:#414141;}
+.win-night .wr-footer, .win-night .wp-foot {background-color:#222222;border-top-color:#404040;}
+.win-night .wr-action, .win-night .bd-action {background-color:#383838;border-color:#505050;color:#fafafa;}
+.win-night .wr-action:hover, .win-night .bd-action:hover {background-color:#4a4a4a;}
+.win-night .wr-subtitle, .win-night .wr-subtle, .win-night .bd-charge,
+.win-night .bd-sub, .win-night .wp-note, .win-night .wp-key {color:#c0c0c0;}
+.win-night .bd-divider {background-color:#454545;}
+.win-night .wr-track, .win-night .wr-checkbox {background-color:#434343;border-color:#bbb;}
+.win-night .wr-handle {background-color:#eee;}
+.win-night .wr-toggle:checked .wr-track,.win-night .wr-mark,.win-night .bd-search {background-color:#60cdff;}
+.win-night .wr-toggle:checked .wr-handle {background-color:#161616;}

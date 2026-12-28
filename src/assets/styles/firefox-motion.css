@@ -1,0 +1,59 @@
+@media (prefers-reduced-motion: no-preference) {
+  .tabbrowser-tab .tab-background { border-radius:7px !important; transition:none !important; }
+  .tabbrowser-tab .tab-close-button, #nav-bar .toolbarbutton-icon {
+    transition:background-color 105ms ease-out,transform 135ms cubic-bezier(.16,.84,.22,1) !important;
+  }
+  .tabbrowser-tab .tab-close-button:active, #nav-bar toolbarbutton:active .toolbarbutton-icon {
+    transform:scale(.92);
+  }
+}
+
+/* Animate the newly selected content layer only. The page keeps its
+   coordinates, including selection, pointer targets and fixed elements. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes win-content-in {
+    0% {opacity:.85;}
+    100% {opacity:1;}
+  }
+  :root:not([inDOMFullscreen]) #tabbrowser-tabpanels > .deck-selected:not(.split-view-panel)
+     .browserStack > browser[type="content"] {
+    animation:win-content-in 175ms cubic-bezier(.2,.61,.2,1) !important;
+  }
+}
+
+/* Downloads, including the change from Cancel to Show in Folder.
+   Move only the artwork. Leave the progress value, live text, hit areas,
+   blocked/warning rows and keyboard outlines to Firefox. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @keyframes win-transfer-arrive {
+    from { opacity: .32; transform: translateY(-5px) scale(.86); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes win-transfer-ready {
+    from { opacity: .35; transform: translateY(3px) scale(.75); }
+    68% { opacity: 1; transform: translateY(-.5px) scale(1.035); }
+    to { opacity: 1; transform: none; }
+  }
+  #downloadsPanel #downloadsListBox > richlistitem:not([verdict]) .downloadTypeIcon {
+    animation: win-transfer-arrive 210ms cubic-bezier(.1,.82,.18,1) !important;
+  }
+  #downloadsPanel #downloadsListBox > richlistitem[state="1"]:not([verdict]) .downloadIconShow .button-icon {
+    animation: win-transfer-ready 235ms cubic-bezier(.22,.67,.32,1) !important;
+  }
+  #downloadsPanel #downloadsListBox > richlistitem:not([verdict]),
+  #downloadsPanel .downloadButton, #downloadsPanel .downloadsPanelFooterButton {
+    transition: background-color 135ms cubic-bezier(.2,.64,.25,1) !important;
+  }
+  #downloadsPanel .downloadButton .button-icon {
+    transition: transform 125ms cubic-bezier(.2,.68,.25,1) !important;
+  }
+  #downloadsPanel .downloadButton:active .button-icon {
+    transform: scale(.9);
+  }
+}
+
+/* Keep the progress meter's 4 px and both margins in the successful
+   state. The folder button must still sit under the original pointer. */
+#downloadsPanel #downloadsListBox > richlistitem[state="1"]:not([verdict]) .downloadDetails {
+  margin-block-start: calc(var(--space-xsmall) + var(--space-small) + var(--space-xxsmall) + 4px) !important;
+}

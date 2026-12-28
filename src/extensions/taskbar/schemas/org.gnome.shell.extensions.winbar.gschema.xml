@@ -1,0 +1,62 @@
+<schemalist>
+  <schema id="org.gnome.shell.extensions.winbar" path="/org/gnome/shell/extensions/winbar/">
+    <key name="backdrop-source" type="s">
+      <choices><choice value="scene"/><choice value="desktop"/><choice value="solid"/></choices>
+      <default>'scene'</default>
+    </key>
+    <!-- Compatibility switch for a cached pre-scene extension only. -->
+    <key name="acrylic" type="b"><default>true</default></key>
+    <key name="winbar-express" type="as"><default>['&lt;Super&gt;period','&lt;Super&gt;semicolon']</default></key>
+    <key name="winbar-snip" type="as"><default>['&lt;Super&gt;&lt;Shift&gt;s']</default></key>
+    <key name="winbar-record" type="as"><default>['&lt;Super&gt;&lt;Shift&gt;r']</default></key>
+    <key name="winbar-search" type="as"><default>['&lt;Super&gt;s']</default></key>
+    <key name="winbar-view" type="as"><default>['&lt;Super&gt;Tab']</default></key>
+    <key name="winbar-snap" type="as"><default>['&lt;Super&gt;z']</default></key>
+    <key name="winbar-manager" type="as"><default>['&lt;Control&gt;&lt;Shift&gt;Escape']</default></key>
+    <key name="winbar-tools" type="as"><default>['&lt;Super&gt;x']</default></key>
+    <key name="winbar-desktop-new" type="as"><default>['&lt;Control&gt;&lt;Super&gt;d']</default></key>
+    <key name="winbar-desktop-next" type="as"><default>['&lt;Control&gt;&lt;Super&gt;Right']</default></key>
+    <key name="winbar-desktop-prev" type="as"><default>['&lt;Control&gt;&lt;Super&gt;Left']</default></key>
+    <key name="winbar-desktop-close" type="as"><default>['&lt;Control&gt;&lt;Super&gt;F4']</default></key>
+    <key name="start-layout" type="u"><range min="0" max="2"/><default>0</default></key>
+    <key name="start-show-settings" type="b"><default>true</default></key>
+    <key name="start-show-files" type="b"><default>false</default></key>
+    <key name="start-show-documents" type="b"><default>false</default></key>
+    <key name="start-show-downloads" type="b"><default>false</default></key>
+    <key name="start-show-music" type="b"><default>false</default></key>
+    <key name="start-show-pictures" type="b"><default>false</default></key>
+    <key name="start-show-videos" type="b"><default>false</default></key>
+    <key name="start-show-network" type="b"><default>false</default></key>
+    <key name="start-show-home" type="b"><default>false</default></key>
+    <key name="start-pins" type="as"><default>[]</default></key>
+    <key name="start-folders" type="a{s(sas)}"><default>{}</default></key>
+    <key name="tray-pinned" type="as"><default>[]</default></key>
+    <key name="tray-hidden-order" type="as"><default>[]</default></key>
+    <key name="align-left" type="b"><default>false</default></key>
+    <key name="auto-hide" type="b"><default>false</default></key>
+    <key name="task-view" type="b"><default>true</default></key>
+    <key name="desktop-corner" type="b"><default>true</default></key>
+    <key name="show-badges" type="b"><default>true</default></key>
+    <key name="show-flashing" type="b"><default>true</default></key>
+    <key name="hover-previews" type="b"><default>true</default></key>
+    <key name="always-show-bell" type="b"><default>false</default></key>
+    <key name="show-seconds" type="b"><default>false</default></key>
+    <key name="all-displays" type="b"><default>true</default></key>
+    <key name="all-windows" type="b"><default>false</default></key>
+    <key name="winbar-focus" type="as"><default>['&lt;Super&gt;t']</default></key>
+    <key name="winbar-backward" type="as"><default>['&lt;Super&gt;&lt;Shift&gt;t']</default></key>
+    <key name="winbar-status" type="as"><default>['&lt;Super&gt;b']</default></key>
+    <key name="calendar-folded" type="b"><default>false</default></key>
+    <key name="focus-minutes" type="i"><range min="5" max="240"/><default>30</default></key>
+    <key name="focus-until" type="x"><default>0</default></key>
+    <key name="focus-restore" type="b"><default>false</default></key>
+    <key name="jump-pins" type="a{sas}"><default>{}</default></key>
+    <key name="jump-dismissed" type="as"><default>[]</default></key>
+    <key name="winbar-undo-minimize" type="as"><default>['&lt;Super&gt;&lt;Shift&gt;m']</default></key>
+    <key name="winbar-peek" type="as"><default>['&lt;Super&gt;comma']</default></key>
+    <key name="indicator-position" type="u"><range min="0" max="2"/><default>0</default></key>
+    <key name="winbar-mixer" type="as"><default>['&lt;Control&gt;&lt;Super&gt;v']</default></key>
+    <key name="ime-toolbar-enabled" type="b"><default>false</default></key>
+    <key name="ime-toolbar-position" type="(idd)"><default>(-1, 1.0, 1.0)</default></key>
+  </schema>
+</schemalist>

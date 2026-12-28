@@ -1,0 +1,586 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2025-11-25 13:28+0200\n"
+"Last-Translator: Omer I.S. <omeritzicschwartz@gmail.com>\n"
+"Language-Team: \n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : n>10 && n%10==0 ? "
+"2 : 3);\n"
+"X-Generator: Poedit 3.8\n"
+
+msgid ""
+"\n"
+"<b>Enable option, \"Allow Executing File as a Program\"</b>"
+msgstr ""
+"\n"
+"<b>להפעיל את האפשרות, „לאפשר הרצת הקובץ כתוכנית”</b>"
+
+msgid ""
+"\n"
+"<b>Set Permissions, in \"Others Access\", \"Read Only\" or \"None\"</b>"
+msgstr ""
+"\n"
+"<b>הגדרת הרשאות, תחת „גישה לאחרים”, „קריאה בלבד” או„\"ללא”</b>"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "פעולה לביצוע בהפעלת תכנית משולחן העבודה"
+
+msgid "Add an emblem to allow to identify soft links."
+msgstr "הוספת סימול כדי לאפשר לזהות קישורים רכים."
+
+msgid "Add an emblem to links"
+msgstr "הוספת סימול לקישורים"
+
+msgid "Add an emblem to soft links"
+msgstr "הוספת סימול על קישורים רכים"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "להוסיף כוננים חדשים לכיוון ההפוך של המסך"
+
+msgid "Allow Launching"
+msgstr "לאפשר הפעלה"
+
+msgid "Always"
+msgstr "תמיד"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr "תמיד לשמור על הסמלים מסודרים בהתאם לסדר האחרון שנבחר"
+
+msgid "Always keep Icons Stacked, Similar types are grouped"
+msgstr "תמיד לשמור על הסמלים בערימה, סוגים זהים מקובצים"
+
+msgid "An Array of strings types, Don't Stack these types of files"
+msgstr "מערך של סוגי מחרוזות, לא לערום קבצים מהסוגים האלה"
+
+msgid "Archive name"
+msgstr "שם הארכיון"
+
+msgid "Arrange By..."
+msgstr "סידור לפי..."
+
+msgid "Arrange Icons"
+msgstr "סידור סמלים"
+
+msgid "Arrange Order"
+msgstr "סדר המיון"
+
+msgid "Ask what to do"
+msgstr "לשאול מה לעשות"
+
+msgid "AutoAr is not installed"
+msgstr "AutoAr לא מותקן"
+
+msgid "Bottom-left corner"
+msgstr "הפינה השמאלית התחתונה"
+
+msgid "Bottom-right corner"
+msgstr "הפינה הימנית התחתונה"
+
+msgid "Broken Desktop File"
+msgstr "קובץ פגום של רשומת שולחן העבודה"
+
+msgid "Broken Link"
+msgstr "קישור שבור"
+
+msgid "Can not email a Directory"
+msgstr "לא ניתן לשלוח תיקייה בדוא״ל"
+
+msgid "Can not open this File because it is a Broken Symlink"
+msgstr "לא ניתן לפתוח את הקובץ הזה כיוון שזה קישור סמלי פגום"
+
+msgid "Can't open the file"
+msgstr "לא ניתן לפתוח את הקובץ"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Cancelled compression"
+msgstr "הדחיסה בוטלה"
+
+msgid "Change Background…"
+msgstr "שינוי הרקע…"
+
+msgid "Clear Current Selection before New Search"
+msgstr "פינוי הבחירה הנוכחית בטרם חיפוש חדש"
+
+msgid "Click type for open files"
+msgstr "סוג לחיצה לפתיחת קבצים"
+
+msgid "Close"
+msgstr "סגירה"
+
+msgid "Command not found"
+msgstr "הפקודה לא נמצאה"
+
+msgid "Common Properties"
+msgstr "מאפיינים נפוצים"
+
+msgid "Compatible with all operating systems."
+msgstr "תואם לכל מערכות ההפעלה."
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "דחיסת קובץ אחד"
+msgstr[1] "דחיסת {0} קבצים"
+msgstr[2] "דחיסת {0} קבצים"
+msgstr[3] "דחיסת {0} קבצים"
+
+msgid "Compress {0} folder"
+msgid_plural "Compress {0} folders"
+msgstr[0] "דחיסת תיקייה אחת"
+msgstr[1] "דחיסת {0} תיקיות"
+msgstr[2] "דחיסת {0} תיקיות"
+msgstr[3] "דחיסת {0} תיקיות"
+
+msgid "Compressing files"
+msgstr "הקבצים נדחסים"
+
+msgid "Compression completed"
+msgstr "הדחיסה הושלמה"
+
+msgid "Copy"
+msgstr "העתקה"
+
+msgid "Could not apply discrete GPU environment"
+msgstr "לא ניתן להחיל סביבת מעבד גרפית נפרדת"
+
+msgid "Could not find discrete GPU data"
+msgstr "לא ניתן למצוא נתוני מעבד גרפי נפרד"
+
+msgid "Create archive"
+msgstr "יצירת ארכיון"
+
+msgid "Creating destination folder"
+msgstr "תיקיית היעד נוצרת"
+
+msgid "Cut"
+msgstr "גזירה"
+
+msgid "Delete permanently"
+msgstr "מחיקה לצמיתות"
+
+msgid "Desktop Icons NG is running under X11Wayland"
+msgstr "הדור הבא של סמלי שולחן עבודה פועלים תחת X11Wayland"
+
+msgid "Desktop Icons Settings"
+msgstr "הגדרות הסמלים בשולחן העבודה"
+
+msgid "Display Settings"
+msgstr "הגדרות תצוגה"
+
+msgid "Display the content of the file"
+msgstr "הצגת תוכן הקובץ"
+
+msgid "Don't Allow Launching"
+msgstr "לא לאפשר הפעלה"
+
+msgid "Don't show this message anymore."
+msgstr "לא להציג שוב הודעה זו."
+
+msgid "Double click"
+msgstr "לחיצה כפולה"
+
+msgid "Eject"
+msgstr "שליפה"
+
+msgid "Empty Trash"
+msgstr "פינוי האשפה"
+
+msgid "Enter a password here"
+msgstr "נא להקליד כאן סיסמה"
+
+msgid "Error during compression"
+msgstr "שגיאה במהלך הדחיסה"
+
+msgid "Error during extraction"
+msgstr "שגיאה במהלך החילוץ"
+
+msgid "Error while reading Desktop file"
+msgstr "שגיאה בקריאת קובץ Desktop"
+
+msgid "Error while trying to create a Document"
+msgstr "שגיאה במהלך ניסיון ליצור מסמך"
+
+msgid "Error while trying to create a Folder"
+msgstr "שגיאה במהלך ניסיון ליצור תיקייה"
+
+msgid "Extract Here"
+msgstr "חילוץ לכאן"
+
+msgid "Extract To..."
+msgstr "חילוץ אל..."
+
+msgid "Extracting files"
+msgstr "הקבצים מחולצים"
+
+msgid "Extraction cancelled"
+msgstr "החילוץ בוטל"
+
+msgid "Extraction completed"
+msgstr "החילוץ הושלם"
+
+msgid "Failed to set execution flag"
+msgstr "הגדרת דגלון הפעלה נכשלה"
+
+msgid "Failed to set metadata::trusted flag"
+msgstr "הגדרת דגלון metadata::trusted (נתוני על::מהימנים) נכשלה"
+
+msgid "Find Files on Desktop"
+msgstr "איתור קבצים בשולחן העבודה"
+
+msgid "Folder Creation Failed"
+msgstr "יצירת התיקייה נכשלה"
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "להדגיש את מיקום ההשלכה במהלך גרירה"
+
+msgid "Home"
+msgstr "בית"
+
+msgid "Icon size"
+msgstr "גודל הסמלים"
+
+msgid "Icons Arranged by this property"
+msgstr "סמלים ממוינים לפי המאפיין הזה"
+
+msgid "Invalid Permissions on Desktop File"
+msgstr "הרשאות שגויות לקובץ שולחן עבודה"
+
+msgid ""
+"It seems that you have your system configured to force GTK to use X11. This "
+"works, but it's suboptimal. You should check your system configuration to "
+"fix this."
+msgstr ""
+"נראה שהמערכת שלך מוגדרת לאלץ את GTK להשתמש ב־X11. זה עובד אבל זה לא מומלץ. "
+"כדאי לבדוק היטב את הגדרות המערכת שלך ולנסות לתקן את זה."
+
+msgid "Keep Arranged..."
+msgstr "להשאיר מסודר…"
+
+msgid "Keep Icons Arranged"
+msgstr "לשמור על הסמלים מסודרים"
+
+msgid "Keep Icons Stacked"
+msgstr "לשמור על הסמלים בערימה"
+
+msgid "Keep Stacked by type..."
+msgstr "לשמור על ערימה לפי סוג…"
+
+msgid "Large"
+msgstr "גדול"
+
+msgid "Launch the file"
+msgstr "הפעלת הקובץ"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "הפעלה באמצעות כרטיס גרפי ייעודי"
+
+msgid "Local files only"
+msgstr "לקבצים מקומיים בלבד"
+
+msgid "Move to Trash"
+msgstr "העברה לאשפה"
+
+msgid "Nautilus File Manager not found"
+msgstr "מנהל הקבצים Nautilus לא נמצא"
+
+msgid "Never"
+msgstr "אף פעם"
+
+msgid "New Document"
+msgstr "מסמך חדש"
+
+msgid "New Folder"
+msgstr "תיקייה חדשה"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "תיקייה חדשה עם פריט {0}"
+msgstr[1] "תיקייה חדשה עם {0} פריטים"
+msgstr[2] "תיקייה חדשה עם {0} פריטים"
+msgstr[3] "תיקייה חדשה עם {0} פריטים"
+
+msgid "New icons alignment"
+msgstr "יישור של סמלים חדשים"
+
+msgid "New icons start corner"
+msgstr "פינת התחלת סמלים חדשים"
+
+msgid "No Extraction Folder"
+msgstr "אין תיקיית חילוץ"
+
+msgid "OK"
+msgstr "אישור"
+
+msgid "Open"
+msgstr "פתיחה"
+
+msgid "Open All With Other Application..."
+msgstr "לפתוח הכול באמצעות יישום אחר..."
+
+msgid "Open All..."
+msgstr "לפתוח הכול..."
+
+msgid "Open With Other Application"
+msgstr "פתיחה באמצעות יישום אחר"
+
+msgid "Open in Terminal"
+msgstr "פתיחה במסוף"
+
+msgid ""
+"Paint the label text in black instead of white. Useful when using light "
+"backgrounds."
+msgstr ""
+"לצבוע את כיתוב התוויות בשחור במקום בלבן. שימושי כשמתמשים ברקעים בהירים."
+
+msgid "Password"
+msgstr "סיסמה"
+
+msgid "Password protected .zip, must be installed on Windows and Mac."
+msgstr "קובץ .zip מוגן בסיסמה, אמור להיות נתמך ב־Windows ו־Mac."
+
+msgid "Paste"
+msgstr "הדבקה"
+
+msgid "Properties"
+msgstr "מאפיינים"
+
+msgid "Redo"
+msgstr "ביצוע חוזר"
+
+msgid "Rename"
+msgstr "שינוי שם"
+
+msgid "Rename…"
+msgstr "שינוי שם…"
+
+msgid "Run as a program"
+msgstr "הרצה כתכנה"
+
+msgid "Select"
+msgstr "בחירה"
+
+msgid "Select All"
+msgstr "לבחור הכול"
+
+msgid "Select Extract Destination"
+msgstr "בחירת יעד לחילוץ"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr "הבחירה כוללת תיקייה, יש לכווץ את התיקייה לקובץ תחילה."
+
+msgid "Send to..."
+msgstr "שליחה אל..."
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "להגדיר את הפינה ממנה הסמלים יתחילו כשיתווספו."
+
+msgid "Set the size for the desktop icons."
+msgstr "הגדרת גודל סמלי שולחן העבודה."
+
+msgid "Settings"
+msgstr "הגדרות"
+
+msgid "Settings shared with Nautilus"
+msgstr "הגדרות משותפות עם Nautilus"
+
+msgid "Show All in Files"
+msgstr "להציג הכול בקבצים"
+
+msgid "Show Desktop in Files"
+msgstr "הצגת שולחן העבודה בתוך „קבצים”"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "הצגת תפריט הקשר לפני מחיקה לצמיתות"
+
+msgid "Show a popup if running on X11Wayland"
+msgstr "הצגת חלונית אם מופעל על גבי X11Wayland"
+
+msgid "Show external drives in the desktop"
+msgstr "הצגת כוננים חיצוניים בשולחן העבודה"
+
+msgid "Show hidden files"
+msgstr "הצגת קבצים מוסתרים"
+
+msgid "Show image thumbnails"
+msgstr "הצגת תמונות מממוזערות"
+
+msgid "Show in Files"
+msgstr "הצגה בתוך „קבצים”"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "להציג כרכים שעוגנו דרך הרשת על שולחן העבודה."
+
+msgid "Show network drives in the desktop"
+msgstr "הצגת כונני רשת בשולחן העבודה"
+
+msgid "Show personal folder"
+msgstr "הצגת התיקייה האישית"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "להציג את הכוננים הקשיחים המחוברים למחשב."
+
+msgid "Show the personal folder in the desktop"
+msgstr "הצגת התיקייה האישית בשולחן העבודה"
+
+msgid "Show the personal folder in the desktop."
+msgstr "הצגת התיקייה האישית בשולחן העבודה."
+
+msgid "Show the trash icon in the desktop"
+msgstr "הצגת סמל האשפה בשולחן העבודה"
+
+msgid "Show the trash icon in the desktop."
+msgstr "הצגת סמל האשפה בשולחן העבודה."
+
+msgid "Show trash icon"
+msgstr "הצגת סמל האשפה"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "מציג מרובע במיקום היעד במהלך גרירה"
+
+msgid "Single click"
+msgstr "לחיצה בודדת"
+
+msgid "Size for the desktop icons"
+msgstr "גודל הסמלים בשולחן העבודה"
+
+msgid "Small"
+msgstr "קטן"
+
+msgid "Smaller archives but Linux and Mac only."
+msgstr "ארכיונים קטנים יותר אך נתמכים רק בלינוקס ו־Mac."
+
+msgid "Smaller archives but must be installed on Windows and Mac."
+msgstr "ארכיונים קטנים יותר, אך אמורים להיות נתמכים ב־Windows וב־Mac."
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "מיון בית/כוננים/אשפה..."
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "מיון תיקיות מיוחדות - בית/אשפה, כוננים."
+
+msgid "Sort by Modified Time"
+msgstr "סידור לפי זמן השינוי"
+
+msgid "Sort by Name"
+msgstr "מיון לפי שם"
+
+msgid "Sort by Name Descending"
+msgstr "סידור יורד לפי שם"
+
+msgid "Sort by Size"
+msgstr "מיון לפי גודל"
+
+msgid "Sort by Type"
+msgstr "מיון לפי סוג"
+
+msgid "Stack This Type"
+msgstr "לערום את הסוג הזה"
+
+msgid "Standard"
+msgstr "רגיל"
+
+msgid "Template Creation Failed"
+msgstr "יצירת תבנית נכשלה"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr "מנהל הקבצים Nautilus נחוץ לצורך העבודה עם התוסף Desktop Icons NG."
+
+msgid ""
+"This .desktop File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr ""
+"לקובץ ה־‎.desktop הזה יש הרשאות שגויות. יש ללחוץ עם לחצן העכבר הימני כדי "
+"לערוך מאפיינים ואז:\n"
+
+msgid ""
+"This .desktop file has errors or points to a program without permissions. It "
+"can not be executed.\n"
+"\n"
+"\t<b>Edit the file to set the correct executable Program.</b>"
+msgstr ""
+"לקובץ ה־‎.desktop יש שגיאות או שהוא מצביע לתוכנית בלי הרשאות. לא ניתן להריץ "
+"אותו.\n"
+"\n"
+"\t<b>יש לערוך את הקובץ כדי להגדיר את תוכנית ההרצה הנכונה.</b>"
+
+msgid ""
+"This .desktop file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"קובץ ‎.desktop זה אינו מהימן, לא ניתן להריץ אותו. כדי לאפשר להריץ אותו יש "
+"ללחוץ עם לחצן העכבר הימני ואז:\n"
+"\n"
+"<b>להפעיל את „לאפשר הפעלה”</b>"
+
+msgid "Tiny"
+msgstr "פצפון"
+
+msgid ""
+"To be able to work with compressed files, install file-roller and/or gir-1.2-"
+"gnomeAutoAr"
+msgstr ""
+"כדי לאפשר עבודה עם קבצים דחוסים, יש להתקין את file-roller ו/או gir-1.2-"
+"gnomeAutoAr"
+
+msgid "Top-left corner"
+msgstr "הפינה השמאלית העליונה"
+
+msgid "Top-right corner"
+msgstr "הפינה הימנית העליונה"
+
+msgid "Trash"
+msgstr "אַשְׁפָּה"
+
+msgid "Type of Files to not Stack"
+msgstr "סוג הקבצים שלא לערום"
+
+msgid "Unable to extract File, extraction Folder Does not Exist"
+msgstr "לא ניתן לחלץ את הקובץ, תיקיית החילוץ לא קיימת"
+
+msgid "Undo"
+msgstr "ביטול פעולה"
+
+msgid "Unmount"
+msgstr "ניתוק"
+
+msgid "Unstack This Type"
+msgstr "לבטל ערימת הסוג הזה"
+
+msgid "Use black for label text"
+msgstr "להשתמש בשחור לכיתוב התוויות"
+
+msgid "Use dark text in icon labels"
+msgstr "להשתמש בטקסט כהה בתוויות הסמלים"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr "כוננים וכרכים שמתווספים לשולחן העבודה יתווספו לצד הנגדי של המסך."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"בעת סידור סמלי שולחן העבודה, כדי לשנות את מיקום תיקיית הבית, האשפה וכונני "
+"הרשת או החיצוניים המעוגנים"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"בביצוע פעולת גרירה והשלכה המקום ברשת בו יתווסף הסמל יסומן במרובע שקוף למחצה."
+
+msgid ""
+"Whether DING should show a popup if it is running on X11Wayland, or the user "
+"decided to not show it anymore."
+msgstr ""
+"האם על DING להציג חלונית קופצת אם הוא מופעל על X11Wayland או שהמשתמש החליט "
+"לא להציג אותו עוד."

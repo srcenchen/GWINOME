@@ -1,0 +1,13 @@
+#!/bin/sh
+# Per-application only. All arguments and desktop activation stay intact.
+stock=/usr/bin/@APP@
+folder="$HOME/.local/lib/desktop-gtk4-live"
+ui="$folder/@APP@"
+if [ "${WINBAR_NATIVE_GTK4:-0}" = 1 ] || [ ! -x "$ui" ] || [ ! -x /usr/bin/sha256sum ]; then
+    exec "$stock" "$@"
+fi
+for lib in @DEPS@; do
+    if [ ! -r "/usr/lib/$lib" ]; then exec "$stock" "$@"; fi
+done
+@GUARD@
+exec "$ui" "$@"

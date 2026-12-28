@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Taskbar settings
+Name[zh_CN]=任务栏设置
+Keywords=Taskbar;Alignment;Clock;
+Keywords[zh_CN]=任务栏;对齐;时钟;自动隐藏;
+Exec="@DIR@/winbar-settings"
+Icon=org.gnome.Settings
+StartupWMClass=local.winbar.TaskbarSettings
+Categories=Settings;DesktopSettings;
+Terminal=false

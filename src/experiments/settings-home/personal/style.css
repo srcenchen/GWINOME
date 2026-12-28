@@ -1,0 +1,76 @@
+/* Per-page rules. No effects on other settings or modal dialogs. */
+.personal-title {margin:4px 22px 13px 11px; font-size:2em;}
+.personal-title > image {opacity:.62;}
+.personal {margin:0 24px 32px 16px;}
+.personal .p-card,.personal button.p-link {border:1px solid alpha(currentColor,.08);border-radius:5px;background:var(--card-bg-color);box-shadow:none;}
+.win-day .personal .p-card,.win-day .personal button.p-link {background:#fbfbfb;}
+.personal .p-fold,.personal button.p-link {
+    padding:5px 16px;min-height:57px;font-weight:normal;
+}
+.personal button.p-fold {
+    background:transparent; box-shadow:none; border:none; border-radius:4px; margin:0;
+}
+.personal .hint {font-size:.86em;opacity:.72;}
+.personal .p-row {border-top:1px solid alpha(currentColor,.085);padding:5px 44px 5px 60px; min-height:48px;}
+.personal .p-checks {border-top:1px solid alpha(currentColor,.085);padding:9px 32px 9px 60px;}
+.personal .p-check {min-height:35px;}
+.personal .p-check check {margin:0 10px 0 0;}
+.personal .p-state {margin-right:1px;}
+.personal .p-caption {font-weight:600; margin:24px 0 6px;}
+.personal .p-caption:first-child {margin-top:0;}
+.personal .p-arrow {margin:0 1px;opacity:.8;}
+.personal .p-fold:checked .p-arrow {transform:rotate(180deg);}
+.personal .p-fold:hover .p-arrow {background-color:alpha(currentColor,.045);border-radius:4px;}
+.personal .p-fold:hover,.personal button.p-link:hover {background:alpha(currentColor,.032);}
+.personal .p-fold:active,.personal button.p-link:active {background:alpha(currentColor,.055);}
+.personal .p-fold:active .p-arrow {transform:translateY(2px);}
+.personal .p-fold:checked:active .p-arrow {transform:translateY(-2px) rotate(180deg);}
+.personal .p-layout {padding:7px 1px; border-radius:5px; border:1px solid transparent;background:transparent;box-shadow:none;}
+.personal .p-layout:hover {background:alpha(currentColor,.04);}
+.personal .p-layout:active drawingarea {transform:scale(.96);}
+ .personal dropdown > button {border:1px solid alpha(currentColor,.085);border-radius:4px;box-shadow:0 1px 0 alpha(currentColor,.1);font-size:1em;font-weight:normal;padding:2px 10px;}
+.win-day .personal dropdown > button {background:#fefefe;}
+.win-day .personal dropdown > button:hover {background:#f7f7f8;}
+.win-day .personal .p-caption {background:#f3f3f3;}
+.personal .p-caption {margin:0;padding:24px 0 6px;}
+.personal .p-caption:first-child {padding-top:0;}
+.personal .p-list > .p-row:first-child{border-top:none;}
+.personal .p-list > .p-row {padding:5px 26px 5px 20px;}
+.personal .p-note {margin-bottom:12px;}
+.win-day .personal switch {min-height:20px;min-width:40px;}
+.p-contrast .personal .p-card,.p-contrast .personal button.p-link {border-color:currentColor;}
+.p-contrast .personal .hint {opacity:1;}
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
+ .personal .p-arrow {transition:transform 233ms cubic-bezier(.1,.9,.2,1),background-color 130ms ease-out;}
+ .personal button.p-link,.personal button.p-fold,.personal button.p-layout {
+    transition:background-color 120ms ease-out,box-shadow 135ms ease-out,border-color 150ms ease-out;
+ }
+ .personal .p-link image:last-child {transition:transform 180ms cubic-bezier(.1,.9,.2,1);}
+ .personal .p-link:hover image:last-child {transform:translateX(2px);}
+ .personal .p-link:active image:last-child {transform:translateX(4px);}
+ .personal .p-layout drawingarea {transition:transform 155ms ease-out;}
+}
+
+/* Mouse. Keep the existing GTK roles and focus rings. */
+.win-day .pt-toolbar > .top-bar {background:transparent;}
+.pt-toolbar .hub-crumb {margin:6px 20px 12px 11px;font-size:2em;}
+.personal.point {margin:0 25px 32px 19px;}
+.point .pt-line {min-height:57px;padding:5px 16px;}
+.point .pt-line.compact {padding:12px 16px;}
+.point .p-row {padding:6px 16px 6px 36px;}
+.point .pt-section {font-weight:600;margin:30px 0 4px;}
+.point scale.pt-speed {padding:12px 0;margin:0;}
+.point scale.pt-speed trough {min-height:4px;}
+.point dropdown.pt-choice > button {min-height:30px;padding:0 11px;margin:0;box-shadow:none;}
+.point .pt-choice popover > contents {padding:4px;border-radius:8px;}
+.point .pt-choice popover row {min-height:36px;padding:0 11px;border-radius:4px;}
+.win-day .point .pt-choice popover > contents {background:#fcfcfc;}
+.win-day .point .pt-choice popover row:selected {background:#eeeef0;color:#191919;box-shadow:none;background-image:linear-gradient(#0067c0,#0067c0);background-repeat:no-repeat;background-size:3px 16px;background-position:left center;}
+.win-day .point .pt-choice popover row:hover {background-color:#e7e7e9;}
+.win-day .point .pt-choice popover row:selected image {opacity:0;}
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
+ .point dropdown.pt-choice > button,.point .pt-choice popover row {transition:background-color 112ms ease-out,box-shadow 140ms ease-out;}
+ .point .pt-choice > button arrow {transition:transform 192ms cubic-bezier(.1,.9,.2,1);}
+ .point .pt-choice > button:active arrow {transform:translateY(2px);}
+}
+.point .pt-choice > button arrow { -gtk-icon-source:-gtk-icontheme("go-down-symbolic"); opacity:.75; transform:scale(.72); }

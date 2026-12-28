@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: unnamed project\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2021-10-25 07:57+0200\n"
+"Last-Translator: Dušan Kazik <prescott66@gmail.com>\n"
+"Language-Team: Slovak <gnome-sk-list@gnome.org>\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Gtranslator 40.0\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "Akcia, ktorú vykonať po spustení programu z pracovnej plochy"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "Pridať nové jednotky na opačnú stranu obrazovky"
+
+msgid "Allow Launching"
+msgstr "Umožniť spúšťanie"
+
+msgid "Always"
+msgstr "Vždy"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr "Vždy zachovať ikony usporiadané podľa posledného poradia usporiadania"
+
+msgid "Arrange By..."
+msgstr "Usporiadať podľa..."
+
+msgid "Arrange Icons"
+msgstr "Usporiadať ikony"
+
+msgid "Arrange Order"
+msgstr "Poradie usporiadania"
+
+msgid "Ask what to do"
+msgstr "Spýtať sa, čo robiť"
+
+msgid "Bottom-left corner"
+msgstr "Ľavý spodný roh"
+
+msgid "Bottom-right corner"
+msgstr "Pravý spodný roh"
+
+msgid "Can not email a Directory"
+msgstr "Nedá sa odoslať adresár pomocou emailu"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Change Background…"
+msgstr "Zmeniť pozadie…"
+
+msgid "Clear Current Selection before New Search"
+msgstr "Pred novým hľadaním vymažte aktuálny výber"
+
+msgid "Click type for open files"
+msgstr "Typ kliknutia na otváranie súborov"
+
+msgid "Close"
+msgstr "Zavrieť"
+
+msgid "Command not found"
+msgstr "Príkaz sa nenašiel"
+
+msgid "Common Properties"
+msgstr "Spoločné vlastnosti"
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "Skomprimovať {0} súborov"
+msgstr[1] "Skomprimovať {0} súbor"
+msgstr[2] "Skomprimovať {0} súbory"
+
+msgid "Copy"
+msgstr "Kopírovať"
+
+msgid "Cut"
+msgstr "Vystrihnúť"
+
+msgid "Delete permanently"
+msgstr "Odstrániť natrvalo"
+
+msgid "Desktop Icons Settings"
+msgstr "Nastavenia ikon pracovnej plochy"
+
+msgid "Display Settings"
+msgstr "Nastavenia displejov"
+
+msgid "Display the content of the file"
+msgstr "Zobraziť obsah súboru"
+
+msgid "Don't Allow Launching"
+msgstr "Neumožniť spustenie"
+
+msgid "Double click"
+msgstr "Dvojité kliknutie"
+
+msgid "Eject"
+msgstr "Vysunúť"
+
+msgid "Empty Trash"
+msgstr "Vyprázdniť Kôš"
+
+msgid "Extract Here"
+msgstr "Rozbaliť sem"
+
+msgid "Extract To..."
+msgstr "Rozbaliť do…"
+
+msgid "Find Files on Desktop"
+msgstr "Nájdenie súborov na pracovnej ploche"
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "Zvýrazniť miesto pustenia počas operácie ťahania a pustenia"
+
+msgid "Home"
+msgstr "Domov"
+
+msgid "Icon size"
+msgstr "Veľkosť ikon"
+
+msgid "Icons Arranged by this property"
+msgstr "Ikony budú zoradené podľa tejto vlastnosti"
+
+msgid "Keep Arranged..."
+msgstr "Udržiavať usporiadané..."
+
+msgid "Keep Icons Arranged"
+msgstr "Udržiavať ikony usporiadané"
+
+msgid "Large"
+msgstr "Veľké"
+
+msgid "Launch the file"
+msgstr "Spustiť súbor"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "Spustiť pomocou vyhradenej grafickej karty"
+
+msgid "Local files only"
+msgstr "Iba miestne súbory"
+
+msgid "Move to Trash"
+msgstr "Presunúť do Koša"
+
+msgid "Nautilus File Manager not found"
+msgstr "Správca súborov Nautilus sa nenašiel"
+
+msgid "Never"
+msgstr "Nikdy"
+
+msgid "New Document"
+msgstr "Nový dokument"
+
+msgid "New Folder"
+msgstr "Nový priečinok"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "Nový priečinok s {0} položkami"
+msgstr[1] "Nový priečinok s {0} položkou"
+msgstr[2] "Nový priečinok s {0} položkami"
+
+msgid "New icons alignment"
+msgstr "Zarovnanie nových ikon"
+
+msgid "New icons start corner"
+msgstr "Počiatočný roh pre nové ikony"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Open"
+msgstr "Otvoriť"
+
+msgid "Open All With Other Application..."
+msgstr "Otvoriť všetko inou aplikáciou..."
+
+msgid "Open All..."
+msgstr "Otvoriť všetko..."
+
+msgid "Open With Other Application"
+msgstr "Otvoriť inou aplikáciou"
+
+msgid "Open in Terminal"
+msgstr "Otvoriť v termináli"
+
+msgid "Paste"
+msgstr "Vložiť"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Redo"
+msgstr "Zopakovať"
+
+msgid "Rename"
+msgstr "Premenovať"
+
+msgid "Rename…"
+msgstr "Premenovať…"
+
+msgid "Select"
+msgstr "Vybrať"
+
+msgid "Select All"
+msgstr "Vybrať všetko"
+
+msgid "Select Extract Destination"
+msgstr "Výber cieľa rozbaľovania"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr "Výber obsahuje adresár. Najskôr skomprimujte adresár do súboru."
+
+msgid "Send to..."
+msgstr "Odoslať do…"
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "Nastaví roh, z ktorého začnú byť umiestňované ikony."
+
+msgid "Set the size for the desktop icons."
+msgstr "Nastaví veľkosť ikon na pracovnej ploche."
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Settings shared with Nautilus"
+msgstr "Nastavenia zdieľané s aplikáciou Nautilus"
+
+msgid "Show All in Files"
+msgstr "Zobraziť všetko v aplikácii Súbory"
+
+msgid "Show Desktop in Files"
+msgstr "Zobraziť Plochu v aplikácii Súbory"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "Zobraziť kontextovú ponuku položky na trvalé odstránenie"
+
+msgid "Show external drives in the desktop"
+msgstr "Zobraziť externé jednotky na pracovnej ploche"
+
+msgid "Show hidden files"
+msgstr "Zobraziť skryté súbory"
+
+msgid "Show image thumbnails"
+msgstr "Zobraziť miniatúry obrázkov"
+
+msgid "Show in Files"
+msgstr "Zobraziť v aplikácii Súbory"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "Zobrazí pripojené sieťové zväzky na pracovnej ploche."
+
+msgid "Show network drives in the desktop"
+msgstr "Zobraziť sieťové jednotky na pracovnej ploche"
+
+msgid "Show personal folder"
+msgstr "Zobraziť osobný priečinok"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "Zobrazí diskové jednotky pripojené k počítaču."
+
+msgid "Show the personal folder in the desktop"
+msgstr "Zobraziť osobný priečinok na pracovnej ploche"
+
+msgid "Show the personal folder in the desktop."
+msgstr "Zobrazí osobný priečinok na pracovnej ploche."
+
+msgid "Show the trash icon in the desktop"
+msgstr "Zobraziť ikonu Koša na pracovnej ploche"
+
+msgid "Show the trash icon in the desktop."
+msgstr "Zobrazí ikonu Koša na pracovnej ploche."
+
+msgid "Show trash icon"
+msgstr "Zobraziť ikonu Koša"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "Zobrazí obdĺžnik v cieľovom umiestnení počas ťahania a pustenia"
+
+msgid "Single click"
+msgstr "Jednoduché kliknutie"
+
+msgid "Size for the desktop icons"
+msgstr "Veľkosť ikon pracovnej plochy"
+
+msgid "Small"
+msgstr "Malé"
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "Usporiadať Domov/jednotky/Kôš..."
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "Usporiadať špeciálne priečinky - Domov/Kôš, jednotky."
+
+msgid "Sort by Modified Time"
+msgstr "Usporiadať podľa času úpravy"
+
+msgid "Sort by Name"
+msgstr "Usporiadať podľa názvu"
+
+msgid "Sort by Name Descending"
+msgstr "Usporiadať podľa názvu zostupne"
+
+msgid "Sort by Size"
+msgstr "Usporiadať podľa veľkosti"
+
+msgid "Sort by Type"
+msgstr "Usporiadať podľa typu"
+
+msgid "Standard"
+msgstr "Štandardné"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr ""
+"Správca súborov Nautilus je potrebný na spoluprácu s rozšírením Desktop "
+"Icons NG."
+
+msgid "Tiny"
+msgstr "Najmenšie"
+
+msgid "Top-left corner"
+msgstr "Ľavý horný roh"
+
+msgid "Top-right corner"
+msgstr "Pravý horný roh"
+
+msgid "Undo"
+msgstr "Vrátiť späť"
+
+msgid "Unmount"
+msgstr "Odpojiť"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr ""
+"Pri pridaní jednotiek a zväzkov na pracovnú plochu, budú pridané na opačnú "
+"stranu obrazovky."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"Pri usporiadaní ikon na ploche, usporiadať a zmeniť pozíciu ikon pre Domov, "
+"Kôš a pripojených sieťových alebo externých jednotiek"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"Počas vykonávania operácie ťahania a pustenia sa označí miesto v mriežke, "
+"kde bude ikona umiestnená, polopriehladným obdĺžnikom."

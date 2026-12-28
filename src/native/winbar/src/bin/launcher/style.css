@@ -1,0 +1,31 @@
+window.winrun {
+  background:#fff; color:#151515; border-radius:8px;
+  font-family:"Segoe UI", "Noto Sans CJK SC", sans-serif; font-size:12px; font-weight:400;
+}
+window.winrun .titlebar {background:#f3f3f3; padding:0; margin:0; border:0; box-shadow:none; min-height:29px; border-radius:8px 8px 0 0;}
+.winrun .caption {min-height:29px; padding-left:6px;}
+.winrun .caption:backdrop {color:#838383;}
+.winrun button {background:#fcfcfc; color:#161616; min-height:0; min-width:0; padding:0; margin:0; border:0; box-shadow:none; border-radius:3px; outline:none; font-weight:400; transition:background 105ms cubic-bezier(.2,0,0,1), box-shadow 130ms ease-out, color 90ms ease-out;}
+.winrun .exit {min-width:36px; min-height:28px; background:transparent; border-radius:0 8px 0 0;}
+.winrun .exit:hover {background:#c42b1c; color:#fff;}
+.winrun .exit:active {background:#ab271a; color:#f3d6d5;}
+.winrun .intro {padding:20px 10px 16px 11px; min-height:36px;}
+.winrun .warning {color:#b43124;}
+.winrun .fields {padding:0 11px 23px 11px;}
+.winrun .input {background:#fff; min-height:23px; border-radius:2px; box-shadow:inset 0 0 0 1px #aaa; transition:box-shadow 120ms ease-out;}
+.winrun .input:focus-within {box-shadow:inset 0 0 0 1px #0067c0;}
+.winrun entry, .winrun entry:focus-within {background:transparent; outline:none; min-height:21px; border:0; margin:1px; padding:0 3px; box-shadow:none;}
+.winrun entry selection {background:#0078d4; color:#fff;}
+.winrun .arrow > button {background:transparent; min-width:17px; margin:1px; color:#686868;}
+.winrun .arrow > button:hover {background:#e5f3ff;}
+.winrun .arrow image {-gtk-icon-size:10px;}
+.winrun .footer {background:#f0f0f0; padding:18px 10px; border-radius:0 0 8px 8px;}
+.winrun .footer button {min-width:86px; min-height:26px; box-shadow:inset 0 0 0 1px #d2d2d2, 0 1px rgba(0,0,0,.03);}
+.winrun .footer button:hover {background:#f7f7f7;}
+.winrun .footer button:active {background:#ededed; color:#555;}
+.winrun .footer button.confirm:not(:disabled), .winrun .footer button:focus-visible {box-shadow:inset 0 0 0 1.5px #0067c0;}
+.winrun .footer button:disabled {background:#f8f8f8; color:#949494; box-shadow:inset 0 0 0 1px #eaeaea;}
+.runlist > contents {background:white; color:#222; padding:3px; border-radius:5px;}
+.winrun .runlist button {min-height:26px; padding:0 8px; background:transparent;}
+.winrun .runlist button:hover, .winrun .runlist button:focus-visible {background:#e8f1fb;}
+.winrun .runlist .clear {color:#005daa;}

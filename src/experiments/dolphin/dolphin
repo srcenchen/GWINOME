@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+base=$(CDPATH='' cd -- "$(dirname -- "$0")/../lib/dolphin-standalone/usr" && pwd -P)
+export PATH="$base/bin:$base/lib/kf6:$PATH"
+export LD_LIBRARY_PATH="$base/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export XDG_DATA_DIRS="$base/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+controls=$(CDPATH='' cd -- "$(dirname -- "$0")/../lib" && pwd -P)/desktop-controls
+export QT_PLUGIN_PATH="$base/lib/qt6/plugins:$controls"
+export XDG_CONFIG_DIRS="$base/../etc/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
+unset QT_STYLE_OVERRIDE
+if [ -r "$controls/wayland-decoration-client/libsonoma.so" ]; then
+    export QT_WAYLAND_DECORATION=sonoma
+fi
+export QT_QPA_PLATFORMTHEME=kde
+export QML_IMPORT_PATH="$base/lib/qt6/qml${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+if [ "$#" -eq 0 ]; then set -- "$HOME"; fi
+exec "$base/bin/dolphin" "$@"

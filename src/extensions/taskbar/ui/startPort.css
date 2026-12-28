@@ -1,0 +1,86 @@
+/* FluentDE geometry. The shell owns the actual backdrop and shadow. */
+.flow-card .flow-body {spacing:0;}
+.flow-card .sd-focus-rule {background-color:#0067c0;border-radius:0 0 2px 2px;}
+.win-night .flow-card .sd-focus-rule {background-color:#60cdff;}
+.flow-card .flow-entry {
+    border-radius:4px; padding:4px 14px; border:1px solid #d2d8df;
+    box-shadow:none; color:#1a1a1a;
+}
+.flow-card .flow-entry:focus {border:1px solid #d2d8df;}
+.flow-card .flow-entry StIcon {color:#535760;}
+.flow-card .flow-entry .hint-text {color:#535760;}
+.flow-card .flow-section {padding:32px 32px 12px;}
+.flow-card .flow-heading {font-size:14px;font-weight:650;padding:0;}
+.flow-card .flow-small {padding:0 2px;border-radius:4px;}
+.flow-card .flow-grid {padding-left:0;spacing:4px;}
+.flow-card .flow-grid .flow-square {padding:12px 2px 0;border-radius:4px;}
+.flow-card .flow-grid .flow-square StBoxLayout {spacing:3px;}
+.flow-card .fd-rec-head {padding:8px 32px 12px;}
+.flow-card .fd-rec {padding:0 16px 0 32px;border-radius:4px;}
+.flow-card .fd-rec-cell {spacing:12px;}
+.flow-card .sd-suggestions {spacing:0;}
+.flow-card .flow-foot {
+    padding:0 55px 0 53px; spacing:6px; border-radius:0 0 8px 8px;
+    background-color:rgba(0,0,0,.038);border-top:1px solid rgba(23,36,59,.13);
+}
+.flow-card .sd-username {font-size:12px;font-weight:400;}
+.flow-card .sd-name {spacing:12px;}
+.flow-card .sd-initial {
+    border-radius:16px;font-size:16px;color:#fff;
+    background-gradient-direction:vertical;background-gradient-start:#3ba6eb;background-gradient-end:#1a66c7;
+}
+.win-night .flow-card .flow-foot {background-color:rgba(0,0,0,.038);border-top-color:rgba(255,255,255,.1);}
+.win-night .flow-card .flow-entry, .win-night .flow-card .flow-entry:focus {
+    color:#fff;caret-color:#fff;background-color:#1e1e1e;border:1px solid #505050;
+}
+.win-night .flow-card .flow-entry StIcon, .win-night .flow-card .flow-entry .hint-text {color:#c1c1c1;}
+.win-night .flow-card .fd-rec:hover,.win-night .flow-card .fd-rec:focus {background-color:#404040;}
+.win-night .flow-card .fd-rec:focus,.win-night .flow-card .flow-square:focus {box-shadow:inset 0 0 0 2px #fff;}
+/* One shared body allocation, including search and its scrollable details. */
+.flow-card .fd-pane {padding:16px 0 14px;spacing:14px;}
+.flow-card .flow-square,.flow-card .flow-small,.flow-card .flow-button,
+.flow-card .fd-rec,.flow-card .fd-action,.flow-card .fd-launch,
+.flow-card .fd-result,.flow-card .fd-next,.flow-card .fd-back,
+.flow-card .fd-short,.flow-card .sd-user,.sd-flyout .sd-row {transition-duration:83ms;}
+
+/* Tint against the live backdrop without resizing the hit target. */
+.flow-card .flow-square:hover,
+.flow-card .fd-rec:hover,
+.flow-card .fd-result:hover,
+.flow-card .fd-action:hover,
+.flow-card .flow-small:hover,
+.flow-card .flow-button:hover,
+.flow-card .sd-user:hover,
+.flow-card .fd-back:hover,
+.flow-card .fd-short:hover,
+.flow-card .fd-chip:hover {background-color:rgba(0,20,48,.092);}
+.win-night .flow-card .flow-square:hover,
+.win-night .flow-card .fd-rec:hover,
+.win-night .flow-card .fd-result:hover,
+.win-night .flow-card .fd-action:hover,
+.win-night .flow-card .flow-small:hover,
+.win-night .flow-card .flow-button:hover,
+.win-night .flow-card .sd-user:hover,
+.win-night .flow-card .fd-back:hover,
+.win-night .flow-card .fd-short:hover,
+.win-night .flow-card .fd-chip:hover {background-color:rgba(255,255,255,.145);}
+.flow-card .flow-square:active,
+.flow-card .fd-rec:active,
+.flow-card .fd-result:active,
+.flow-card .fd-action:active,
+.flow-card .flow-small:active,
+.flow-card .flow-button:active,
+.flow-card .sd-user:active,
+.flow-card .fd-back:active,
+.flow-card .fd-short:active,
+.flow-card .fd-chip:active {background-color:rgba(0,20,48,.145);}
+.win-night .flow-card .flow-square:active,
+.win-night .flow-card .fd-rec:active,
+.win-night .flow-card .fd-result:active,
+.win-night .flow-card .fd-action:active,
+.win-night .flow-card .flow-small:active,
+.win-night .flow-card .flow-button:active,
+.win-night .flow-card .sd-user:active,
+.win-night .flow-card .fd-back:active,
+.win-night .flow-card .fd-short:active,
+.win-night .flow-card .fd-chip:active {background-color:rgba(255,255,255,.205);}

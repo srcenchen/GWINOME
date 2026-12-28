@@ -1,0 +1,56 @@
+/* Window decoration. Do not affect popovers or buttons in the toolbar. */
+window.csd:not(.maximized):not(.fullscreen):not(.tiled) decoration {
+  box-shadow: 0 6px 18px 1px rgba(0,0,0,0.15); border:none; outline:none;
+}
+headerbar button.titlebutton, headerbar button.titlebutton:backdrop, headerbar button.titlebutton:focus {
+  background: transparent; box-shadow:none; border:none; border-radius:5px;
+  min-width:46px; min-height:32px; padding:0; margin:0; transition: background-color 110ms cubic-bezier(.16,.84,.22,1), color 85ms ease-out;
+}
+headerbar button.titlebutton > image, headerbar button.titlebutton:hover > image, headerbar button.titlebutton:active > image, headerbar button.titlebutton:backdrop > image {
+  border-radius:0; background:transparent; padding:0; margin:0; border:none;
+  box-shadow:none; opacity:0; min-height:16px; min-width:16px;
+}
+headerbar button.titlebutton:hover { background-color:alpha(currentColor,0.07); }
+headerbar button.titlebutton:active { background-color:alpha(currentColor,0.04); }
+headerbar button.titlebutton.close:hover { color:white; background-color:#c42b1c; }
+headerbar button.titlebutton.close:active { color:white; background-color:#ae281b; }
+headerbar button.titlebutton.close:hover > image { color:white; }
+headerbar button.titlebutton.close, headerbar button.titlebutton.close:hover, headerbar button.titlebutton.close:active, headerbar button.titlebutton.close:backdrop { background-image:-gtk-recolor(url("lights/close-symbolic.svg")); background-repeat:no-repeat; background-position:center; background-size:16px 16px; }
+headerbar button.titlebutton.minimize, headerbar button.titlebutton.minimize:hover, headerbar button.titlebutton.minimize:active, headerbar button.titlebutton.minimize:backdrop { background-image:-gtk-recolor(url("lights/minimize-symbolic.svg")); background-repeat:no-repeat; background-position:center; background-size:16px 16px; }
+headerbar button.titlebutton.maximize, headerbar button.titlebutton.maximize:hover, headerbar button.titlebutton.maximize:active, headerbar button.titlebutton.maximize:backdrop { background-image:-gtk-recolor(url("lights/maximize-symbolic.svg")); background-repeat:no-repeat; background-position:center; background-size:16px 16px; }
+window.maximized headerbar button.titlebutton.maximize, window.maximized headerbar button.titlebutton.maximize:hover, window.maximized headerbar button.titlebutton.maximize:active, window.maximized headerbar button.titlebutton.maximize:backdrop { background-image:-gtk-recolor(url("lights/restore-symbolic.svg")); background-repeat:no-repeat; background-position:center; background-size:16px 16px; }
+headerbar button.flat:not(.titlebutton), .navigation-sidebar > row { border-radius:5px; }
+entry:not(.search) {border-radius:5px;}
+popover.background {border-radius:8px;}
+.navigation-sidebar > row, headerbar button.flat:not(.titlebutton), actionbar button, popover modelbutton {
+  transition:background-color 120ms cubic-bezier(.16,.84,.22,1),box-shadow 145ms ease-out;
+}
+/* GTK 3 orders the tab CSS nodes by physical position in both layouts.
+   Preserve page hit testing, native text colours and the keyboard outline. */
+notebook > header.top > tabs > tab {
+  background-image:url("lights/underline-symbolic.svg");
+  background-repeat:no-repeat;
+  background-size:0 3px;
+}
+notebook > header.top > tabs > tab:hover { box-shadow:none; }
+notebook > header.top > tabs > tab, notebook > header.top > tabs > tab:checked {
+  transition:none; background-position:50% 96%;
+}
+notebook > header.top > tabs > tab:checked {box-shadow:none; background-size:18px 3px;}
+
+/* Animate only the painted baseline. The editable and IM cursor stay still. */
+entry:not(.error):not(.warning):not(:disabled) {
+  background-image:linear-gradient(to right,#0067c0,#0067c0);
+  background-size:0% 2px;
+  background-repeat:no-repeat;
+  background-position:center bottom;
+  background-origin:padding-box;
+  transition:background-size 167ms cubic-bezier(1,0,1,1), background-color 83ms linear, border-color 83ms linear;
+}
+entry:not(.error):not(.warning):not(:disabled):focus {
+  background-size:100% 2px;
+  outline:none;
+  box-shadow:none;
+  border-color:alpha(currentColor,.2);
+  transition:background-size 167ms cubic-bezier(0,0,0,1), background-color 83ms linear, border-color 83ms linear;
+}

@@ -1,0 +1,310 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: desktop-icons master\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2019-04-29 17:35-0300\n"
+"Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
+"Language-Team: Brazilian Portuguese <gnome-pt_br-list@gnome.org>\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1)\n"
+"X-Generator: Gtranslator 3.32.0\n"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "O que fazer ao clicar num programa na área de trabalho"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "Mostrar novos dispositivos no lado oposto da tela"
+
+msgid "Allow Launching"
+msgstr "Permitir iniciar"
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr ""
+"Sempre mantenha ícone ordenados de acordo com a última forma de organizar"
+
+msgid "Arrange By..."
+msgstr "Ordenar por..."
+
+msgid "Arrange Icons"
+msgstr "Ordenar Ícones"
+
+msgid "Arrange Order"
+msgstr "Organizar ordem"
+
+msgid "Ask what to do"
+msgstr "Perguntar o que fazer"
+
+msgid "Bottom-left corner"
+msgstr "Canto inferior esquerdo"
+
+msgid "Bottom-right corner"
+msgstr "Canto inferior direito"
+
+msgid "Can not email a Directory"
+msgstr "Não é possível enviar um diretório por email"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Change Background…"
+msgstr "Alterar plano de fundo…"
+
+msgid "Click type for open files"
+msgstr "Tipo de clique para abrir arquivos"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Command not found"
+msgstr "Comando não encontrado"
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "Comprimir {0} arquivo"
+msgstr[1] "Comprimir {0} arquivos"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Cut"
+msgstr "Recortar"
+
+msgid "Delete permanently"
+msgstr "Excluir permanentemente"
+
+msgid "Display Settings"
+msgstr "Configurações de exibição"
+
+msgid "Display the content of the file"
+msgstr "Mostrar o conteúdo do arquivo"
+
+msgid "Double click"
+msgstr "Clique duplo"
+
+msgid "Eject"
+msgstr "Ejetar"
+
+msgid "Empty Trash"
+msgstr "Esvaziar lixeira"
+
+msgid "Extract Here"
+msgstr "Extrair aqui"
+
+msgid "Extract To..."
+msgstr "Extrair para…"
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "Destacar o local onde o ícone será alocado ao arrastar e soltar"
+
+msgid "Home"
+msgstr "Pasta pessoal"
+
+msgid "Icon size"
+msgstr "Tamanho do ícone"
+
+msgid "Icons Arranged by this property"
+msgstr "Ícones ordenados por esta propriedade"
+
+msgid "Keep Arranged..."
+msgstr "Manter Ordenado..."
+
+msgid "Keep Icons Arranged"
+msgstr "Manter Ícones Ordenados"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Launch the file"
+msgstr "Executar o arquivo"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "Abrir usando placa de vídeo dedicada"
+
+msgid "Local files only"
+msgstr "Apenas arquivos locais"
+
+msgid "Move to Trash"
+msgstr "Mover para a lixeira"
+
+msgid "Nautilus File Manager not found"
+msgstr "Gerenciador de arquivos Nautilus não encontrado"
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "New Document"
+msgstr "Novo documento"
+
+msgid "New Folder"
+msgstr "Nova pasta"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "Nova pasta com {0} item"
+msgstr[1] "Nova pasta com {0} itens"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open All..."
+msgstr "Abrir todos..."
+
+msgid "Open With Other Application"
+msgstr "Abrir com outro aplicativo"
+
+msgid "Open in Terminal"
+msgstr "Abrir no terminal"
+
+msgid "Paste"
+msgstr "Colar"
+
+msgid "Properties"
+msgstr "Propriedades"
+
+msgid "Redo"
+msgstr "Refazer"
+
+msgid "Rename…"
+msgstr "Renomear…"
+
+msgid "Select Extract Destination"
+msgstr "Selecionar destino da extração"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr ""
+"Seleção inclui um diretório, comprima o diretório em um arquivo primeiro"
+
+msgid "Send to..."
+msgstr "Enviar para..."
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "Escolha o canto da tela onde os ícones ficarão inicialmente"
+
+msgid "Set the size for the desktop icons."
+msgstr "Define o tamanho para os ícones da área de trabalho."
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Settings shared with Nautilus"
+msgstr "Configurações compartilhadas com Nautilus"
+
+msgid "Show Desktop in Files"
+msgstr "Mostrar a área de trabalho nos Arquivos"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "Mostrar a opção de excluir permanentemente no menu de contexto"
+
+msgid "Show image thumbnails"
+msgstr "Mostrar miniaturas"
+
+msgid "Show in Files"
+msgstr "Mostrar no gestor de arquivos"
+
+msgid "Show personal folder"
+msgstr "Mostrar pasta pessoal"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "Mostrar as unidades de discos conectadas ao computador."
+
+msgid "Show the personal folder in the desktop"
+msgstr "Mostrar a pasta pessoal na área de trabalho"
+
+msgid "Show the personal folder in the desktop."
+msgstr "Mostra a pasta pessoal na área de trabalho."
+
+msgid "Show the trash icon in the desktop"
+msgstr "Mostrar o ícone da lixeira na área de trabalho"
+
+msgid "Show the trash icon in the desktop."
+msgstr "Mostra o ícone da lixeira na área de trabalho."
+
+msgid "Show trash icon"
+msgstr "Mostrar ícone da lixeira"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr ""
+"Mostrar um retângulo na pasta de destino ao arrastar e soltar um arquivo"
+
+msgid "Single click"
+msgstr "Clique único"
+
+msgid "Size for the desktop icons"
+msgstr "Tamanho para os ícones da área de trabalho"
+
+msgid "Small"
+msgstr "Pequeno"
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "Ordenar Home/Drives/Lixeira..."
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "Ordenar pastas especiais - Home/Lixeira/Drives."
+
+msgid "Sort by Modified Time"
+msgstr "Ordenar por data de modificação"
+
+msgid "Sort by Name"
+msgstr "Ordenar por Nome"
+
+msgid "Sort by Name Descending"
+msgstr "Ordenar por Nome de forma descendente"
+
+msgid "Sort by Size"
+msgstr "Ordenar por Tamanho"
+
+msgid "Sort by Type"
+msgstr "Ordenar por Tipo"
+
+msgid "Standard"
+msgstr "Padrão"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr ""
+"O gerenciador de arquivos Nautilus é um requisito para a extensão Desktop "
+"Icons NG funcionar."
+
+msgid "Tiny"
+msgstr "Muito pequeno"
+
+msgid "Top-left corner"
+msgstr "Canto superior esquerdo"
+
+msgid "Top-right corner"
+msgstr "Canto superior direito"
+
+msgid "Undo"
+msgstr "Desfazer"
+
+msgid "Unmount"
+msgstr "Desmontar"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr ""
+"Ao mostrar os discos e volumes montados, posicioná-los no lado oposto da "
+"tela."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"Quando organizando ícones no desktop, ordene e modifique a posição de Home, "
+"LIxeira e redes montadas ou Drives externos"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"Ao arrastar, destacar com um retângulo semitransparente o local onde o ícone "
+"ficará alocado."

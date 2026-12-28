@@ -1,0 +1,34 @@
+# Local desktop snapshots, fixtures and private diagnostics
+/backup/
+/checks/
+/work/
+/dist/
+/build/
+/.cache/
+.env
+.env.*
+*.log
+*.syscap
+*.mp4
+*.webm
+*.mkv
+*.bak
+*.tmp
+*~
+.DS_Store
+.idea/
+.vscode/
+
+# Rust, Python, native modules and GNOME caches
+target/
+__pycache__/
+*.py[cod]
+.venv/
+*.o
+*.a
+*.so
+*.so.*
+*.mo
+*.gresource.new
+gschemas.compiled
+icon-theme.cache

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=File Explorer
+Name[zh_CN]=文件资源管理器
+Comment=Browse files and folders
+Comment[zh_CN]=浏览文件和文件夹
+Exec=win-explorer %U
+Icon=org.gnome.Nautilus
+Terminal=false
+StartupNotify=true
+StartupWMClass=local.winbar.Explorer
+Categories=System;FileTools;FileManager;
+Keywords=files;explorer;文件;资源管理器;
+MimeType=inode/directory;

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Keep GNOME Settings a normal user process. Package changes return immediately
+# to the distributor's program until the UI adaptation has been rebuilt.
+stock=/usr/bin/gnome-control-center
+ui="$HOME/.local/lib/desktop-settings-motion/gnome-control-center"
+if [ ! -x "$ui" ] || [ ! -x /usr/bin/sha256sum ] ||
+   [ "$(/usr/bin/sha256sum "$stock")" != "@STOCK@  /usr/bin/gnome-control-center" ]; then
+    exec "$stock" "$@"
+fi
+for lib in @DEPS@; do
+    if [ ! -r "/usr/lib/$lib" ]; then exec "$stock" "$@";fi
+done
+exec "$ui" "$@"

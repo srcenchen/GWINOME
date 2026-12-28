@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Name[zh_CN]=计算器
+Name[zh_TW]=計算機
+Comment=Standard, scientific and programmer calculations
+Comment[zh_CN]=标准计算、科学计算和进制转换
+Keywords=calc;calculation;arithmetic;scientific;programmer;
+Keywords[zh_CN]=calc;计算;算术;科学;程序员;进制;内存;历史;
+Exec="@LAUNCH@"
+Icon=org.gnome.Calculator
+Terminal=false
+StartupNotify=true
+Categories=GNOME;GTK;Utility;Calculator;
+Actions=Native;
+
+[Desktop Action Native]
+Name=Open GNOME Calculator
+Name[zh_CN]=打开 GNOME 计算器
+Name[zh_TW]=開啟 GNOME 計算機
+Exec=/usr/bin/gnome-calculator
+Icon=org.gnome.Calculator

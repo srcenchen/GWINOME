@@ -1,0 +1,16 @@
+.as-stage {background-color:#fff;border-radius:9px;box-shadow:0 5px 17px rgba(27,39,58,.14);}
+.as-tile,.as-tile:focus,.as-tile:hover,.as-tile:active {
+    margin:0;padding:0;border:0;border-radius:8px;
+    background-color:#f4f5f7;color:#181818;box-shadow:0 1px 3px rgba(18,30,45,.13);
+}
+.as-body {background-color:#f4f5f7;border-radius:0 0 8px 8px;}
+.as-name {font-family:"Microsoft YaHei";font-weight:400;color:#151515;}
+.as-slot {background-color:#fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.15);}
+.as-ring {border:4px solid #0067c0;border-radius:19px;background-color:transparent;}
+.as-close {background-color:transparent;color:#171717;margin:0;padding:0;border-radius:4px;transition-duration:83ms;}
+.as-close:hover,.as-close:focus {background-color:#c42b1c;color:white;}
+.as-close:active {background-color:#b32b20;color:white;}
+.as-pip,.as-pip:focus {margin:0;padding:0;border:0;border-radius:4px;background-color:transparent;}
+.as-pip:hover {background-color:#eef0f3;}
+.as-point {background-color:#818181;border-radius:4px;}
+.as-point:selected {background-color:#0067c0;}

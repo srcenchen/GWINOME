@@ -1,0 +1,79 @@
+window.calc {
+ --shell:#f3f3f3;--key:#ffffff;--fn:#f9f9f9;--ink:#191919;--muted:#5d5d5d;--accent:#0067c0;--contrast:white;
+ --stroke:rgba(0,0,0,.065);--edge:rgba(0,0,0,.18);--hot:rgba(0,0,0,.047);--down:rgba(0,0,0,.078);
+ font-family:"Segoe UI Variable","Segoe UI",Inter,"Noto Sans CJK SC",sans-serif;font-size:10pt;
+ background:var(--shell);color:var(--ink);
+}
+window.calc.dim{--shell:#202020;--key:#3b3b3b;--fn:#323232;--ink:#f6f6f6;--muted:#c3c3c3;--accent:#60cdff;--contrast:#141414;
+ --stroke:rgba(255,255,255,.073);--edge:rgba(0,0,0,.5);--hot:rgba(255,255,255,.07);--down:rgba(255,255,255,.04);}
+.calc .chrome, window.calc windowhandle.titlebar{background:var(--shell);box-shadow:none;border:none;margin:0;padding:0;min-height:32px;}
+.calc windowcontrols.end{margin:0;}
+.calc .window-name{font-size:9pt;}
+.calc .modebar,.calc .drawerTop{min-height:42px;margin:0 4px;}
+.calc .mode{font-size:15pt;font-weight:600;margin:0 6px 0 8px;}
+.calc .flatkey{color:inherit;background:none;padding:0;min-height:0;min-width:0;margin:0;box-shadow:none;border:0;
+ border-radius:4px;font-weight:400;outline-offset:-2px;transition:background-color 90ms cubic-bezier(.15,.85,.2,1),color 70ms ease;}
+.calc .flatkey:disabled{opacity:.42;}
+.calc .flatkey:hover, .calc .flatkey.on:not(.tab){background:var(--hot);}
+.calc .flatkey:active,.calc .flatkey.keyed{background:var(--down);}
+.calc .flatkey label,.calc .flatkey image{transition:transform 152ms cubic-bezier(.15,.84,.25,1);}
+.calc .flatkey:active label,.calc .flatkey:active image,.calc .flatkey.keyed label{transform:scale(.92);transition-duration:48ms;}
+.calc .glyph{min-width:36px;min-height:32px;margin:3px 1px;}
+.calc .formula{color:var(--muted);min-height:24px;font-size:10.5pt;margin:1px 18px 0;}
+.calc .output{min-height:65px;margin:0 15px 6px 12px;}
+.calc .result{font-weight:600;font-family:"Segoe UI Variable Display","Segoe UI",Inter,"Noto Sans CJK SC";letter-spacing:-.55px;}
+.calc .memory,.calc .extra{margin:0 4px 2px;min-height:32px;}
+.calc .mem,.calc .aux{font-size:9.25pt;font-weight:500;}
+.calc .numpad{margin:0 4px 5px;}
+.calc .pad{min-height:23px;background:var(--fn);color:var(--ink);font-size:12pt;
+ box-shadow:0 1px 1px var(--stroke),inset 0 0 0 1px var(--stroke),inset 0 -1px 0 var(--edge);border-radius:5px;}
+.calc .pad.digit{font-size:14pt;font-weight:500;background:var(--key);}
+.calc .pad.short{font-size:11pt;}
+.calc .pad.op{font-size:17.5pt;font-weight:300;}
+.calc .pad:hover{background-color:var(--key);}
+.calc .pad.digit:hover{background-color:var(--fn);}
+.calc .pad:active,.calc .pad.keyed{color:var(--muted);background-color:var(--shell);box-shadow:inset 0 0 0 1px var(--stroke);}
+.calc .pad.equals{background-color:var(--accent);color:var(--contrast);}
+.calc .pad.equals:hover{background-color:alpha(var(--accent),.92);}
+.calc .pad.equals:active,.calc .pad.equals.keyed{background-color:alpha(var(--accent),.78);color:var(--contrast);}
+.calc .radix{margin:0 5px 3px;}
+.calc .base{min-height:24px;border-radius:3px;padding:1px 10px;}
+.calc .base.on{box-shadow:inset 3px 0 var(--accent);}
+.calc .radname,.calc .radvalue{font-size:9pt;font-weight:500;}
+.calc .shade,.calc .shade:hover,.calc .shade:active{background:rgba(0,0,0,.24);border-radius:0;}
+.calc .drawer,.calc .sheet .side{background:var(--fn);padding:0 5px 8px;box-shadow:0 2px 12px rgba(0,0,0,.13);border-radius:0 9px 9px 0;}
+.calc .drawerTop{margin:0;}
+.calc .drawer .group{margin:4px 12px 8px;font-weight:600;font-size:11pt;}
+.calc .nav{padding:0 12px;min-height:38px;margin:2px 0;}
+.calc .nav.selected{background:var(--hot);box-shadow:inset 3px 0 var(--accent);}
+.calc .navtitle{margin-left:14px;font-size:10.5pt;}
+.calc .hint{font-size:9pt;color:var(--muted);}
+.calc .sheet .side{border-radius:8px 8px 0 0;padding:4px 6px;}
+.calc .dock .side{margin:0 6px 4px;min-width:206px;}
+.calc .side{border-spacing:6px;}
+.calc .tabstrip{border-spacing:10px;margin-left:3px;}
+.calc .tab{min-height:40px;padding:0 9px;font-weight:500;font-size:10.5pt;}
+.calc .tab.on{font-weight:600;}
+.calc .history{border-spacing:4px;}
+.calc .empty{margin:10px;}
+.calc .answer{padding:6px 10px;}
+.calc .operation{font-size:10.5pt;color:var(--muted);}
+.calc .sum{font-weight:600;font-size:17pt;}
+.calc .tools{border-spacing:4px;margin:0 7px 4px;}
+.calc .small{padding:2px 9px;background:var(--key);box-shadow:inset 0 0 0 1px var(--stroke);font-size:9pt;min-height:24px;}
+.calc .toast{border-radius:6px;color:var(--ink);background:var(--key);padding:7px 12px;box-shadow:0 3px 12px rgba(0,0,0,.14);}
+.calc.compact .output{min-height:43px;margin:0 8px 3px;}
+.calc.compact .pad{font-size:11pt;}
+.calc.compact .digit,.calc.compact .op{font-size:13pt;}
+.calc.compact .numpad{margin:0 3px 4px;}
+
+.calc.program .formula{min-height:20px;}
+.calc.program .output{min-height:46px;margin-bottom:0;}
+.calc.program .result{font-size:22pt;}
+.calc.program .base{min-height:21px;padding:0 10px;}
+.calc.program .radix{margin-top:1px;}
+.calc.advanced .pad{min-height:22px;}
+.calc.advanced .extra{min-height:28px;}
+.calc .dock .side{min-width:0;}
+.calc.quiet .flatkey,.calc.quiet .flatkey label,.calc.quiet .flatkey image {transition:none;transform:none;}
+.calc.quiet .flatkey:active label,.calc.quiet .flatkey:active image,.calc.quiet .flatkey.keyed label{transform:none;transition:none;}

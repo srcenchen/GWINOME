@@ -1,0 +1,591 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ding\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2025-07-08 02:36+0300\n"
+"Last-Translator: Ahmed Najmawi <iramosu@protonmail.com>\n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Generator: Poedit 3.6\n"
+
+msgid ""
+"\n"
+"<b>Enable option, \"Allow Executing File as a Program\"</b>"
+msgstr ""
+"\n"
+"<b>فعِّل خيار «السماح بتنفيذ الملف كبرنامج»</b>"
+
+msgid ""
+"\n"
+"<b>Set Permissions, in \"Others Access\", \"Read Only\" or \"None\"</b>"
+msgstr ""
+"\n"
+"<b>اضبط الصلاحيات في «وصول الآخرين»على «قراءة فقط» أو «لا شيء»</b>"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "الإجراء المتخذ عند إطلاق برنامج من سطح المكتب"
+
+msgid "Add an emblem to allow to identify soft links."
+msgstr "أضِف شارة للتمكين من تمييز الوصلات اللينة."
+
+msgid "Add an emblem to links"
+msgstr "أضِف شارة إلى الوصلات"
+
+msgid "Add an emblem to soft links"
+msgstr "أضِف شارة إلى الوصلات اللينة"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "أضف محرِّكات الأقراص الجديدة إلى الجانب المقابل من الشاشة"
+
+msgid "Allow Launching"
+msgstr "اسمح بالإطلاق"
+
+msgid "Always"
+msgstr "دائمًا"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr "أبقِ الأيقونات مرتَّبة دائمًا حسب آخر ترتيب استُخدم"
+
+msgid "Always keep Icons Stacked, Similar types are grouped"
+msgstr "أبقِ الأيقونات مكدَّسة دائمًا، حيث تُجمَّع الأنواع المتشابهة"
+
+msgid "An Array of strings types, Don't Stack these types of files"
+msgstr "مصفوفة من سلاسل نصية للأنواع، لا تكدَّس هذه الأنواع من الملفات"
+
+msgid "Archive name"
+msgstr "اسم الأرشيف"
+
+msgid "Arrange By..."
+msgstr "رتِّب حسب..."
+
+msgid "Arrange Icons"
+msgstr "رتِّب الأيقونات"
+
+msgid "Arrange Order"
+msgstr "ترتيب الفرز"
+
+msgid "Ask what to do"
+msgstr "اسأل ما يجب فعله"
+
+msgid "AutoAr is not installed"
+msgstr "الأداة AutoAr غير منصَّبة"
+
+msgid "Bottom-left corner"
+msgstr "الركن السفلي الأيسر"
+
+msgid "Bottom-right corner"
+msgstr "الركن السفلي الأيمن"
+
+msgid "Broken Desktop File"
+msgstr "ملف سطح مكتب معطوب"
+
+msgid "Broken Link"
+msgstr "وصلة معطوبة"
+
+msgid "Can not email a Directory"
+msgstr "لا يمكن إرسال مجلَّد بالبريد"
+
+msgid "Can not open this File because it is a Broken Symlink"
+msgstr "لا يمكن فتح هذا الملف لأنه وصلة رمزية معطوبة"
+
+msgid "Can't open the file"
+msgstr "لا يمكن فتح الملف"
+
+msgid "Cancel"
+msgstr "ألغِ"
+
+msgid "Cancelled compression"
+msgstr "أُلغي الضغط"
+
+msgid "Change Background…"
+msgstr "غيِّر الخلفية…"
+
+msgid "Clear Current Selection before New Search"
+msgstr "امحُ التحديد الحالي قبل البحث الجديد"
+
+msgid "Click type for open files"
+msgstr "نوع النقر لفتح الملفات"
+
+msgid "Close"
+msgstr "أغلِق"
+
+msgid "Command not found"
+msgstr "الأمر غير موجود"
+
+msgid "Common Properties"
+msgstr "الخصائص المشتركة"
+
+msgid "Compatible with all operating systems."
+msgstr "متوافق مع جميع أنظمة التشغيل."
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "لم يُضغط ملف"
+msgstr[1] "ضُغط ملف"
+msgstr[2] "ضُغط ملفان"
+msgstr[3] "ضُغطت {0} ملفات"
+msgstr[4] "ضُغط {0} ملفًا"
+msgstr[5] "ضُغط {0} ملف"
+
+msgid "Compress {0} folder"
+msgid_plural "Compress {0} folders"
+msgstr[0] "لم يُضغط مجلَّد"
+msgstr[1] "ضُغط مجلَّد"
+msgstr[2] "ضُغط مجلَّدان"
+msgstr[3] "ضُغطت {0} مجلَّدات"
+msgstr[4] "ضُغط {0} مجلَّدًا"
+msgstr[5] "ضُغط {0} مجلّّد"
+
+msgid "Compressing files"
+msgstr "تُضغط الملفات"
+
+msgid "Compression completed"
+msgstr "اكتمل الضغط"
+
+msgid "Copy"
+msgstr "انسخ"
+
+msgid "Could not apply discrete GPU environment"
+msgstr "تعذَّر تطبيق بيئة معالج الرسوميات المنفصل"
+
+msgid "Could not find discrete GPU data"
+msgstr "تعذَّر العثور على بيانات معالج الرسوميات المنفصل"
+
+msgid "Create archive"
+msgstr "أنشئ أرشيفًا"
+
+msgid "Creating destination folder"
+msgstr "يُنشئ مجلَّد الوجهة"
+
+msgid "Cut"
+msgstr "قص"
+
+msgid "Delete permanently"
+msgstr "احذف نهائيًا"
+
+msgid "Desktop Icons NG is running under X11Wayland"
+msgstr "امتداد «أيقونات سطح المكتب NG» يعمل تحت X11Wayland"
+
+msgid "Desktop Icons Settings"
+msgstr "إعدادات أيقونات سطح المكتب"
+
+msgid "Display Settings"
+msgstr "إعدادات العرض"
+
+msgid "Display the content of the file"
+msgstr "اعرض محتوى الملف"
+
+msgid "Don't Allow Launching"
+msgstr "لا تسمح بالإطلاق"
+
+msgid "Don't show this message anymore."
+msgstr "لا تُظهر هذه الرسالة مجددًا."
+
+msgid "Double click"
+msgstr "نقرتان"
+
+msgid "Eject"
+msgstr "أخرِج"
+
+msgid "Empty Trash"
+msgstr "أفرغ المهملات"
+
+msgid "Enter a password here"
+msgstr "أدخل كلمة السر هنا"
+
+msgid "Error during compression"
+msgstr "خطأ أثناء الضغط"
+
+msgid "Error during extraction"
+msgstr "خطأ أثناء الاستخراج"
+
+msgid "Error while reading Desktop file"
+msgstr "خطأ أثناء قراءة ملف سطح المكتب"
+
+msgid "Error while trying to create a Document"
+msgstr "خطأ أثناء محاولة إنشاء مستند"
+
+msgid "Error while trying to create a Folder"
+msgstr "خطأ أثناء محاولة إنشاء مجلَّد"
+
+msgid "Extract Here"
+msgstr "استخرج هنا"
+
+msgid "Extract To..."
+msgstr "استخرج إلى..."
+
+msgid "Extracting files"
+msgstr "تُستخرج الملفات"
+
+msgid "Extraction cancelled"
+msgstr "أُلغي الاستخراج"
+
+msgid "Extraction completed"
+msgstr "اكتمل الاستخراج"
+
+msgid "Failed to set execution flag"
+msgstr "تعذَّر تعيين راية التنفيذ"
+
+msgid "Failed to set metadata::trusted flag"
+msgstr "تعذَّر تعيين راية الوثوق في البيانات الوصفية"
+
+msgid "Find Files on Desktop"
+msgstr "ابحث عن ملفات على سطح المكتب"
+
+msgid "Folder Creation Failed"
+msgstr "تعذَّر إنشاء المجلَّد"
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "ميِّز مكان الإسقاط أثناء السحب والإفلات"
+
+msgid "Home"
+msgstr "المنزل"
+
+msgid "Icon size"
+msgstr "حجم الأيقونة"
+
+msgid "Icons Arranged by this property"
+msgstr "تُرتَّب الأيقونات وفق هذه الخاصية"
+
+msgid "Invalid Permissions on Desktop File"
+msgstr "صلاحيات ملف سطح المكتب غير صالحة"
+
+msgid ""
+"It seems that you have your system configured to force GTK to use X11. This "
+"works, but it's suboptimal. You should check your system configuration to "
+"fix this."
+msgstr ""
+"يبدو أن نظامك مهيَّأ لإجبار جتك على استخدام إكس11. هذا يعمل، ولكنه ليس الوضع "
+"الأمثل. يجدر بك مراجعة إعدادات نظامك لإصلاح ذلك."
+
+msgid "Keep Arranged..."
+msgstr "أبقِها مرتَّبة..."
+
+msgid "Keep Icons Arranged"
+msgstr "أبقِ الأيقونات مرتَّبة"
+
+msgid "Keep Icons Stacked"
+msgstr "أبقِ الأيقونات مكدَّسة"
+
+msgid "Keep Stacked by type..."
+msgstr "أبقِها مكدَّسة حسب النوع..."
+
+msgid "Large"
+msgstr "كبير"
+
+msgid "Launch the file"
+msgstr "أطلِق الملف"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "شغِّل باستخدام بطاقة الرسوميات المخصصة"
+
+msgid "Local files only"
+msgstr "الملفات المحليَّة فقط"
+
+msgid "Move to Trash"
+msgstr "انقل إلى المهملات"
+
+msgid "Nautilus File Manager not found"
+msgstr "مدير الملفات نوتلس غير موجود"
+
+msgid "Never"
+msgstr "أبدًا"
+
+msgid "New Document"
+msgstr "مستند جديد"
+
+msgid "New Folder"
+msgstr "مجلَّد جديد"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "مجلَّد جديد دون عناصر"
+msgstr[1] "مجلَّد جديد بعنصر واحد"
+msgstr[2] "مجلَّد جديد بعنصرين"
+msgstr[3] "مجلَّد جديد بـ{0} عناصر"
+msgstr[4] "مجلَّد جديد بـ{0} عنصرًا"
+msgstr[5] "مجلَّد جديد بـ{0} عنصر"
+
+msgid "New icons alignment"
+msgstr "محاذاة الأيقونات الجديدة"
+
+msgid "New icons start corner"
+msgstr "ركن بدء الأيقونات الجديدة"
+
+msgid "No Extraction Folder"
+msgstr "لا مجلَّد للاستخراج"
+
+msgid "OK"
+msgstr "حسنًا"
+
+msgid "Open"
+msgstr "افتح"
+
+msgid "Open All With Other Application..."
+msgstr "افتح الكل بواسطة تطبيق آخر..."
+
+msgid "Open All..."
+msgstr "افتح الكل..."
+
+msgid "Open With Other Application"
+msgstr "افتح بواسطة تطبيق آخر"
+
+msgid "Open in Terminal"
+msgstr "افتح في الطرفية"
+
+msgid ""
+"Paint the label text in black instead of white. Useful when using light "
+"backgrounds."
+msgstr "لوِّن نص التسمية بالأسود بدلًا من الأبيض. مفيد عند استخدام خلفيات فاتحة."
+
+msgid "Password"
+msgstr "كلمة السر"
+
+msgid "Password protected .zip, must be installed on Windows and Mac."
+msgstr "ملف .zip محمي بكلمة سر، ويجب تنصيبه على ويندوز وماك."
+
+msgid "Paste"
+msgstr "ألصِق"
+
+msgid "Properties"
+msgstr "الخصائص"
+
+msgid "Redo"
+msgstr "أعِد"
+
+msgid "Rename"
+msgstr "أعِد التسمية"
+
+msgid "Rename…"
+msgstr "أعِد التسمية…"
+
+msgid "Run as a program"
+msgstr "شغِّل كبرنامج"
+
+msgid "Select"
+msgstr "حدِّد"
+
+msgid "Select All"
+msgstr "حدِّد الكل"
+
+msgid "Select Extract Destination"
+msgstr "حدِّد وجهة الاستخراج"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr "التحديد يتضمَّن مجلَّدًا. اضغط المجلَّد في ملف أولًا."
+
+msgid "Send to..."
+msgstr "أرسل إلى..."
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "عيِّن الركن الذي سيبدأ منه وضع الأيقونات."
+
+msgid "Set the size for the desktop icons."
+msgstr "عيِّن حجم أيقونات سطح المكتب."
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Settings shared with Nautilus"
+msgstr "إعدادات مشتركة مع نوتلس"
+
+msgid "Show All in Files"
+msgstr "اعرض الكل في تطبيق الملفات"
+
+msgid "Show Desktop in Files"
+msgstr "اعرض سطح المكتب في مدير الملفات"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "أظهِر عنصرًا للحذف النهائي في قائمة السياق"
+
+msgid "Show a popup if running on X11Wayland"
+msgstr "أظهر منبثقة عند التشغيل على X11Wayland"
+
+msgid "Show external drives in the desktop"
+msgstr "أظهِر محرِّكات الأقراص الخارجية على سطح المكتب"
+
+msgid "Show hidden files"
+msgstr "أظهِر الملفات المخفية"
+
+msgid "Show image thumbnails"
+msgstr "أظهِر مصغَّرات الصور"
+
+msgid "Show in Files"
+msgstr "اعرض في تطبيق الملفات"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "أظهِر وحدات تخزين الشبكة الموصولة على سطح المكتب."
+
+msgid "Show network drives in the desktop"
+msgstr "أظهِر سواقات الشبكة على سطح المكتب"
+
+msgid "Show personal folder"
+msgstr "أظهِر المجلَّد الشخصي"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "أظهر محرِّكات الأقراص المتصلة بالحاسوب."
+
+msgid "Show the personal folder in the desktop"
+msgstr "أظهِر المجلَّد الشخصي على سطح المكتب"
+
+msgid "Show the personal folder in the desktop."
+msgstr "أظهِر المجلَّد الشخصي على سطح المكتب."
+
+msgid "Show the trash icon in the desktop"
+msgstr "أظهِر أيقونة المهملات على سطح المكتب"
+
+msgid "Show the trash icon in the desktop."
+msgstr "أظهِر أيقونة المهملات على سطح المكتب."
+
+msgid "Show trash icon"
+msgstr "أظهِر أيقونة المهملات"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "أظهِر مستطيلًا في مكان الوجهة أثناء السحب والإفلات"
+
+msgid "Single click"
+msgstr "نقرة واحدة"
+
+msgid "Size for the desktop icons"
+msgstr "حجم أيقونات سطح المكتب"
+
+msgid "Small"
+msgstr "صغير"
+
+msgid "Smaller archives but Linux and Mac only."
+msgstr "أراشيف أصغر حجمًا ولكن للينكس وماك فقط."
+
+msgid "Smaller archives but must be installed on Windows and Mac."
+msgstr "أراشيف أصغر حجمًا ولكن يجب تنصيبها على ويندوز وماك."
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "افرز المنزل\\محركات الأقراص\\المهملات..."
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "افرز المجلَّدات الخاصة - المنزل\\المهملات\\محرِّكات الأقراص."
+
+msgid "Sort by Modified Time"
+msgstr "افرز حسب تاريخ التعديل"
+
+msgid "Sort by Name"
+msgstr "افرز حسب الاسم"
+
+msgid "Sort by Name Descending"
+msgstr "افرز حسب الاسم (تنازليًا)"
+
+msgid "Sort by Size"
+msgstr "افرز حسب الحجم"
+
+msgid "Sort by Type"
+msgstr "افرز حسب النوع"
+
+msgid "Stack This Type"
+msgstr "كدِّس هذا النوع"
+
+msgid "Standard"
+msgstr "قياسي"
+
+msgid "Template Creation Failed"
+msgstr "تعذَّر إنشاء القالب"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr "مدير الملفات نوتلس إلزامي لعمل امتداد «أيقونات سطح المكتب NG»."
+
+msgid ""
+"This .desktop File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr ""
+"ملف .desktop هذا لديه صلاحيات خاطئة. انقر بالزر الأيمن لتعديل الخصائص، ثم:\n"
+
+msgid ""
+"This .desktop file has errors or points to a program without permissions. It "
+"can not be executed.\n"
+"\n"
+"\t<b>Edit the file to set the correct executable Program.</b>"
+msgstr ""
+"ملف .desktop هذا به أخطاء أو يشير إلى برنامج لا يمكن تشغيله دون صلاحيات.\n"
+"\n"
+"\t<b>حرِّر الملف لتعيين البرنامج التنفيذي الصحيح.</b>"
+
+msgid ""
+"This .desktop file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"ملف .desktop هذا غير موثوق، ولا يمكن إطلاقه. لتمكين إطلاقه، انقر بالزر "
+"الأيمن، ثم:\n"
+"\n"
+"<b>فعِّل «السماح بالإطلاق»</b>"
+
+msgid "Tiny"
+msgstr "ضئيل"
+
+msgid ""
+"To be able to work with compressed files, install file-roller and/or gir-1.2-"
+"gnomeAutoAr"
+msgstr ""
+"لتتمكن من التعامل مع الملفات المضغوطة، نصِّب file-roller و/أو gir-1.2-"
+"gnomeAutoAr"
+
+msgid "Top-left corner"
+msgstr "الركن العلوي الأيسر"
+
+msgid "Top-right corner"
+msgstr "الركن العلوي الأيمن"
+
+msgid "Trash"
+msgstr "المهملات"
+
+msgid "Type of Files to not Stack"
+msgstr "أنواع الملفات التي لا يجب تكديسها"
+
+msgid "Unable to extract File, extraction Folder Does not Exist"
+msgstr "تعذَّر استخراج الملف، فمجلَّد الاستخراج غير موجود"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Unmount"
+msgstr "فك الوصل"
+
+msgid "Unstack This Type"
+msgstr "فك تكديس هذا النوع"
+
+msgid "Use black for label text"
+msgstr "استخدم اللون الأسود لنص التسمية"
+
+msgid "Use dark text in icon labels"
+msgstr "استخدم نصًا داكنًا في تسميات الأيقونات"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr ""
+"عند إضافة محرِّكات الأقراص ووحدات التخزين إلى سطح المكتب، أضفها إلى الجانب "
+"المقابل من الشاشة."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"عند ترتيب الأيقونات على سطح المكتب، لفرز وتغيير موضع المنزل والمهملات "
+"ومحرِّكات أقراص الشبكة أو محرِّكات الأقراص الخارجية الموصولة"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"عند تنفيذ عملية سحب وإفلات، فسيعلَّم مكان الأيقونة على الشبكة بمستطيل شبه شفاف."
+
+msgid ""
+"Whether DING should show a popup if it is running on X11Wayland, or the user "
+"decided to not show it anymore."
+msgstr ""
+"يحدد فيما إذا كان على الامتداد إظهار نافذة منبثقة عند تشغيلها على "
+"X11Wayland، أو إذا قرَّر المستخدم عدم إظهارها مجددًا."

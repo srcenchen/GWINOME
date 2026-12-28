@@ -1,0 +1,567 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: desktop-icons master\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2025-09-17 14:29+0800\n"
+"Last-Translator: Luke Na <narukeu@outlook.com>\n"
+"Language-Team: Chinese (Taiwan) <chinese-l10n@googlegroups.com>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.7\n"
+
+msgid ""
+"\n"
+"<b>Enable option, \"Allow Executing File as a Program\"</b>"
+msgstr ""
+"\n"
+"<b>勾選「允許檔案作為程式執行」選項</b>"
+
+msgid ""
+"\n"
+"<b>Set Permissions, in \"Others Access\", \"Read Only\" or \"None\"</b>"
+msgstr ""
+"\n"
+"<b>設定權限，在「其他存取權」中，設為「唯讀」或「無」</b>"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "在桌面執行應用程式時的動作"
+
+msgid "Add an emblem to allow to identify soft links."
+msgstr "新增標誌以識別軟連結。"
+
+msgid "Add an emblem to links"
+msgstr "為連結新增標誌"
+
+msgid "Add an emblem to soft links"
+msgstr "為符號連結新增徽章"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "將新掛載磁碟機置於螢幕的另一邊"
+
+msgid "Allow Launching"
+msgstr "允許啟動"
+
+msgid "Always"
+msgstr "一律"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr "一律依照上次排列的順序保持圖示排列"
+
+msgid "Always keep Icons Stacked, Similar types are grouped"
+msgstr "一律保持圖示堆疊，相似類型會分組"
+
+msgid "An Array of strings types, Don't Stack these types of files"
+msgstr "字串類型陣列，不要堆疊這些類型的檔案"
+
+msgid "Archive name"
+msgstr "壓縮檔名稱"
+
+msgid "Arrange By..."
+msgstr "排序方式…"
+
+msgid "Arrange Icons"
+msgstr "排列圖示"
+
+msgid "Arrange Order"
+msgstr "排列順序"
+
+msgid "Ask what to do"
+msgstr "詢問要做什麼"
+
+msgid "AutoAr is not installed"
+msgstr "AutoAr 未安裝"
+
+msgid "Bottom-left corner"
+msgstr "左下角"
+
+msgid "Bottom-right corner"
+msgstr "右下角"
+
+msgid "Broken Desktop File"
+msgstr "損壞的 .desktop 檔"
+
+msgid "Broken Link"
+msgstr "損壞的連結"
+
+msgid "Can not email a Directory"
+msgstr "無法寄送資料夾"
+
+msgid "Can not open this File because it is a Broken Symlink"
+msgstr "無法開啟此檔案，因為它是一個損壞的符號連結"
+
+msgid "Can't open the file"
+msgstr "無法開啟檔案"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cancelled compression"
+msgstr "壓縮已取消"
+
+msgid "Change Background…"
+msgstr "變更背景…"
+
+msgid "Clear Current Selection before New Search"
+msgstr "在新搜尋前清除目前選取項目"
+
+msgid "Click type for open files"
+msgstr "開啟檔案的點擊方式"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Command not found"
+msgstr "無法找到指令"
+
+msgid "Common Properties"
+msgstr "共同內容"
+
+msgid "Compatible with all operating systems."
+msgstr "與所有作業系統相容。"
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "壓縮 {0} 個檔案"
+
+msgid "Compress {0} folder"
+msgid_plural "Compress {0} folders"
+msgstr[0] "壓縮 {0} 個資料夾"
+
+msgid "Compressing files"
+msgstr "正在壓縮檔案"
+
+msgid "Compression completed"
+msgstr "壓縮完成"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "Could not apply discrete GPU environment"
+msgstr "無法套用獨立顯示卡執行環境"
+
+msgid "Could not find discrete GPU data"
+msgstr "找不到獨立顯示卡資料"
+
+msgid "Create archive"
+msgstr "建立壓縮檔"
+
+msgid "Creating destination folder"
+msgstr "正在建立目標資料夾"
+
+msgid "Cut"
+msgstr "剪下"
+
+msgid "Delete permanently"
+msgstr "永久刪除"
+
+msgid "Desktop Icons NG is running under X11Wayland"
+msgstr "Desktop Icons NG 正在 X11Wayland 下執行"
+
+msgid "Desktop Icons Settings"
+msgstr "桌面圖示設定"
+
+msgid "Display Settings"
+msgstr "顯示設定"
+
+msgid "Display the content of the file"
+msgstr "顯示檔案內容"
+
+msgid "Don't Allow Launching"
+msgstr "停用啟動"
+
+msgid "Don't show this message anymore."
+msgstr "不要再顯示此訊息。"
+
+msgid "Double click"
+msgstr "雙擊"
+
+msgid "Eject"
+msgstr "退出"
+
+msgid "Empty Trash"
+msgstr "清空垃圾桶"
+
+msgid "Enter a password here"
+msgstr "請在此輸入密碼"
+
+msgid "Error during compression"
+msgstr "壓縮時發生錯誤"
+
+msgid "Error during extraction"
+msgstr "解壓縮時發生錯誤"
+
+msgid "Error while reading Desktop file"
+msgstr "讀取 .desktop 檔時發生錯誤"
+
+msgid "Error while trying to create a Document"
+msgstr "嘗試建立文件時發生錯誤"
+
+msgid "Error while trying to create a Folder"
+msgstr "嘗試建立資料夾時發生錯誤"
+
+msgid "Extract Here"
+msgstr "解壓縮至此"
+
+msgid "Extract To..."
+msgstr "解壓縮到…"
+
+msgid "Extracting files"
+msgstr "正在解壓縮檔案"
+
+msgid "Extraction cancelled"
+msgstr "解壓縮已取消"
+
+msgid "Extraction completed"
+msgstr "解壓縮完成"
+
+msgid "Failed to set execution flag"
+msgstr "設定執行權限失敗"
+
+msgid "Failed to set metadata::trusted flag"
+msgstr "設定 metadata::trusted 屬性失敗"
+
+msgid "Find Files on Desktop"
+msgstr "在桌面上尋找檔案"
+
+msgid "Folder Creation Failed"
+msgstr "建立資料夾失敗"
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "拖放時突顯預計放置位置"
+
+msgid "Home"
+msgstr "家資料夾"
+
+msgid "Icon size"
+msgstr "圖示大小"
+
+msgid "Icons Arranged by this property"
+msgstr "按此屬性排列圖示"
+
+msgid "Invalid Permissions on Desktop File"
+msgstr ".desktop 檔權限無效"
+
+msgid ""
+"It seems that you have your system configured to force GTK to use X11. This "
+"works, but it's suboptimal. You should check your system configuration to "
+"fix this."
+msgstr ""
+"您的系統似乎被設定為強制 GTK 使用 X11。這樣可以運作，但並非最佳選擇。您應該檢"
+"查您的系統設定來修正此問題。"
+
+msgid "Keep Arranged..."
+msgstr "保持排列…"
+
+msgid "Keep Icons Arranged"
+msgstr "保持圖示排列"
+
+msgid "Keep Icons Stacked"
+msgstr "保持圖示堆疊"
+
+msgid "Keep Stacked by type..."
+msgstr "按類型保持堆疊…"
+
+msgid "Large"
+msgstr "大圖示"
+
+msgid "Launch the file"
+msgstr "執行檔案"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "使用獨立顯示卡啟動"
+
+msgid "Local files only"
+msgstr "僅限本機檔案"
+
+msgid "Move to Trash"
+msgstr "移動到垃圾桶"
+
+msgid "Nautilus File Manager not found"
+msgstr "找不到「檔案」(Nautilus)"
+
+msgid "Never"
+msgstr "從不"
+
+msgid "New Document"
+msgstr "新增文件"
+
+msgid "New Folder"
+msgstr "新增資料夾"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "新增含 {0} 個項目的資料夾"
+
+msgid "New icons alignment"
+msgstr "新圖示對齊方式"
+
+msgid "New icons start corner"
+msgstr "新圖示起始角落"
+
+msgid "No Extraction Folder"
+msgstr "沒有解壓縮資料夾"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Open All With Other Application..."
+msgstr "以其他應用程式全部開啟…"
+
+msgid "Open All..."
+msgstr "全部開啟…"
+
+msgid "Open With Other Application"
+msgstr "使用其他應用程式開啟"
+
+msgid "Open in Terminal"
+msgstr "在終端機中開啟"
+
+msgid ""
+"Paint the label text in black instead of white. Useful when using light "
+"backgrounds."
+msgstr "將標籤文字塗成黑色而非白色。在使用淺色背景時很有用。"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Password protected .zip, must be installed on Windows and Mac."
+msgstr "受密碼保護的 .zip，必須在 Windows 和 Mac 上安裝。"
+
+msgid "Paste"
+msgstr "貼上"
+
+msgid "Properties"
+msgstr "內容"
+
+msgid "Redo"
+msgstr "重做"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Rename…"
+msgstr "重新命名…"
+
+msgid "Run as a program"
+msgstr "以程式方式執行"
+
+msgid "Select"
+msgstr "選擇"
+
+msgid "Select All"
+msgstr "全選"
+
+msgid "Select Extract Destination"
+msgstr "選擇解壓縮的位置"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr "已選項目含資料夾，先把資料夾壓縮成一個檔案。"
+
+msgid "Send to..."
+msgstr "傳送到…"
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "設定新圖示置放的位置。"
+
+msgid "Set the size for the desktop icons."
+msgstr "設定桌面圖示的大小。"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings shared with Nautilus"
+msgstr "與「檔案」共用設定"
+
+msgid "Show All in Files"
+msgstr "在「檔案」中顯示全部"
+
+msgid "Show Desktop in Files"
+msgstr "在「檔案」中顯示桌面"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "在快速選單顯示永久刪除"
+
+msgid "Show a popup if running on X11Wayland"
+msgstr "若在 X11Wayland 上執行則顯示彈出視窗"
+
+msgid "Show external drives in the desktop"
+msgstr "在桌面顯示外接磁碟機"
+
+msgid "Show hidden files"
+msgstr "顯示隱藏檔"
+
+msgid "Show image thumbnails"
+msgstr "顯示影像縮圖"
+
+msgid "Show in Files"
+msgstr "在「檔案」中顯示"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "在桌面顯示已掛載的網路磁碟區。"
+
+msgid "Show network drives in the desktop"
+msgstr "在桌面顯示網路資料夾"
+
+msgid "Show personal folder"
+msgstr "顯示個人資料夾"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "顯示連接於本機的硬碟。"
+
+msgid "Show the personal folder in the desktop"
+msgstr "在桌面顯示個人資料夾"
+
+msgid "Show the personal folder in the desktop."
+msgstr "在桌面顯示個人資料夾。"
+
+msgid "Show the trash icon in the desktop"
+msgstr "在桌面顯示垃圾桶圖示"
+
+msgid "Show the trash icon in the desktop."
+msgstr "在桌面顯示垃圾桶圖示。"
+
+msgid "Show trash icon"
+msgstr "顯示垃圾桶圖示"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "拖曳同時在拖曳目的位置顯示矩形方格"
+
+msgid "Single click"
+msgstr "單擊"
+
+msgid "Size for the desktop icons"
+msgstr "桌面圖示的大小"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Smaller archives but Linux and Mac only."
+msgstr "壓縮檔較小，但僅限 Linux 和 Mac。"
+
+msgid "Smaller archives but must be installed on Windows and Mac."
+msgstr "壓縮檔較小，但必須在 Windows 和 Mac 上安裝。"
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "排序家資料夾/磁碟機/垃圾桶…"
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "排序特殊資料夾 - 家資料夾/垃圾桶/磁碟機。"
+
+msgid "Sort by Modified Time"
+msgstr "按修改時間排序"
+
+msgid "Sort by Name"
+msgstr "按名稱排序"
+
+msgid "Sort by Name Descending"
+msgstr "按名稱降序排序"
+
+msgid "Sort by Size"
+msgstr "按大小排序"
+
+msgid "Sort by Type"
+msgstr "按類型排序"
+
+msgid "Stack This Type"
+msgstr "堆疊此類型"
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "Template Creation Failed"
+msgstr "建立範本失敗"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr "Desktop Icons NG 需要「檔案」才能運作。"
+
+msgid ""
+"This .desktop File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr "此 .desktop 檔的權限不正確。請按右鍵開啟「內容」，然後：\n"
+
+msgid ""
+"This .desktop file has errors or points to a program without permissions. It "
+"can not be executed.\n"
+"\n"
+"\t<b>Edit the file to set the correct executable Program.</b>"
+msgstr ""
+"此 .desktop 檔有錯誤或指向沒有權限的程式，無法執行。\n"
+"\n"
+"\t<b>請編輯檔案以設定正確的可執行程式。</b>"
+
+msgid ""
+"This .desktop file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"此 .desktop 檔不受信任，無法啟動。若要啟用啟動，請按右鍵，然後：\n"
+"\n"
+"<b>啟用「允許啟動」</b>"
+
+msgid "Tiny"
+msgstr "極小"
+
+msgid ""
+"To be able to work with compressed files, install file-roller and/or gir-1.2-"
+"gnomeAutoAr"
+msgstr "若要能夠處理壓縮檔，請安裝 file-roller 及/或 gir-1.2-gnomeAutoAr"
+
+msgid "Top-left corner"
+msgstr "左上角"
+
+msgid "Top-right corner"
+msgstr "右上角"
+
+msgid "Trash"
+msgstr "垃圾桶"
+
+msgid "Type of Files to not Stack"
+msgstr "不堆疊的檔案類型"
+
+msgid "Unable to extract File, extraction Folder Does not Exist"
+msgstr "無法解壓縮檔案，解壓縮資料夾不存在"
+
+msgid "Undo"
+msgstr "復原"
+
+msgid "Unmount"
+msgstr "卸載"
+
+msgid "Unstack This Type"
+msgstr "取消堆疊此類型"
+
+msgid "Use black for label text"
+msgstr "標籤文字使用黑色"
+
+msgid "Use dark text in icon labels"
+msgstr "圖示標籤使用深色文字"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr "將磁碟機和磁碟區新增至桌面時，將它們新增至螢幕的另一側。"
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"在桌面上排列圖示時，排序和變更家資料夾、垃圾桶以及已掛載的網路或外部磁碟機的"
+"位置"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr "當執行拖曳，在圖示即將被置放的位置用半透明矩形顯示方格。"
+
+msgid ""
+"Whether DING should show a popup if it is running on X11Wayland, or the user "
+"decided to not show it anymore."
+msgstr ""
+"DING 是否應在 X11Wayland 上執行時顯示彈出視窗，或使用者已決定不再顯示。"

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Task Manager
+Name[zh_CN]=任务管理器
+Comment=View applications and system performance
+Comment[zh_CN]=查看进程、性能和系统服务
+Exec="@DIR@/winbar-manager"
+Icon=local.winbar.TaskManager
+Categories=System;Monitor;
+Keywords=Taskmgr;Performance;Processes;CPU;
+Keywords[zh_CN]=进程;内存;性能;taskmgr;renwuguanliqi;CPU;
+StartupWMClass=local.winbar.TaskManager
+StartupNotify=true
+Terminal=false

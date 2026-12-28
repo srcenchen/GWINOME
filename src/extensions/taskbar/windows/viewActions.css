@@ -1,0 +1,11 @@
+.va-panel {background-color:#fff; color:#191919; border-radius:8px;
+    box-shadow:0 4px 13px rgba(0,0,0,.15);}
+.va-mark {background-color:#f0f1f3;border-radius:4px;}
+.va-mark:pressed {background-color:#e8eaee;}
+.va-hit,.va-hit:active,.va-hit:focus,.va-hit:hover {padding:0;margin:0;border:0;background-color:transparent;box-shadow:none;color:#191919;}
+.va-label {font-family:"Microsoft YaHei";font-weight:400;font-size:14px;color:#191919;}
+.va-hint {font-family:"Microsoft YaHei";font-weight:400;font-size:12px;color:#535353;}
+.va-symbol {color:#343434;}
+.va-scroll {background-color:#a0a0a0;border-radius:2px;}
+.win-view-grid .win-switch-item {border-radius:12px;box-shadow:0 2px 7px rgba(0,0,0,.10);}
+.win-view-grid .win-switch-title {font-family:"Microsoft YaHei";font-size:13px;}

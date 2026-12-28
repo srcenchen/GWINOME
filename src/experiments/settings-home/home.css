@@ -1,0 +1,111 @@
+window.win-day, .win-day .hub-side, .win-day .hub-dash {background:#f3f3f3;color:#1a1a1a;}
+.win-day .hub-top, .win-day .hub-side > .top-bar, .win-day .hub-dash > .top-bar {background:transparent; box-shadow:none;}
+.win-day navigation-split-view > .sidebar-pane {border:none;box-shadow:none;background:#f3f3f3;}
+.hub-top {min-height:44px;}
+.hub-app-title {font-size: .93em;}
+.hub-side button.hub-account, button.hub-plain {padding:7px; font-weight:normal; background:transparent; box-shadow:none; border-radius:5px;}
+.hub-side button.hub-account {margin:2px 9px 21px;}
+.hub-side button.hub-account:hover, button.hub-plain:hover {background:alpha(currentColor,.044);}
+.hub-side button.hub-proxy {font-weight:normal;margin:6px 24px 19px 16px;min-height:32px;padding:0 11px;border-radius:4px;}
+.win-day .hub-side .hub-proxy {background:#fafbfd;box-shadow: inset 0 0 0 1px #dadfe3, inset 0 -2px #777;}
+.hub-hint,.hub-sub {opacity:.72;}
+.hub-sub {font-size:.93em;}
+.hub-link {color:var(--accent-color);}
+.hub-side searchbar > revealer > box {padding:3px 24px 17px 16px;}
+.hub-side .hub-groups {padding:0 24px 0 16px;}
+.hub-side .hub-groups > row {padding:0 10px; margin:2px 0;min-height:36px; border-radius:5px;}
+.hub-side .hub-groups > row image {min-width:20px;min-height:20px;}
+.win-day .hub-side .hub-groups > row:selected {background-color:rgba(0,0,0,.045);}
+.win-day .hub-side .hub-groups > row:hover {background-color:rgba(0,0,0,.03);}
+.hub-heading {font-weight:600;font-size:2em;margin:9px 18px 24px;}
+.hub-machine {font-weight:600;font-size:1.22em;}
+.hub-bold {font-weight:600;}
+.hub-in {margin:2px 24px 30px 19px;}
+.hub-card {border:1px solid alpha(currentColor,.09); border-radius:8px; background:var(--card-bg-color);box-shadow:0 1px 1px rgba(0,0,0,.03);}
+.win-day .hub-card {background:#fbfbfb;}
+.hub-title {font-size:1.41em;font-weight:600;}
+.hub-caption {padding:20px 22px;}
+.hub-color,button.hub-row {padding:0 22px;min-height:63px;border-radius:0; border:none;background:transparent;box-shadow:inset 0 1px alpha(currentColor,.09);font-weight:normal;}
+.hub-card > button.hub-row:first-child {box-shadow:none;border-radius:7px;}
+.hub-card > button.hub-row:last-child:not(:first-child) {border-radius:0 0 7px 7px;}
+button.hub-row:hover {background:alpha(currentColor,.035);}
+button.hub-row:active {background:alpha(currentColor,.055);}
+.hub-screen {border-radius:6px;background:#0667bf;}
+.hub-computer {border:4px solid #141414;border-radius:8px;}
+.hub-computer .hub-screen {border-radius:4px;}
+button.hub-preview {background:transparent;padding:0;margin-top:8px;box-shadow:none;}
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
+  button.hub-row,.hub-account,.hub-plain {transition:background-color 145ms cubic-bezier(.16,.84,.22,1);}
+  button.hub-row image:last-child {transition:transform 180ms ease-out;}
+  button.hub-row:hover image:last-child {transform:translateX(2px);}
+  button.hub-row:active image:last-child {transform:translateX(4px);}
+}
+
+.hub-account avatar, .hub-account avatar label {font-size:1.15em;font-weight:500;}
+.win-day .hub-account avatar { background-image:linear-gradient(135deg,#49b3ef,#1958c9);color:white; }
+.hub-row > box > box > label:not(.hub-sub) {font-size:1.03em;}
+.hub-in button.hub-plain {font-weight:normal;}
+.hub-screen {transition:opacity 160ms ease-out;}
+
+.hub-crumb {margin:1px 14px 15px;font-size:1.81em; font-weight:600;}
+.hub-crumb button.hub-up {padding:3px 5px; color:alpha(currentColor,.62); background:transparent; font-size:1em; font-weight:600; box-shadow:none;}
+.hub-crumb button.hub-up:hover {background:alpha(currentColor,.045);}
+.win-day .hub-detail > .top-bar {background:#f3f3f3;box-shadow:none;}
+.win-day .hub-side searchbar entry {background:white; border-radius:4px;box-shadow:inset 0 0 0 1px #d3dae0,inset 0 -2px #0067c0;outline:none;min-height:32px;}
+.win-day .hub-side searchbar {background:transparent;box-shadow:none;}
+
+window.win-day { --window-bg-color:#f3f3f3; }
+.hub-in button.hub-row > box > image:last-child:dir(rtl) {transform:none;}
+/* The settings content now owns a single transition on its frame clock. */
+.win-settings .hub-scene navigation-view > navigation-view-page > toolbarview > :first-child:not(revealer),
+.win-settings .hub-scene navigation-view > navigation-view-page > widget > toolbarview > :first-child:not(revealer) {
+  animation:none;
+}
+/* On panels that supply their own title widget, center the control glyphs
+   on the same baseline as those in the dashboard and detail header bars. */
+.win-settings .hub-scene headerbar:not(.hub-top) windowcontrols.end {
+  margin-top:2px;
+  margin-bottom:-2px;
+}
+
+/* System > About. These rules never apply to the original GNOME dialog. */
+.win-day .pc-toolbar > .top-bar {background:transparent;}
+.pc-toolbar .hub-crumb{margin:1px 18px 15px 15px;font-size:2em;}
+.pc{margin:0 24px 32px 20px;}
+.pc .pc-tiles{margin-bottom:50px;}
+.pc .pc-tile,.pc .pc-block,.pc .pc-identity,.pc .pc-more {
+  border:1px solid alpha(currentColor,.087);background:var(--card-bg-color);
+  box-shadow:none;border-radius:5px;
+}
+.win-day .pc .pc-tile,.win-day .pc .pc-block,.win-day .pc .pc-identity,.win-day .pc .pc-more {background:#fbfbfb;}
+.pc .pc-tile {padding:15px;border-radius:9px;min-height:128px;}
+.pc .pc-key,.pc .pc-foot,.pc .pc-hint {font-size:.9em;opacity:.8;}
+.pc .pc-heading{margin-bottom:12px;}
+.pc .pc-top {font-size:1.14em;font-weight:600;}
+.pc .pc-foot{margin-top:10px;}
+.pc .pc-label,.pc .pc-name,.pc .pc-value {font-size:1em;font-weight:normal;}
+.pc .pc-identity{min-height:67px;padding:0 16px;}
+.pc .pc-bar{min-height:65px;padding:0 8px 0 0;}
+.pc button.pc-action,.pc button.pc-copy{border:1px solid alpha(currentColor,.11);border-radius:5px;min-height:30px;padding:0 14px;font-weight:normal;background:var(--window-bg-color);box-shadow:0 1px 0 alpha(currentColor,.06);}
+.win-day .pc button.pc-action,.win-day .pc button.pc-copy{background:#fff;}
+.pc button.pc-copy{min-width:61px;}
+.pc button.pc-action:hover,.pc button.pc-copy:hover{background:alpha(currentColor,.03);}
+.pc button.pc-action:active,.pc button.pc-copy:active {background:alpha(currentColor,.06);}
+.pc button.pc-copy.done{color:var(--accent-color);}
+.pc button.pc-fold,.pc button.pc-drop {box-shadow:none;background:transparent;padding:0;border-radius:4px;font-weight:normal;}
+.pc button.pc-fold{padding-left:16px;padding-right:6px;}
+.pc button.pc-drop{min-height:32px;min-width:32px;}
+.pc button.pc-fold:hover,.pc button.pc-drop:hover,.pc button.pc-more:hover {background:alpha(currentColor,.04);}
+.pc .pc-list{border-top:1px solid alpha(currentColor,.07);padding:18px 28px 19px 52px;}
+.pc .pc-name{font-weight:600;}
+.pc .pc-caret {transform:rotate(180deg);}
+.pc .pc-caret.folded{transform:rotate(0deg);}
+.pc .pc-more{padding:12px;min-height:28px;font-weight:normal;color:var(--accent-color);}
+.p-contrast .pc .pc-tile,.p-contrast .pc .pc-block,.p-contrast .pc .pc-identity,
+.p-contrast .pc button.pc-copy,.p-contrast .pc button.pc-action,.p-contrast .pc button.pc-more{border-color:currentColor;}
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) {
+ .pc .pc-caret{transition:transform 220ms cubic-bezier(.1,.9,.2,1);}
+ .pc button{transition:background-color 140ms ease-out, color 150ms ease-out;}
+ .pc button.pc-drop:active .pc-caret{transform:rotate(180deg) scale(.77);}
+ .pc button.pc-drop:active .pc-caret.folded{transform:scale(.77);}
+}

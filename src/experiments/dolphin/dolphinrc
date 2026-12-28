@@ -1,0 +1,7 @@
+[General]
+HomeUrl=HOME_PLACEHOLDER
+RememberOpenedTabs=false
+ModifiedStartupSettings=true
+
+[MainWindow]
+MenuBar=Disabled

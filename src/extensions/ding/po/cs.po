@@ -1,0 +1,633 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: desktop-icons master\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-09-05 10:24+0200\n"
+"Last-Translator: Daniel Rusek <mail@asciiwolf.com>\n"
+"Language-Team: Czech <zeten30@gmail.com>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Poedit 3.9\n"
+
+msgid ""
+"\n"
+"<b>Enable option, \"Allow Executing File as a Program\"</b>"
+msgstr ""
+"\n"
+"<b>Povolte možnost \"Spustitelný jako program\"</b>"
+
+msgid ""
+"\n"
+"<b>Set Permissions, in \"Others Access\", \"Read Only\" or \"None\"</b>"
+msgstr ""
+"\n"
+"<b>Nastavte oprávnění v \"Ostatní\" na \"Pouze čtení\" nebo \"Nic\"</b>"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "Akce, která se má provést při spouštění programu z plochy"
+
+msgid "Add an emblem to allow to identify soft links."
+msgstr "Přidat emblém k umožnění identifikace soft linků."
+
+msgid "Add an emblem to links"
+msgstr "Přidat emblém k odkazům"
+
+msgid "Add an emblem to soft links"
+msgstr "Přidat emblém k soft linkům"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "Dávat nové disky na opačnou stranu obrazovky"
+
+msgid "Allow Launching"
+msgstr "Povolit spouštění"
+
+msgid "Always"
+msgstr "Vždy"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr "Vždy nechat ikony seřazené podle posledního řazení"
+
+msgid "Always keep Icons Stacked, Similar types are grouped"
+msgstr "Vždy nechat Ikony seskupené, podobné typy jsou seskupeny"
+
+msgid "An Array of strings types, Don't Stack these types of files"
+msgstr "Pole typu řetězců, neseskupovat tyto typy souborů"
+
+msgid "Archive name"
+msgstr "Název archivu"
+
+msgid "Arrange By..."
+msgstr "Uspořádat podle…"
+
+msgid "Arrange Icons"
+msgstr "Uspořádat ikony"
+
+msgid "Arrange Order"
+msgstr "Pořadí uspořádání"
+
+msgid "Ask what to do"
+msgstr "Zeptat se, co dělat"
+
+msgid "AutoAr is not installed"
+msgstr "AutoAr není nainstalováno"
+
+msgid "Bottom-left corner"
+msgstr "Spodní levý roh"
+
+msgid "Bottom-right corner"
+msgstr "Spodní pravý roh"
+
+msgid "Broken Desktop File"
+msgstr "Poškozený soubor plochy"
+
+msgid "Broken Link"
+msgstr "Neplatný odkaz"
+
+msgid "Can not email a Directory"
+msgstr "Složku nelze poslat e-mailem"
+
+msgid "Can not open this File because it is a Broken Symlink"
+msgstr "Není možné otevřít tento soubor, jelikož se jedná o neplatný symlink"
+
+msgid "Can't open the file"
+msgstr "Soubor nelze otevřít"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Cancelled compression"
+msgstr "Zabalení přerušeno"
+
+msgid "Change Background…"
+msgstr "Změnit pozadí…"
+
+msgid "Clear Current Selection before New Search"
+msgstr "Před novým hledáním vymažte aktuální výběr"
+
+msgid "Click type for open files"
+msgstr "Typ kliknutí požadovaný pro otevření souboru"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Command not found"
+msgstr "Příkaz nebyl nalezen"
+
+msgid "Common Properties"
+msgstr "Společné vlastnosti"
+
+msgid "Compatible with all operating systems."
+msgstr "Kompatibilní se všemi operačními systémy."
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "Zabalit {0} soubor"
+msgstr[1] "Zabalit {0} soubory"
+msgstr[2] "Zabalit {0} souborů"
+
+msgid "Compress {0} folder"
+msgid_plural "Compress {0} folders"
+msgstr[0] "Zabalit {0} soubor"
+msgstr[1] ""
+"Z\n"
+"Zabalit {0} soubory"
+msgstr[2] "Zabalit {0} souborů"
+
+msgid "Compressing files"
+msgstr "Balí se soubory"
+
+msgid "Compression completed"
+msgstr "Zabalení dokončeno"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Could not apply discrete GPU environment"
+msgstr "Prostředí diskrétní GPU nelze použít"
+
+msgid "Could not find discrete GPU data"
+msgstr "Data diskrétní GPU nebyla nalezena"
+
+msgid "Create archive"
+msgstr "Vytvořit archiv"
+
+msgid "Creating destination folder"
+msgstr "Vytváří se cílová složka"
+
+msgid "Cut"
+msgstr "Vyjmout"
+
+msgid "Delete permanently"
+msgstr "Trvale odstranit"
+
+msgid "Desktop Icons NG is running under X11Wayland"
+msgstr "Desktop Icons NG běží pod X11Wayland"
+
+msgid "Desktop Icons Settings"
+msgstr "Nastavení ikon na ploše"
+
+msgid "Display Settings"
+msgstr "Nastavení obrazovky"
+
+msgid "Display the content of the file"
+msgstr "Zobrazit obsah souboru"
+
+msgid "Don't Allow Launching"
+msgstr "Nepovolit spouštění"
+
+msgid "Don't show this message anymore."
+msgstr "Tuto zprávu již nezobrazovat."
+
+msgid "Don't use sandboxing"
+msgstr "Nepoužívat izolované prostředí"
+
+msgid "Double click"
+msgstr "Dvojklik"
+
+msgid "Eject"
+msgstr "Vysunout"
+
+msgid "Empty Trash"
+msgstr "Vyprázdnit koš"
+
+msgid "Enter a password here"
+msgstr "Zde zadejte heslo"
+
+msgid "Error during compression"
+msgstr "Při zabalování se vyskytla chyba"
+
+msgid "Error during extraction"
+msgstr "Během rozbalování se vyskytla chyba"
+
+msgid "Error while reading Desktop file"
+msgstr "Chyba při čtení souboru plochy"
+
+msgid "Error while trying to create a Document"
+msgstr "Při pokusu o vytvoření dokumentu došlo k chybě"
+
+msgid "Error while trying to create a Folder"
+msgstr "Při pokusu o vytvoření složky došlo k chybě"
+
+msgid "Extract Here"
+msgstr "Rozbalit sem"
+
+msgid "Extract To..."
+msgstr "Rozbalit do…"
+
+msgid "Extracting files"
+msgstr "Rozbalují se soubory"
+
+msgid "Extraction cancelled"
+msgstr "Rozbalování zrušeno"
+
+msgid "Extraction completed"
+msgstr "Rozbalování bylo dokončeno"
+
+msgid "Failed to set execution flag"
+msgstr "Nepodařilo se nastavit příznak spuštění"
+
+msgid "Failed to set metadata::trusted flag"
+msgstr "Nepodařilo se nastavit příznak metadata::trusted"
+
+msgid "Find Files on Desktop"
+msgstr "Najít soubory na ploše"
+
+msgid "Folder Creation Failed"
+msgstr "Vytvoření složky se nezdařilo"
+
+msgid "GnomeDesktop-4.0 GIR file not found"
+msgstr "Soubor GnomeDesktop-4.0 GIR nebyl nalezen"
+
+msgid ""
+"GnomeDesktop-4.0.gir file is missing. Please, install the required package "
+"in your system."
+msgstr ""
+"Chybí soubor GnomeDesktop-4.0.gir. Nainstalujte prosím požadovaný balíček do "
+"systému."
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "Zvýraznit místo k položení při přetahování souborů"
+
+msgid "Home"
+msgstr "Domovská složka"
+
+msgid "Icon size"
+msgstr "Velikost ikon"
+
+msgid "Icons Arranged by this property"
+msgstr "Ikony seřazené podle této vlastnosti"
+
+msgid "Invalid Permissions on AppImage File"
+msgstr "Neplatné oprávnění na souboru AppImage"
+
+msgid "Invalid Permissions on Desktop File"
+msgstr "Neplatné oprávnění na souboru plochy"
+
+msgid ""
+"It seems that you have your system configured to force GTK to use X11. This "
+"works, but it's suboptimal. You should check your system configuration to "
+"fix this."
+msgstr ""
+"Zdá se, že máte systém nastavený tak, aby přinutil GTK používat X11. Funguje "
+"to, ale není to optimální. Chcete-li to opravit, měli byste zkontrolovat "
+"nastavení systému."
+
+msgid "Keep Arranged..."
+msgstr "Nechat uspořádané…"
+
+msgid "Keep Icons Arranged"
+msgstr "Udržovat ikony uspořádané"
+
+msgid "Keep Icons Stacked"
+msgstr "Nechat Ikony seskupené"
+
+msgid "Keep Stacked by type..."
+msgstr "Nechat seskupené podle typu…"
+
+msgid "Large"
+msgstr "Velké"
+
+msgid "Launch the file"
+msgstr "Spustit soubor"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "Spustit pomocí dedikované grafické karty"
+
+msgid "Local files only"
+msgstr "Pouze pro místní soubory"
+
+msgid "Move to Trash"
+msgstr "Přesunout do koše"
+
+msgid "Nautilus File Manager not found"
+msgstr "Správce souborů Nautilus nebyl nalezen"
+
+msgid "Never"
+msgstr "Nikdy"
+
+msgid "New Document"
+msgstr "Nový dokument"
+
+msgid "New Folder"
+msgstr "Nová složka"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "Nová složka s {0} položkou"
+msgstr[1] "Nová složka s {0} položkami"
+msgstr[2] "Nová složka s {0} položkami"
+
+msgid "New filename"
+msgstr "Nový název souboru"
+
+msgid "New icons alignment"
+msgstr "Zarovnání nových ikon"
+
+msgid "New icons start corner"
+msgstr "Výchozí roh, kam budou přidány nové ikony"
+
+msgid "No Extraction Folder"
+msgstr "Žádná složka pro rozbalení"
+
+msgid "OK"
+msgstr "Budiž"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Open All With Other Application..."
+msgstr "Otevřít vše pomocí jiné aplikace…"
+
+msgid "Open All..."
+msgstr "Otevřít vše…"
+
+msgid "Open With Other Application"
+msgstr "Otevřít pomocí jiné aplikace"
+
+msgid "Open in Terminal"
+msgstr "Otevřít v terminálu"
+
+msgid ""
+"Paint the label text in black instead of white. Useful when using light "
+"backgrounds."
+msgstr "Zobrazovat text popisků v černé místo bílé. Vhodné pro světlé pozadí."
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "Password protected .zip, must be installed on Windows and Mac."
+msgstr "Heslem chráněný .zip, do Windows a na Mac je nutné doinstalovat."
+
+msgid "Paste"
+msgstr "Vložit"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Redo"
+msgstr "Znovu"
+
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgid "Rename file"
+msgstr "Přejmenovat soubor"
+
+msgid "Rename folder"
+msgstr "Přejmenovat složku"
+
+msgid "Rename…"
+msgstr "Přejmenovat…"
+
+msgid "Run as a program"
+msgstr "Spustit jako program"
+
+msgid "Select"
+msgstr "Vybrat"
+
+msgid "Select All"
+msgstr "Vybrat vše"
+
+msgid "Select Extract Destination"
+msgstr "Vyberte cíl pro rozbalení"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr "Výběr obsahuje složku, nejdříve musíte zabalit složku do archivu."
+
+msgid "Send to..."
+msgstr "Odeslat…"
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "Nastavit roh, odkud se začnou umisťovat ikony."
+
+msgid "Set the size for the desktop icons."
+msgstr "Nastavit velikost pro ikony na ploše."
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Settings shared with Nautilus"
+msgstr "Nastavení sdílená s Nautilem"
+
+msgid "Show All in Files"
+msgstr "Zobrazit vše v Souborech"
+
+msgid "Show Desktop in Files"
+msgstr "Zobrazit plochu v Souborech"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "Zobrazit položku kontextové nabídky pro trvalé odstranění"
+
+msgid "Show a popup if running on X11Wayland"
+msgstr "Zobrazit vyskakovací okno, pokud běží na X11Wayland"
+
+msgid "Show external drives in the desktop"
+msgstr "Zobrazovat externí disky na ploše"
+
+msgid "Show hidden files"
+msgstr "Zobrazit skryté soubory"
+
+msgid "Show image thumbnails"
+msgstr "Zobrazovat náhledy obrázků"
+
+msgid "Show in Files"
+msgstr "Zobrazit v Souborech"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "Zobrazovat připojené síťové disky připojené k počítači."
+
+msgid "Show network drives in the desktop"
+msgstr "Zobrazovat síťové disky na ploše"
+
+msgid "Show personal folder"
+msgstr "Zobrazovat osobní složku"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "Zobrazovat disky připojené k počítači."
+
+msgid "Show the personal folder in the desktop"
+msgstr "Zobrazovat osobní složku na pracovní ploše"
+
+msgid "Show the personal folder in the desktop."
+msgstr "Zobrazovat osobní složku na pracovní ploše."
+
+msgid "Show the trash icon in the desktop"
+msgstr "Zobrazovat ikonu koše na pracovní ploše"
+
+msgid "Show the trash icon in the desktop."
+msgstr "Zobrazovat ikonu koše na pracovní ploše."
+
+msgid "Show trash icon"
+msgstr "Zobrazovat koš"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "Při přetahování ikon zobrazovat v cílovém umístění obdélník"
+
+msgid "Single click"
+msgstr "Jeden klik"
+
+msgid "Size for the desktop icons"
+msgstr "Velikost ikon na pracovní ploše"
+
+msgid "Small"
+msgstr "Malé"
+
+msgid "Smaller archives but Linux and Mac only."
+msgstr "Menší archivy ale pouze pro Linux a Mac."
+
+msgid "Smaller archives but must be installed on Windows and Mac."
+msgstr "Menší archivy, ale do Windows a na Mac je nutné doinstalovat."
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "Seřadit Domovská složka/Disky/Koš…"
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "Seřadit speciální složky - Domovská složka/Disky/Koš."
+
+msgid "Sort by Modified Time"
+msgstr "Seřadit podle Času úpravy"
+
+msgid "Sort by Name"
+msgstr "Seřadit podle Jména"
+
+msgid "Sort by Name Descending"
+msgstr "Seřadit podle Jména sestupně"
+
+msgid "Sort by Size"
+msgstr "Seřadit podle Velikosti"
+
+msgid "Sort by Type"
+msgstr "Seřadit podle Typu"
+
+msgid "Stack This Type"
+msgstr "Seskupovat tento typ"
+
+msgid "Standard"
+msgstr "Standardní"
+
+msgid "Template Creation Failed"
+msgstr "Vytvoření šablony se nezdařilo"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr "Správce souborů Nautilus je nezbytný pro práci s Desktop Icons NG."
+
+msgid ""
+"This .appimage File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr ""
+"Tento .appimage soubor má neplatné oprávnění. Klikněte pravým tlačítkem a "
+"vyberte položku Vlastnosti, potom:\n"
+
+msgid ""
+"This .appimage file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"Tento .appimage soubor je nedůvěryhodný, nemůže být spuštěn. K povolení "
+"spouštění klikněte pravým tlačítkem, potom:\n"
+"\n"
+"<b>Klikněte na \"Povolit spouštění\"</b>"
+
+msgid ""
+"This .desktop File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr ""
+"Tento .desktop soubor má neplatné oprávnění. Klikněte pravým tlačítkem a "
+"vyberte položku Vlastnosti, potom:\n"
+
+msgid ""
+"This .desktop file has errors or points to a program without permissions. It "
+"can not be executed.\n"
+"\n"
+"\t<b>Edit the file to set the correct executable Program.</b>"
+msgstr ""
+"Tento .desktop soubor obsahuje chyby nebo odkazuje na nespustitelný program. "
+"Nemůže být spuštěn.\n"
+"\n"
+"\t<b>Upravte soubor nebo nastavte správné oprávnění programu</b>"
+
+msgid ""
+"This .desktop file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"Tento .desktop soubor je nedůvěryhodný, nemůže být spuštěn. K povolení "
+"spouštění klikněte pravým tlačítkem, potom:\n"
+"\n"
+"<b>Klikněte na \"Povolit spouštění\"</b>"
+
+msgid "Tiny"
+msgstr "Drobné"
+
+msgid ""
+"To be able to work with compressed files, install file-roller and/or gir-1.2-"
+"gnomeAutoAr"
+msgstr ""
+"Aby jste mohli pracovat s archivy, nainstalujte file-roller a/nebo gir-1.2-"
+"gnomeAutoAr"
+
+msgid "Top-left corner"
+msgstr "Levý horní roh"
+
+msgid "Top-right corner"
+msgstr "Pravý horní roh"
+
+msgid "Trash"
+msgstr "Koš"
+
+msgid "Type of Files to not Stack"
+msgstr "Typ souborů, které neseskupovat"
+
+msgid "Unable to extract File, extraction Folder Does not Exist"
+msgstr "Nelze rozbalit soubor, složka pro rozbalení neexistuje"
+
+msgid "Undo"
+msgstr "Zpět"
+
+msgid "Unmount"
+msgstr "Odpojit"
+
+msgid "Unstack This Type"
+msgstr "Neseskupovat tento typ"
+
+msgid "Use black for label text"
+msgstr "Použít černý text pro popisky"
+
+msgid "Use dark text in icon labels"
+msgstr "Použít tmavý text pro popisky ikon"
+
+msgid "Use sandboxing if available"
+msgstr "Použít izolované prostředí, pokud je dostupné"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr ""
+"Při připojení nových disků se jejich ikony budou zobrazovat na opačné straně "
+"obrazovky."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"Při uspořádání ikon na ploše můžete třídit a měnit polohu domovské složky, "
+"koše a připojených síťových nebo externích jednotek"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"Při přetahování ikon označí místo v mřížce, kde bude ikona umístěna, "
+"poloprůhledným obdélníkem."
+
+msgid ""
+"Whether DING should show a popup if it is running on X11Wayland, or the user "
+"decided to not show it anymore."
+msgstr ""
+"Zda by měl DING zobrazovat vyskakovací okno, pokud běží na X11Wayland, nebo "
+"se uživatel rozhodl jej již nezobrazovat."

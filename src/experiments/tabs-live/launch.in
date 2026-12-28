@@ -1,0 +1,13 @@
+#!/bin/sh
+# Use the packaged program again after a distributor update or a missing dependency.
+stock=/usr/bin/@APP@
+ui="$HOME/.local/lib/desktop-tab-motion/@APP@"
+if [ ! -x "$ui" ] || [ ! -x /usr/bin/sha256sum ] ||
+   [ "$(/usr/bin/sha256sum "$stock")" != "@SHA@  /usr/bin/@APP@" ]; then
+    exec "$stock" "$@"
+fi
+@AGENT@
+for lib in @DEPS@; do
+    if [ ! -r "/usr/lib/$lib" ]; then exec "$stock" "$@";fi
+done
+exec "$ui" "$@"

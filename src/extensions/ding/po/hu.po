@@ -1,0 +1,589 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: desktop-icons master\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-08-11 22:00+0200\n"
+"Last-Translator: Kazmer GECZI-KULCSAR <info@szabad.eu>\n"
+"Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 2.4.2\n"
+
+msgid ""
+"\n"
+"<b>Enable option, \"Allow Executing File as a Program\"</b>"
+msgstr ""
+"\n"
+"<b>Kapcsolja be a „Fájl futtatása programként” engedélyezését</b>"
+
+msgid ""
+"\n"
+"<b>Set Permissions, in \"Others Access\", \"Read Only\" or \"None\"</b>"
+msgstr ""
+"\n"
+"<b>A jogosultságoknál az „Egyebek hozzáférése” mezőben válassza a „Csak "
+"olvasás” vagy a „Nincs” lehetőséget</b>"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "Program asztalról történő indításakor végrehajtandó művelet"
+
+msgid "Add an emblem to allow to identify soft links."
+msgstr "Embléma hozzáadása a szimbolikus hivatkozások felismeréséhez."
+
+msgid "Add an emblem to links"
+msgstr "Embléma hozzáadása a hivatkozásokhoz"
+
+msgid "Add an emblem to soft links"
+msgstr "Embléma hozzáadása a szimbolikus hivatkozásokhoz"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "Új meghajtók hozzáadása a képernyő ellentétes oldalán"
+
+msgid "Allow Launching"
+msgstr "Indítás engedélyezése"
+
+msgid "Always"
+msgstr "Mindig"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr ""
+"Az ikonokat mindig az utolsó elrendezési sorrend szerint tartsa rendezve"
+
+msgid "Always keep Icons Stacked, Similar types are grouped"
+msgstr ""
+"Az ikonokat mindig halmozva tartsa; a hasonló típusok csoportosítva vannak"
+
+msgid "An Array of strings types, Don't Stack these types of files"
+msgstr "Szöveges típusok tömbje; ezeket a fájltípusokat ne halmozza"
+
+msgid "Archive name"
+msgstr "Archívum neve"
+
+msgid "Arrange By..."
+msgstr "Rendezés…"
+
+msgid "Arrange Icons"
+msgstr "Ikonok elrendezése"
+
+msgid "Arrange Order"
+msgstr "Rendezési sorrend"
+
+msgid "Ask what to do"
+msgstr "Kérdezze meg, mi a teendő"
+
+msgid "AutoAr is not installed"
+msgstr "Az AutoAr nincs telepítve"
+
+msgid "Bottom-left corner"
+msgstr "Bal alsó sarok"
+
+msgid "Bottom-right corner"
+msgstr "Jobb alsó sarok"
+
+msgid "Broken Desktop File"
+msgstr "Sérült .desktop fájl"
+
+msgid "Broken Link"
+msgstr "Sérült hivatkozás"
+
+msgid "Can not email a Directory"
+msgstr "Könyvtár nem küldhető el e-mailben"
+
+msgid "Can not open this File because it is a Broken Symlink"
+msgstr "A fájl nem nyitható meg, mert sérült szimbolikus hivatkozásra mutat"
+
+msgid "Can't open the file"
+msgstr "A fájl nem nyitható meg"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Cancelled compression"
+msgstr "A tömörítés megszakítva"
+
+msgid "Change Background…"
+msgstr "Háttér megváltoztatása…"
+
+msgid "Clear Current Selection before New Search"
+msgstr "Aktuális kijelölés törlése új keresés előtt"
+
+msgid "Click type for open files"
+msgstr "A fájlok megnyitásához használandó kattintás típusa"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Command not found"
+msgstr "A parancs nem található"
+
+msgid "Common Properties"
+msgstr "Gyakori tulajdonságok"
+
+msgid "Compatible with all operating systems."
+msgstr "Minden operációs rendszerrel kompatibilis."
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "{0} fájl tömörítése"
+msgstr[1] "{0} fájl tömörítése"
+
+msgid "Compress {0} folder"
+msgid_plural "Compress {0} folders"
+msgstr[0] "{0} mappa tömörítése"
+msgstr[1] "{0} mappa tömörítése"
+
+msgid "Compressing files"
+msgstr "Fájlok tömörítése"
+
+msgid "Compression completed"
+msgstr "A tömörítés befejeződött"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Could not apply discrete GPU environment"
+msgstr "A dedikált GPU-környezet beállítása nem sikerült"
+
+msgid "Could not find discrete GPU data"
+msgstr "A dedikált GPU adatai nem találhatók"
+
+msgid "Create archive"
+msgstr "Archívum létrehozása"
+
+msgid "Creating destination folder"
+msgstr "Célmappa létrehozása"
+
+msgid "Cut"
+msgstr "Kivágás"
+
+msgid "Delete permanently"
+msgstr "Végleges törlés"
+
+msgid "Desktop Icons NG is running under X11Wayland"
+msgstr "A Desktop Icons NG X11Wayland alatt fut"
+
+msgid "Desktop Icons Settings"
+msgstr "Asztali ikonok beállítása"
+
+msgid "Display Settings"
+msgstr "Megjelenítés beállításai"
+
+msgid "Display the content of the file"
+msgstr "A fájl tartalmának megjelenítése"
+
+msgid "Don't Allow Launching"
+msgstr "Ne engedélyezze az indítást"
+
+msgid "Don't show this message anymore."
+msgstr "Ne jelenjen meg többé ez az üzenet."
+
+msgid "Double click"
+msgstr "Dupla kattintás"
+
+msgid "Eject"
+msgstr "Kiadás"
+
+msgid "Empty Trash"
+msgstr "Kuka ürítése"
+
+msgid "Enter a password here"
+msgstr "Adjon meg egy jelszót"
+
+msgid "Error during compression"
+msgstr "Hiba történt a tömörítés során"
+
+msgid "Error during extraction"
+msgstr "Hiba történt a kibontás során"
+
+msgid "Error while reading Desktop file"
+msgstr "Hiba történt a .desktop fájl olvasásakor"
+
+msgid "Error while trying to create a Document"
+msgstr "Hiba történt a dokumentum létrehozásakor"
+
+msgid "Error while trying to create a Folder"
+msgstr "Hiba történt a mappa létrehozásakor"
+
+msgid "Extract Here"
+msgstr "Kibontás ide"
+
+msgid "Extract To..."
+msgstr "Kibontás…"
+
+msgid "Extracting files"
+msgstr "Fájlok kibontása"
+
+msgid "Extraction cancelled"
+msgstr "A kibontás megszakítva"
+
+msgid "Extraction completed"
+msgstr "A kibontás befejeződött"
+
+msgid "Failed to set execution flag"
+msgstr "A végrehajtható jelölő beállítása nem sikerült"
+
+msgid "Failed to set metadata::trusted flag"
+msgstr "A megbízhatósági jelölő (metadata::trusted) beállítása nem sikerült"
+
+msgid "Find Files on Desktop"
+msgstr "Fájlok keresése az asztalon"
+
+msgid "Folder Creation Failed"
+msgstr "A mappa létrehozása nem sikerült"
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr "Az ejtés helyének kiemelése fogd és vidd műveletkor"
+
+msgid "Home"
+msgstr "Saját mappa"
+
+msgid "Icon size"
+msgstr "Ikonméret"
+
+msgid "Icons Arranged by this property"
+msgstr "Az ikonok e tulajdonság szerint elrendezve"
+
+msgid "Invalid Permissions on Desktop File"
+msgstr "Helytelen jogosultságok a .desktop fájlon"
+
+msgid ""
+"It seems that you have your system configured to force GTK to use X11. This "
+"works, but it's suboptimal. You should check your system configuration to "
+"fix this."
+msgstr ""
+"Úgy tűnik, hogy a rendszere úgy van beállítva, hogy a GTK-t X11 használatára "
+"kényszerítse. Ez működik, de nem optimális. A hiba javításához ellenőrizze a "
+"rendszerbeállításokat."
+
+msgid "Keep Arranged..."
+msgstr "Rendezve tartás…"
+
+msgid "Keep Icons Arranged"
+msgstr "Ikonok rendezve tartása"
+
+msgid "Keep Icons Stacked"
+msgstr "Ikonok halmozva tartása"
+
+msgid "Keep Stacked by type..."
+msgstr "Típus szerinti halmozás…"
+
+msgid "Large"
+msgstr "Nagy"
+
+msgid "Launch the file"
+msgstr "A fájl futtatása"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "Futtatás a dedikált videokártyával"
+
+msgid "Local files only"
+msgstr "Csak helyi fájlok esetén"
+
+msgid "Move to Trash"
+msgstr "Áthelyezés a Kukába"
+
+msgid "Nautilus File Manager not found"
+msgstr "A Nautilus fájlkezelő nem található"
+
+msgid "Never"
+msgstr "Soha"
+
+msgid "New Document"
+msgstr "Új dokumentum"
+
+msgid "New Folder"
+msgstr "Új mappa"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "Új mappa {0} elemmel"
+msgstr[1] "Új mappa {0} elemmel"
+
+msgid "New icons alignment"
+msgstr "Új ikonok elrendezése"
+
+msgid "New icons start corner"
+msgstr "Új ikonok kezdősarka"
+
+msgid "No Extraction Folder"
+msgstr "Nincs kicsomagolási mappa"
+
+msgid "OK"
+msgstr "Rendben"
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Open All With Other Application..."
+msgstr "Összes megnyitása egyéb alkalmazással…"
+
+msgid "Open All..."
+msgstr "Összes megnyitása…"
+
+msgid "Open With Other Application"
+msgstr "Megnyitás egyéb alkalmazással"
+
+msgid "Open in Terminal"
+msgstr "Megnyitás terminálban"
+
+msgid ""
+"Paint the label text in black instead of white. Useful when using light "
+"backgrounds."
+msgstr ""
+"A felirat szövegét fekete színnel festi a fehér helyett. Világos hátterek "
+"esetén hasznos."
+
+msgid "Password"
+msgstr "Jelszó"
+
+msgid "Password protected .zip, must be installed on Windows and Mac."
+msgstr ""
+"Jelszóval védett .zip; Windows és Mac rendszeren további programot igényel."
+
+msgid "Paste"
+msgstr "Beillesztés"
+
+msgid "Properties"
+msgstr "Tulajdonságok"
+
+msgid "Redo"
+msgstr "Újra"
+
+msgid "Rename"
+msgstr "Átnevezés"
+
+msgid "Rename…"
+msgstr "Átnevezés…"
+
+msgid "Run as a program"
+msgstr "Futtatás programként"
+
+msgid "Select"
+msgstr "Kiválasztás"
+
+msgid "Select All"
+msgstr "Összes kijelölése"
+
+msgid "Select Extract Destination"
+msgstr "Válassza ki a kicsomagolás célját"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr "A kijelölés könyvtárat tartalmaz, előbb tömörítse egy fájlba."
+
+msgid "Send to..."
+msgstr "Küldés…"
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "Beállítja a sarkot, ahová az ikonok helyezve lesznek."
+
+msgid "Set the size for the desktop icons."
+msgstr "Az asztali ikonok méretének beállítása."
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Settings shared with Nautilus"
+msgstr "A Nautilussal megosztott beállítások"
+
+msgid "Show All in Files"
+msgstr "Összes megjelenítése a Fájlokban"
+
+msgid "Show Desktop in Files"
+msgstr "Asztal megjelenítése a Fájlokban"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "Helyi menü-elem megjelenítése a végleges törléshez"
+
+msgid "Show a popup if running on X11Wayland"
+msgstr "Előugró ablak megjelenítése, ha X11Wayland alatt fut"
+
+msgid "Show external drives in the desktop"
+msgstr "A külső meghajtók megjelenítése az asztalon"
+
+msgid "Show hidden files"
+msgstr "Rejtett fájlok megjelenítése"
+
+msgid "Show image thumbnails"
+msgstr "Bélyegképek megjelenítése"
+
+msgid "Show in Files"
+msgstr "Megjelenítés a Fájlokban"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "Csatolt hálózati kötetek megjelenítése az asztalon."
+
+msgid "Show network drives in the desktop"
+msgstr "A hálózati meghajtók megjelenítése az asztalon."
+
+msgid "Show personal folder"
+msgstr "Személyes mappa megjelenítése"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "A számítógéphez csatlakoztatott lemezmeghajtók megjelenítése."
+
+msgid "Show the personal folder in the desktop"
+msgstr "A személyes mappa megjelenítése az asztalon"
+
+msgid "Show the personal folder in the desktop."
+msgstr "A személyes mappa megjelenítése az asztalon."
+
+msgid "Show the trash icon in the desktop"
+msgstr "A kuka ikon megjelenítése az asztalon"
+
+msgid "Show the trash icon in the desktop."
+msgstr "A kuka ikon megjelenítése az asztalon."
+
+msgid "Show trash icon"
+msgstr "Kuka ikon megjelenítése"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "Egy négyzetet jelenít meg a célhelyen fogd és vidd művelet esetén"
+
+msgid "Single click"
+msgstr "Egyszeres kattintás"
+
+msgid "Size for the desktop icons"
+msgstr "Az asztali ikonok mérete"
+
+msgid "Small"
+msgstr "Kicsi"
+
+msgid "Smaller archives but Linux and Mac only."
+msgstr "Kisebb archívumok, de csak Linux és Mac rendszeren."
+
+msgid "Smaller archives but must be installed on Windows and Mac."
+msgstr ""
+"Kisebb archívumok, de Windows és Mac rendszeren további programot igényel."
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "Saját mappa / meghajtók / Kuka rendezése…"
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "Különleges mappák rendezése – Saját mappa/Kuka/meghajtók."
+
+msgid "Sort by Modified Time"
+msgstr "Rendezés módosítási idő szerint"
+
+msgid "Sort by Name"
+msgstr "Rendezés név szerint"
+
+msgid "Sort by Name Descending"
+msgstr "Rendezés név szerint csökkenő"
+
+msgid "Sort by Size"
+msgstr "Rendezés méret szerint"
+
+msgid "Sort by Type"
+msgstr "Rendezés típus szerint"
+
+msgid "Stack This Type"
+msgstr "Ezen típus halmozása"
+
+msgid "Standard"
+msgstr "Szokásos"
+
+msgid "Template Creation Failed"
+msgstr "A sablon létrehozása nem sikerült"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr "A Nautilus fájlkezelő szükséges a Desktop Icons NG működéséhez."
+
+msgid ""
+"This .desktop File has incorrect Permissions. Right Click to edit "
+"Properties, then:\n"
+msgstr ""
+"Ennek a .desktop fájlnak helytelenek a jogosultságai. A Tulajdonságok "
+"szerkesztéséhez kattintson jobb gombbal, majd:\n"
+
+msgid ""
+"This .desktop file has errors or points to a program without permissions. It "
+"can not be executed.\n"
+"\n"
+"\t<b>Edit the file to set the correct executable Program.</b>"
+msgstr ""
+"Ez a .desktop fájl hibákat tartalmaz, vagy olyan programra hivatkozik, "
+"amelynek nincs engedélye. Nem hajtható végre.\n"
+"\n"
+"\t<b>Szerkessze a fájlt a helyes végrehajtható program beállításához.</b>"
+
+msgid ""
+"This .desktop file is not trusted, it can not be launched. To enable "
+"launching, right-click, then:\n"
+"\n"
+"<b>Enable \"Allow Launching\"</b>"
+msgstr ""
+"Ez a .desktop fájl nem megbízható, ezért nem indítható. Az indítás "
+"engedélyezéséhez kattintson jobb gombbal, majd:\n"
+"\n"
+"<b>Kapcsolja be az „Indítás engedélyezése” beállítást</b>"
+
+msgid "Tiny"
+msgstr "Apró"
+
+msgid ""
+"To be able to work with compressed files, install file-roller and/or gir-1.2-"
+"gnomeAutoAr"
+msgstr ""
+"A tömörített fájlok kezeléséhez telepítse a file-roller és/vagy a gir-1.2-"
+"gnomeAutoAr csomagot"
+
+msgid "Top-left corner"
+msgstr "Bal felső sarok"
+
+msgid "Top-right corner"
+msgstr "Jobb felső sarok"
+
+msgid "Trash"
+msgstr "Kuka"
+
+msgid "Type of Files to not Stack"
+msgstr "Nem halmozandó fájltípusok"
+
+msgid "Unable to extract File, extraction Folder Does not Exist"
+msgstr "A fájl nem bontható ki, mert a kicsomagolási mappa nem létezik"
+
+msgid "Undo"
+msgstr "Visszavonás"
+
+msgid "Unmount"
+msgstr "Leválasztás"
+
+msgid "Unstack This Type"
+msgstr "Ezen típus széthalmozása"
+
+msgid "Use black for label text"
+msgstr "Fekete szöveg a feliratokhoz"
+
+msgid "Use dark text in icon labels"
+msgstr "Sötét szöveg az ikonfeliratokban"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr ""
+"Ha lemezeket és köteteket ad az asztalhoz, akkor a képernyő ellentétes "
+"oldalán teszi."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"Az ikonok asztalon történő elrendezésekor rendezze és helyezze át a Saját "
+"mappát, a Kukát és a csatolt hálózati vagy külső meghajtókat"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"Amikor fogd és vidd művelet végez, akkor a rácshelyen egy ikont fog "
+"megjeleníteni egy félig áttetsző négyzetben."
+
+msgid ""
+"Whether DING should show a popup if it is running on X11Wayland, or the user "
+"decided to not show it anymore."
+msgstr ""
+"Azt adja meg, hogy a DING megjelenítsen-e előugró ablakot, ha X11Wayland "
+"alatt fut, vagy ha a felhasználó úgy döntött, hogy többé nem kéri."

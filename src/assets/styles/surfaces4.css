@@ -1,0 +1,147 @@
+/* Use one outline for light and dark native GTK windows. */
+:root { --window-radius:8px; }
+window.csd:not(.maximized):not(.fullscreen):not(.tiled) { border-radius:8px; }
+/* Light desktop surfaces. Leave apps with an explicit dark preference alone. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --accent-bg-color:#0067c0;
+    --accent-color:#005fb8;
+    --accent-fg-color:#fff;
+    --window-bg-color:#f5f6f8;
+    --window-fg-color:#1a1b1e;
+    --headerbar-bg-color:#f4f6f9;
+    --headerbar-fg-color:#17191b;
+    --headerbar-backdrop-color:#f3f4f6;
+    --sidebar-bg-color:#fafbfd;
+    --sidebar-fg-color:#17191b;
+    --button-radius:5px;
+    --card-radius:7px;
+    --dialog-radius:9px;
+    --popover-radius:8px;
+  }
+  headerbar button.flat:not(.circular):not(.titlebutton) {border-radius:5px;}
+  .navigation-sidebar > row {border-radius:5px; padding-top:5px; padding-bottom:5px;}
+  .navigation-sidebar > row {
+    background-image:url("lights/accent-symbolic.svg");
+    background-repeat:no-repeat; background-size:3px 0px;
+    background-position:0% center;
+  }
+  .navigation-sidebar > row:selected {
+    background-color:#00000009; color:#191c20;
+    background-size:3px 16px;
+  }
+  notebook > header.top > tabs > tab, tabbar tab, viewswitcher > button {
+    background-image:url("lights/underline-symbolic.svg");
+    background-repeat:no-repeat; background-size:0px 3px;
+    background-position:center bottom;
+  }
+  notebook > header.top > tabs > tab:checked {box-shadow:none;}
+  notebook > header.top > tabs > tab:checked, tabbar tab:selected, viewswitcher > button:checked {background-size:18px 3px;}
+  popover > contents { border-radius:8px;box-shadow:0 3px 11px 0 rgba(20,29,46,0.13); }
+  entry:not(.search) {border-radius:5px;}
+  headerbar windowcontrols button {border-radius:5px;}
+}
+
+/* Keep hit boxes steady and animate only selection, page content and glyphs. */
+@keyframes win-section-in {
+  0% {opacity:0.30;transform:translateY(14px);}
+  100% {opacity:1;transform:translateY(0px);}
+}
+@media (prefers-reduced-motion: no-preference) {
+  headerbar button.flat, actionbar button, popover modelbutton {
+    transition:background-color 135ms cubic-bezier(.16,.84,.22,1), box-shadow 165ms cubic-bezier(.16,.84,.22,1), color 115ms ease-out;
+  }
+  .navigation-sidebar > row {
+    transition:background-color 160ms cubic-bezier(.16,.84,.22,1), background-size 195ms cubic-bezier(.16,.84,.22,1), color 120ms ease-out;
+  }
+  .navigation-sidebar > row image, headerbar button.flat image, actionbar button image {
+    transition:transform 160ms cubic-bezier(.17,.84,.24,1);
+  }
+  .navigation-sidebar > row:active image, headerbar button.flat:active image, actionbar button:active image {
+    transform:scale(.90);
+    transition-duration:75ms;
+  }
+  navigation-split-view navigation-view > navigation-view-page > toolbarview > :first-child:not(revealer),
+  navigation-split-view navigation-view > navigation-view-page > widget > toolbarview > :first-child:not(revealer) {
+    animation:win-section-in 235ms cubic-bezier(.12,.70,.18,1);
+  }
+}
+
+/* A zero-height mark waits on the edge facing the active row. The old
+   mark moves toward the new row, whose leading edge grows first. No
+   widget translation, new input surface, or change to row geometry. */
+@keyframes win-indicator-in {
+  0%, 11% {background-size: 3px 0;}
+  21% {background-size: 3px 5px;}
+  26% {background-size: 3px 14px;}
+  30% {background-size: 3px 26px;}
+  33.33% {background-size: 3px 32px;}
+  39% {background-size: 3px 25px;}
+  45% {background-size: 3px 20px;}
+  57% {background-size: 3px 18px;}
+  72% {background-size: 3px 17px;}
+  100% {background-size: 3px 16px;}
+}
+@media (prefers-color-scheme: light) and (prefers-reduced-motion: no-preference) {
+  .navigation-sidebar > row {
+    background-position: 0% 100%;
+    transition: background-color 160ms cubic-bezier(.16,.84,.22,1), color 120ms ease-out,
+                background-size 225ms cubic-bezier(.20,.7,.22,1) 155ms,
+                background-position 150ms cubic-bezier(.52,.08,.57,.98);
+  }
+  .navigation-sidebar > row:selected ~ row:not(:selected) {
+    background-position: 0% 0%;
+  }
+  .navigation-sidebar > row:selected {
+    background-position: 0% 50%;
+    animation: win-indicator-in 600ms linear;
+    transition: background-color 160ms cubic-bezier(.16,.84,.22,1), color 120ms ease-out,
+                background-position 315ms cubic-bezier(.1,.9,.2,1) 187ms;
+  }
+}
+
+/* A static selection line. Never replay a page transition on focus. */
+notebook > header.top > tabs > tab, tabbar tab, viewswitcher > button {
+  transition:none;
+}
+/* Adwaita also transitions background-size through its own shorthand. */
+@media (prefers-color-scheme: light) and (prefers-reduced-motion: reduce) {
+  .navigation-sidebar > row, notebook > header.top > tabs > tab,
+  tabbar tab, viewswitcher > button {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Align the indicator with the leading edge of each navigation item.
+   Leave compact search results, places trees and their revealers alone. */
+@media (prefers-color-scheme: light) and (prefers-contrast: no-preference) {
+  navigation-split-view list.navigation-sidebar:not(.compact) > row {
+    min-height:36px; padding:0 8px; margin:2px 4px; border-radius:4px;
+  }
+  navigation-split-view list.navigation-sidebar:not(.compact) > row > grid {
+    margin-top:-4px; margin-bottom:-4px;
+  }
+  navigation-split-view list.navigation-sidebar:not(.compact) > separator {margin:3px 8px 4px;}
+  .navigation-sidebar > row.activatable:hover { background-color:#00000009; }
+  .navigation-sidebar > row.activatable:selected:hover {background-color:#00000006;}
+  .navigation-sidebar > row.activatable:active {background-color:#00000006;}
+  .navigation-sidebar > row.activatable:selected:active {background-color:#00000009;}
+  .navigation-sidebar:dir(rtl) > row {background-position:100% center;}
+}
+@media (prefers-color-scheme: light) and (prefers-contrast: no-preference) and (prefers-reduced-motion: no-preference) {
+  .navigation-sidebar:dir(rtl) > row {background-position:100% 100%;}
+  .navigation-sidebar:dir(rtl) > row:selected ~ row:not(:selected) {background-position:100% 0%;}
+  .navigation-sidebar:dir(rtl) > row:selected {background-position:100% 50%;}
+}
+
+/* Some CJK headings have ink one pixel above the text box. Repaint that
+   edge on page changes, without shifting the label or the next row. */
+@media (prefers-color-scheme: light) and (prefers-contrast: no-preference) {
+  navigation-split-view navigation-view preferencespage preferencesgroup > box > box.header {
+    background-color:var(--window-bg-color);
+  }
+  navigation-split-view navigation-view preferencespage preferencesgroup > box > box.header:not(.single-line) {
+    padding-top:2px; margin-top:-2px;
+  }
+}

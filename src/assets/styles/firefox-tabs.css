@@ -1,0 +1,126 @@
+
+/* TabView. Limit the paint to the standard horizontal browser frame.
+   Native vertical tabs, private windows, custom themes and high contrast
+   keep their own colors, density and button placement. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root:not([privatebrowsingmode], [customizing], [uidensity], [lwtheme])
+         :is(#TabsToolbar, #nav-bar) {
+      --tv-strip: light-dark(#f3f3f3, #202020);
+      --tv-surface: light-dark(#f9f9f9, #2b2b2b);
+      --tv-edge: light-dark(#e4e4e4, #151515);
+      --tv-hover: light-dark(#eaeaea, #333);
+      --tv-ease: cubic-bezier(.1,.9,.2,1);
+    }
+    :root:not([privatebrowsingmode], [customizing], [uidensity], [lwtheme]):has(#TabsToolbar #tabbrowser-tabs[orient="horizontal"]) {
+      --tab-min-height: 32px !important;
+      --tabstrip-min-height: 40px !important;
+      #nav-bar {
+        background-color: var(--tv-surface) !important;
+        box-shadow: none !important;
+      }
+      #TabsToolbar {
+        background: linear-gradient(to top, var(--tv-edge) 1px, transparent 1px) var(--tv-strip) !important;
+        .titlebar-buttonbox { align-items: flex-start !important; }
+        .titlebar-button { height: 32px !important; min-height: 32px !important; }
+        .titlebar-spacer[type="pre-tabs"] { width: 8px !important; }
+      }
+      #tabbrowser-tabs {
+        --tab-min-width: 100px !important;
+        --tab-max-width: 240px !important;
+        --tab-margin-block: 4px !important;
+        --tab-padding-inline: 9px !important;
+        @media (prefers-reduced-motion: no-preference) {
+          --tab-width-transition: min-width 167ms var(--tv-ease), max-width 167ms var(--tv-ease) !important;
+        }
+        .tabbrowser-tab:not(tab-split-view-wrapper *, tab-group *) {
+          &:not([muted], [soundplaying], [activemedia-blocked]) { --tab-icon-margin-inline-end: 9px; }
+          &[fadein]:not([pinned]) {
+            min-width: calc(max(100px,var(--tab-min-width-pref,100px)) + var(--tab-min-width-extra-icons) + var(--tab-min-width-uidensity)) !important;
+          }
+          padding-inline: 0 !important;
+          overflow-clip-margin: 4px !important;
+          > .tab-stack > .tab-content {
+            padding-block-start: 8px !important;
+            &:not([pinned]) { padding-inline: 9px 5px !important; }
+            .tab-close-button {
+              width: 32px !important; height: 24px !important;
+              margin-inline-end: 0 !important; padding: 6px 10px !important;
+              border-radius: 4px !important;
+            }
+          }
+          > .tab-stack > .tab-background {
+            margin-block: 8px 0 !important;
+            border-radius: 8px 8px 0 0 !important;
+            animation: none !important;
+          }
+        }
+        /* When Firefox removes the inactive close buttons, give the
+           squeezed titles some breathing room without moving the active X. */
+        &[closebuttons="activetab"] .tabbrowser-tab:not([pinned], tab-group *, tab-split-view-wrapper *) {
+          --tab-icon-margin-inline-end: 4px !important;
+          .tab-close-button {
+            width: 24px !important; padding-inline: 6px !important;
+          }
+        }
+        /* Firefox draws grouping, multiple selection and the drop target.
+           Keep those layers, focus outlines and container identity lines. */
+        &:not([movingtab], [movingtab-group]) .tabbrowser-tab:not(tab-split-view-wrapper *, tab-group *, [multiselected], .tablist-keyboard-focus) {
+          > .tab-stack > .tab-content {
+            color: light-dark(#595959, #d0d0d0) !important;
+            transition: none !important;
+            &::after {
+              content: ""; pointer-events: none; position: absolute;
+              inset-inline-end: 0; top: calc(50% - 4px); width: 1px; height: 16px;
+              background: var(--tv-edge);
+              transition: none !important;
+            }
+          }
+          &:is([selected], :hover, :has(+ .tabbrowser-tab:is([selected], :hover))) > .tab-stack > .tab-content::after {
+            opacity: 0;
+          }
+          &:is([selected], :hover) > .tab-stack > .tab-content {
+            color: light-dark(#1a1a1a, #fff) !important;
+          }
+          > .tab-stack > .tab-background {
+            position: relative !important;
+            border: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            outline-color: transparent !important;
+            &::before, &::after {
+              content: ""; pointer-events: none;
+              position: absolute; inset: 0; opacity: 0;
+              transform-origin: center bottom;
+              transform: scaleY(.83);
+              transition: none !important;
+            }
+            &::before {
+              border-radius: 8px 8px 0 0;
+              border: 1px solid var(--tv-edge);
+              border-bottom: 0;
+              background: var(--tv-surface);
+            }
+            &::after {
+              inset: auto -3px 0; height: 4px;
+              background:
+                radial-gradient(circle at left top,transparent 2.6px,var(--tv-edge) 3.1px 3.6px,var(--tv-surface) 4.1px) left /4px 4px no-repeat,
+                radial-gradient(circle at right top,transparent 2.6px,var(--tv-edge) 3.1px 3.6px,var(--tv-surface) 4.1px) right /4px 4px no-repeat;
+            }
+          }
+          &:hover:not([selected]) > .tab-stack > .tab-background {
+            background-color: var(--tv-hover) !important;
+          }
+          &[selected] > .tab-stack > .tab-background {
+            &::before, &::after {
+              opacity: 1;
+              transform: none;
+              transition: none !important;
+            }
+          }
+        }
+        #tabs-newtab-button { padding-block-start: 8px !important; }
+      }
+    }
+  }
+}

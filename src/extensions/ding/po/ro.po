@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: desktop-icons master\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2019-03-12 09:51+0100\n"
+"Last-Translator: Olteanu Laurențiu <laur.olteanu@outlook.com>\n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 2.2.1\n"
+
+msgid "Action to do when launching a program from the desktop"
+msgstr "Acțiuni de făcut la deschiderea unui program de pe desktop"
+
+msgid "Add new drives to the opposite side of the screen"
+msgstr "Adaugă unitățile noi în colțul opus al ecranului"
+
+msgid "Allow Launching"
+msgstr "Permite lansarea"
+
+msgid "Always"
+msgstr "Întotdeauna"
+
+msgid "Always keep Icons Arranged by the last arranged order"
+msgstr "Ține întotdeauna Pictogramele aranjate după ultima ordine de sortare"
+
+msgid "Arrange By..."
+msgstr "Aranjează după..."
+
+msgid "Arrange Icons"
+msgstr "Aranjează pictogramele"
+
+msgid "Arrange Order"
+msgstr "Ordinea de aranjare"
+
+msgid "Ask what to do"
+msgstr "Întreabă ce e de făcut"
+
+msgid "Bottom-left corner"
+msgstr "Colțul stânga-jos"
+
+msgid "Bottom-right corner"
+msgstr "Colțul dreapta-jos"
+
+msgid "Can not email a Directory"
+msgstr "Nu se poate trimite un dosar prin email"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Change Background…"
+msgstr "Schimbă fundalul..."
+
+msgid "Clear Current Selection before New Search"
+msgstr "Șterge selecția curentă înainte de o Căutare Nouă"
+
+msgid "Click type for open files"
+msgstr "Tipul de click pentru deschidere fișiere"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "Command not found"
+msgstr "Comanda nu a fost găsită"
+
+msgid "Common Properties"
+msgstr "Proprietăți generale"
+
+msgid "Compress {0} file"
+msgid_plural "Compress {0} files"
+msgstr[0] "Comprimă {0} fișier"
+msgstr[1] "Comprimă {0} fișiere"
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "Cut"
+msgstr "Taie"
+
+msgid "Delete permanently"
+msgstr "Șterge definitiv"
+
+msgid "Desktop Icons Settings"
+msgstr "Setări Pictograme Desktop"
+
+msgid "Display Settings"
+msgstr "Setări afișaj"
+
+msgid "Display the content of the file"
+msgstr "Afișează conținutul fișierului"
+
+msgid "Don't Allow Launching"
+msgstr "Nu permite lansarea"
+
+msgid "Double click"
+msgstr "Dublu click"
+
+msgid "Eject"
+msgstr "Scoate"
+
+msgid "Empty Trash"
+msgstr "Golește coșul de gunoi"
+
+msgid "Extract Here"
+msgstr "Extrage aici"
+
+msgid "Extract To..."
+msgstr "Extrage în..."
+
+msgid "Find Files on Desktop"
+msgstr "Caută fișiere pe Desktop"
+
+msgid "Highlight the drop place during Drag'n'Drop"
+msgstr ""
+"Evidențiază punctul de plasare în timpul operațiunii de trage si plasează"
+
+msgid "Home"
+msgstr "Acasă"
+
+msgid "Icon size"
+msgstr "Dimensiune pictograme"
+
+msgid "Icons Arranged by this property"
+msgstr "Pictograme aranjate după această proprietate"
+
+msgid "Keep Arranged..."
+msgstr "Aranjează automat..."
+
+msgid "Keep Icons Arranged"
+msgstr "Ține Pictogramele aranjate"
+
+msgid "Large"
+msgstr "Mari"
+
+msgid "Launch the file"
+msgstr "Lansează fișierul"
+
+msgid "Launch using Dedicated Graphics Card"
+msgstr "Lanseaza folosind Placă Video Dedicată"
+
+msgid "Local files only"
+msgstr "Doar fișierele locale"
+
+msgid "Move to Trash"
+msgstr "Mută la coșul de gunoi"
+
+msgid "Nautilus File Manager not found"
+msgstr "Managerul de fișiere Nautilus nu a fost"
+
+msgid "Never"
+msgstr "Niciodată"
+
+msgid "New Document"
+msgstr "Document nou"
+
+msgid "New Folder"
+msgstr "Director nou"
+
+msgid "New Folder with {0} item"
+msgid_plural "New Folder with {0} items"
+msgstr[0] "Dosar nou cu {0} element"
+msgstr[1] "Dosar nou cu {0} elemente"
+
+msgid "New icons alignment"
+msgstr "Aliniere pictograme noi"
+
+msgid "New icons start corner"
+msgstr "Colțul de început pentru pictograme noi"
+
+msgid "OK"
+msgstr "Ok"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Open All With Other Application..."
+msgstr "Deschide tot cu altă aplicație..."
+
+msgid "Open All..."
+msgstr "Deschide tot..."
+
+msgid "Open With Other Application"
+msgstr "Deschide cu altă aplicație"
+
+msgid "Open in Terminal"
+msgstr "Deschide în terminal"
+
+msgid "Paste"
+msgstr "Lipește"
+
+msgid "Properties"
+msgstr "Proprietăți"
+
+msgid "Redo"
+msgstr "Refă"
+
+msgid "Rename"
+msgstr "Redenumește"
+
+msgid "Rename…"
+msgstr "Redenumește…"
+
+msgid "Select"
+msgstr "Selectează"
+
+msgid "Select All"
+msgstr "Selectează tot"
+
+msgid "Select Extract Destination"
+msgstr "Selectează destinația pentru extragere"
+
+msgid "Selection includes a Directory, compress the directory to a file first."
+msgstr "Selecția include un dosar, mai întâi arhiveză-l într-un fișier"
+
+msgid "Send to..."
+msgstr "Trimite la..."
+
+msgid "Set the corner from where the icons will start to be placed."
+msgstr "Setează colțul de unde pictogramele noi vor începe să fie poziționate"
+
+msgid "Set the size for the desktop icons."
+msgstr "Seteză dimensiunea pictogramelor de pe desktop."
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Settings shared with Nautilus"
+msgstr "Setări comune cu Nautilus"
+
+msgid "Show All in Files"
+msgstr "Arată toate fișierele"
+
+msgid "Show Desktop in Files"
+msgstr "Arată Desktop în Fișiere"
+
+msgid "Show a context menu item to delete permanently"
+msgstr "Arată un meniu de context pentru ștergere definitivă"
+
+msgid "Show external drives in the desktop"
+msgstr "Arată unitățile externe pe desktop"
+
+msgid "Show hidden files"
+msgstr "Arată fișierele ascunse"
+
+msgid "Show image thumbnails"
+msgstr "Arată miniaturi imagini"
+
+msgid "Show in Files"
+msgstr "Arată în fișiere"
+
+msgid "Show mounted network volumes in the desktop."
+msgstr "Arata unitățile de rețea montate pe desktop."
+
+msgid "Show network drives in the desktop"
+msgstr "Arată unitățile de rețea pe desktop"
+
+msgid "Show personal folder"
+msgstr "Arată directorul personal"
+
+msgid "Show the disk drives connected to the computer."
+msgstr "Arată unitățile de disc conecate la calculator"
+
+msgid "Show the personal folder in the desktop"
+msgstr "Afișează dosarul personal pe desktop"
+
+msgid "Show the personal folder in the desktop."
+msgstr "Arată directorul personal pe desktop."
+
+msgid "Show the trash icon in the desktop"
+msgstr "Arată coșul de gunoi pe desktop"
+
+msgid "Show the trash icon in the desktop."
+msgstr "Arată coșul de gunoi pe desktop."
+
+msgid "Show trash icon"
+msgstr "Arată coșul de gunoi"
+
+msgid "Shows a rectangle in the destination place during DnD"
+msgstr "Arată un triunghi în punctul de destinație în timpul Trage și Plasează"
+
+msgid "Single click"
+msgstr "Click unic"
+
+msgid "Size for the desktop icons"
+msgstr "Dimensiune pictograme desktop"
+
+msgid "Small"
+msgstr "Mici"
+
+msgid "Sort Home/Drives/Trash..."
+msgstr "Sortează Acasă/Unități/Coș de gunoi..."
+
+msgid "Sort Special Folders - Home/Trash Drives."
+msgstr "Sortare specială - Acasă/Coș de gunoi/ Unități."
+
+msgid "Sort by Modified Time"
+msgstr "Sortează dupa data modificării"
+
+msgid "Sort by Name"
+msgstr "Sortează după nume"
+
+msgid "Sort by Name Descending"
+msgstr "Sortează după nume Descendent"
+
+msgid "Sort by Size"
+msgstr "Sortează după dimensiune"
+
+msgid "Sort by Type"
+msgstr "Sortează după tip"
+
+msgid "Standard"
+msgstr "Normale"
+
+msgid "The Nautilus File Manager is mandatory to work with Desktop Icons NG."
+msgstr ""
+"Managerul de fișiere Nautilus este obligatoriu pentru a utiliza Desktop "
+"Icons NG."
+
+msgid "Tiny"
+msgstr "Minuscule"
+
+msgid "Top-left corner"
+msgstr "Colțul stânga-sus"
+
+msgid "Top-right corner"
+msgstr "Colțul dreapta-sus"
+
+msgid "Undo"
+msgstr "Anulează"
+
+msgid "Unmount"
+msgstr "Demontează"
+
+msgid ""
+"When adding drives and volumes to the desktop, add them to the opposite side "
+"of the screen."
+msgstr ""
+"Când se adaugă unități și volume pe desktop, adaugă-le începând din partea "
+"opusă a ecranului."
+
+msgid ""
+"When arranging Icons on desktop, to sort and change the position of the "
+"Home, Trash and mounted Network or External Drives"
+msgstr ""
+"Când se poziționează Pictogramele pe desktop, pentru a sorta și a schimba "
+"poziția Acasă, coș de gunoi și unități externe sau de rețea montate"
+
+msgid ""
+"When doing a Drag'n'Drop operation, marks the place in the grid where the "
+"icon will be put with a semitransparent rectangle."
+msgstr ""
+"În timpul operațiunii de Trage și Plaseză, marchează locul în grila unde "
+"pictograma va fi pusă cu un triungi semitransparent."
