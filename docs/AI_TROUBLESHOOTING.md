@@ -15,17 +15,17 @@ printf '会话 %s\n' "$XDG_SESSION_TYPE"
 rustc --version
 cargo --version
 pkg-config --modversion gtk4
-./install.sh --check
+./install.sh --check --with-gtk --with-desktop --with-fcitx
 gnome-extensions list --enabled
 gnome-extensions info taskbar-start@local
 gsettings get org.gnome.shell disable-user-extensions
 ```
 
-安装了额外组件时给 `--check` 补上对应的 `--with-gtk`、`--with-desktop` 或 `--with-fcitx`。构建检查通过只说明基础依赖和资源可读。`ACTIVE` 也仅表示 Shell 已启用扩展，仍要确认辅助进程和实际交互。
+上例按 [AI 全选安装](INSTALL.md#ai-全选安装流程)检查。手动安装部分组件时，按原安装范围调整参数。独立实验需逐项核对部署记录和对应的上游版本，脚本的 `--check` 不覆盖这些项目。`ACTIVE` 仅表示 Shell 已启用扩展，仍要确认辅助进程和实际交互。
 
 ## 发行版与系统包
 
-- 核对 `./install.sh --print-deps` 输出的包管理器和完整包名。再用 `--check` 确认实际缺项。识别顺序、类型库与包名映射在 [dependencies.py](../scripts/dependencies.py)。对照[安装教程](INSTALL.md)区分实测环境和理论兼容环境。
+- 核对 `./install.sh --print-deps --with-gtk --with-desktop --with-fcitx` 输出的包管理器和完整包名。再用相同选项执行 `--check` 确认实际缺项。识别顺序、类型库与包名映射在 [dependencies.py](../scripts/dependencies.py)。对照[安装教程](INSTALL.md)区分实测环境和理论兼容环境。
 - Shell 版本不符时停止。缺包时检查当前发行版软件源和开发包拆分方式。先查 `pkg-config --modversion gtk4`、`command -v rustc` 和报错中提到的类型库。包管理器退出或复查失败后不会继续编译。
 - 普通安装和 `--deps-only` 可能调用 `sudo`，不用于只读诊断。`--skip-deps` 禁止包管理器操作，Cargo 仍可联网。`--offline` 还要求 Cargo 缓存完备。升级会沿用旧清单内的组件。
 - 系统包安装和用户目录部署是分开的。用户文件回退与卸载均不会移除系统包。保留 `win11Theme/install.json` 旧路径以便识别既有安装。
