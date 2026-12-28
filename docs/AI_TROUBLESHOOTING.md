@@ -64,7 +64,8 @@ journalctl -b _COMM=gnome-shell --since '10 minutes ago' --no-pager |
 | 截图工具无响应或无法录屏 | 先按 Esc 退出已有选区。核对 [snip.js](../src/extensions/taskbar/capture/snip.js) 与 [snip.rs](../src/native/winbar/src/snip.rs) 版本，检查原生 GNOME 录屏服务、PipeWire 和系统保存策略。 |
 | 桌面图标不显示 | 核对 `ding@gwinome.local` 的状态，检查 `app/ding.js` 和 `app/winbar-desktop` 的执行权限，并核实桌面目录存在。 |
 | 开始和截图按钮不响应 | 在隔离会话运行 `bash tests/snip.sh`。分别实按 Ctrl+Alt+A 和 Super+Shift+S，检查 winbar-snip 的自定义值是否覆盖默认值。核对 St.ButtonMask 数值、弹窗抓取及 org.gtk.Actions 的 capture。50 使用 ONE/TWO/THREE，51 使用 PRIMARY/MIDDLE/SECONDARY。 |
-| 控制中心子页报错或毛玻璃缺失 | 50 的 PopupMenuBase 没有 51 的 open 方法。检查 quickPages.js、减少动效和资源缩放信号的版本分支。检查高对比度、backdrop-source、winbar-acrylic 类、背景层裁剪及 Shell 警告。50 的场景模糊使用弹层范围内的 BACKGROUND 效果。用隔离会话中的黑白交界检查渐变，任务栏单独检查壁纸。 |
+| 控制中心子页报错或毛玻璃缺失 | 50 的 PopupMenuBase 没有 51 的 open 方法。检查 quickPages.js、减少动效和资源缩放信号的版本分支。检查高对比度、backdrop-source、winbar-acrylic 类、背景层裁剪及 Shell 警告。用隔离会话中的黑白交界检查渐变，任务栏单独检查壁纸。 |
+| 移开鼠标后仍有高亮或矩形残影 | 核对 material.js 使用 ACTOR 模糊独立背景层。50 应按堆叠顺序克隆窗口组的子节点。直接读正在局部重绘的画面可能把前景反馈到模糊层。用 `bash tests/snip.sh` 检查背景变化和前景隔离。缓存旧模块时可暂时切到 `desktop`，更新后重新登录并恢复原设置。 |
 | Wi-Fi 子页只有一项却铺满 | 50 从设备的 _networkItems 映射取网络，51 使用 _networks 数组。检查单网卡时子页实际使用 wr-card，只有一项时保留下方空白。保留多网卡、热点和读屏模式的原生菜单。 |
 | 窗口圆角消失 | 检查非最大化窗口与日志。若 50 报 ShaderEffect.new_with_snippet 不存在，核对 windowCorners.js 是否包含 Shell.GLSLEffect 分支，更新后重新登录。 |
 | Qt 窗口仍使用原生标题栏 | 确认进程使用 Wayland、桌面会话加载了环境配置，按[Qt 标题栏适配](../src/experiments/qt/README.md)核验对应主版本的插件。 |

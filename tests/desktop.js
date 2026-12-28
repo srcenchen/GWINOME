@@ -9,7 +9,7 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 async function sample(x, y) {
-    // BACKGROUND needs the scene around the strip. Crop only after painting.
+    // Render the complete scene around the strip before cropping.
     const rect = new Mtk.Rectangle({x: 0, y: 0, width: global.stage.width, height: global.stage.height});
     const texture = global.stage.paint_to_content(rect, 1, null, Clutter.PaintFlag.NO_CURSORS).get_texture();
     const out = Gio.MemoryOutputStream.new_resizable();
@@ -25,13 +25,14 @@ export async function checkPanels(app, monitor, wait) {
     const bg = new St.Widget({style: 'background-color: black;', width: monitor.width, height: monitor.height});
     Main.layoutManager._backgroundGroup.add_child(bg);
     const menu = app.bridge.status.quickSettings.menu;
-    async function checkBlur(actor, name, dx, dy) {
+    async function checkBlur(actor, name, dx, dy, desktop = false) {
         await wait(350);
         const [x, y] = actor.get_transformed_position().map(Math.round);
         // Put a sharp black/white boundary under a blank area of the surface.
         const band = new St.Widget({style: 'background-color: white;', x: x + dx + 48,
             width: 180, height: monitor.height});
-        bg.add_child(band);
+        // A window above the wallpaper must be visible in the two flyouts.
+        (desktop ? bg : global.window_group).add_child(band);
         await wait(250);
         const row = await sample(x + dx, y + dy);
         band.destroy();
@@ -39,12 +40,39 @@ export async function checkPanels(app, monitor, wait) {
         const transition = row.filter(v => v > low + 2 && v < high - 2);
         if (high - low < 10 || transition.length < 4)
             throw new Error(name + ' has no visible blur: ' + row.join(' '));
+        if (desktop) return;
+
+        const plane = app.materials.plates.get(actor)?.plane;
+        const effect = plane?.get_first_child()?.get_effect('winbar-acrylic');
+        if (effect?.mode !== Shell.BlurMode.ACTOR)
+            throw new Error(name + ' must blur an independent scene');
+        await wait(180);
+        const clean = await sample(x + dx, y + dy);
+        if (clean.some(v => Math.abs(v - low) > 3))
+            throw new Error(name + ' retained a removed window');
+
+        // A Shell highlight, even immediately below the blur, must never
+        // enter the scene. This catches framebuffer feedback on partial paints.
+        const highlight = new St.Widget({style: 'background-color: white;',
+            x: x + dx - 30, y: y + dy - 30, width: 160, height: 65});
+        Main.uiGroup.insert_child_below(highlight, plane);
+        try {
+            for (const visible of [true, false]) {
+                highlight.visible = visible;
+                await wait(160);
+                const pixels = await sample(x + dx, y + dy);
+                if (pixels.some((v, i) => Math.abs(v - clean[i]) > 2))
+                    throw new Error(name + ' sampled Shell UI into the backdrop');
+            }
+        } finally {
+            highlight.destroy();
+        }
     }
     try {
         await checkBlur(app._card, 'Start', 67, 12);
         app.close(true);
         await wait(300);
-        await checkBlur(app.bridge.monitors.get(monitor.index).bar, 'Taskbar', 102, 22);
+        await checkBlur(app.bridge.monitors.get(monitor.index).bar, 'Taskbar', 102, 22, true);
         menu.open();
         await checkBlur(menu.box, 'Quick settings', 55, 13);
     } finally {

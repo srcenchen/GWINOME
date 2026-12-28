@@ -1,7 +1,8 @@
-// The backdrop sits below the foreground. Sample a reduced clone, or
-// on Shell 50 use a bounded background effect for the popup's scene.
+// Keep the scene separate from the foreground, even during partial redraws.
+// Never feed a partially repainted stage back into the blur.
 // No CPU pixels, screenshots, redraw timers or changes to input regions.
 import Clutter from 'gi://Clutter';
+import GObject from 'gi://GObject';
 import Gio from 'gi://Gio';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
@@ -71,14 +72,7 @@ class Plate {
         const width=global.stage.width,height=global.stage.height;
         if(!width||!height)return;
         try{
-            // On Mutter 50, cloning the window group can yield a transparent
-            // texture. Sample the scene directly within a mapped popup only.
-            this.direct=!desktop&&Config.PACKAGE_VERSION.startsWith('50.');
-            if(this.direct){
-                this.plane=new St.Widget({name:'winbar-background',reactive:false,opacity:0});
-                this.plane.add_effect_with_name(tag,new Shell.BlurEffect({
-                    mode:Shell.BlurMode.BACKGROUND,radius:30*owner.context.scale_factor,brightness:1}));
-            }else this.cloneSource(source,width,height);
+            this.cloneSource(source,width,height);
             const plane=this.plane;
             group().insert_child_below(plane,anchor);
             const place=()=>this.place(bar);
@@ -107,13 +101,53 @@ class Plate {
         const divisor=Math.max(1,Math.ceil(Math.max(width/1600,height/900)));
         const w=Math.ceil(width/divisor),h=Math.ceil(height/divisor);
         const lens=new St.Widget({width:w,height:h,scale_x:width/w,scale_y:height/h,reactive:false});
-        // Clone draws the source in its native coordinate system.
-        // A smaller allocation alone crops from the upper left.
-        const image=new Clutter.Clone({source,width,height,reactive:false,scale_x:w/width,scale_y:h/height});
-        lens.add_child(image);
+        // A smaller clone allocation alone crops from the upper left.
+        // Preserve the stage coordinates before scaling down the whole scene.
+        const scale_x=w/width,scale_y=h/height;
+        if(source===global.window_group&&Config.PACKAGE_VERSION.startsWith('50.')){
+            const scene=new Clutter.Actor({layout_manager:new Clutter.FixedLayout(),
+                width,height,reactive:false,scale_x,scale_y});
+            lens.add_child(scene);
+            this.cloneWindows(source,scene);
+        }else{
+            lens.add_child(new Clutter.Clone({source,width,height,reactive:false,scale_x,scale_y}));
+        }
         plane.add_child(lens);
         lens.add_effect_with_name(tag,new Shell.BlurEffect({
             mode:Shell.BlurMode.ACTOR,radius:Math.max(1,Math.round(30*this.owner.context.scale_factor/divisor)),brightness:1}));
+    }
+    cloneWindows(source,scene){
+        // Mutter 50 can cull a clone of the entire window group. Mirror only
+        // its children, below the Shell UI, so hover highlights cannot be
+        // sampled into the next redraw. The taskbar still clones wallpaper.
+        const copies=new Map();
+        const sync=()=>{
+            const actors=source.get_children();
+            const live=new Set(actors);
+            for(const [actor,image] of copies){
+                if(live.has(actor))continue;
+                copies.delete(actor);
+                image.destroy();
+            }
+            for(const [index,actor] of actors.entries()){
+                let image=copies.get(actor);
+                if(!image){
+                    image=new Clutter.Clone({source:actor,reactive:false});
+                    image.add_constraint(new Clutter.BindConstraint({
+                        source:actor,coordinate:Clutter.BindCoordinate.ALL}));
+                    actor.bind_property('visible',image,'visible',GObject.BindingFlags.SYNC_CREATE);
+                    copies.set(actor,image);
+                    scene.insert_child_at_index(image,index);
+                }else if(scene.get_child_at_index(index)!==image){
+                    scene.set_child_at_index(image,index);
+                }
+            }
+        };
+        // Geometry and content are tracked by Clutter. Reconcile membership
+        // and order only while the popup is mapped, never on every paint.
+        for(const signal of ['child-added','child-removed'])listen(source,signal,sync,this.geometry);
+        listen(global.display,'restacked',sync,this.geometry);
+        sync();
     }
     place(bar,retry=true){
         const plane=this.plane,a=this.actor;
@@ -158,10 +192,7 @@ class Plate {
             }
         }
         if(right<=left||bottom<=top||!opacity){plane.opacity=0;return;}
-        if(this.direct){
-            plane.set_position(left,top);
-            plane.set_size(right-left,bottom-top);
-        }else plane.set_clip(left,top,right-left,bottom-top);
+        plane.set_clip(left,top,right-left,bottom-top);
         plane.opacity=opacity;
     }
 }
