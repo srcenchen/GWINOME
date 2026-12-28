@@ -15,9 +15,14 @@ const wait = ms => new Promise(resolve => GLib.timeout_add(0, ms, () => {
 }));
 
 async function test() {
-    const app = Main.extensionManager.lookup('taskbar-start@local').stateObj;
-    for (let i = 0; i < 100 && (!app.snips?.plans.length || Main.layoutManager._startingUp); i++)
+    // Shell 50 can start the probe before finishing the taskbar's imports.
+    let app;
+    for (let i = 0; i < 100; i++) {
+        app = Main.extensionManager.lookup('taskbar-start@local')?.stateObj;
+        if (app?.snips?.plans.length && !Main.layoutManager._startingUp) break;
         await wait(100);
+    }
+    check(app?.snips?.plans.length, 'Taskbar did not become ready');
 
     // A valid St.Button can still ignore every click when its mask is zero.
     const seat = global.stage.context.get_backend().get_default_seat();
@@ -39,8 +44,25 @@ async function test() {
     }
     for (let i = 0; i < 40 && !app._session; i++) await wait(50);
     check(app._session && app._modal, 'Click failed to open Start');
-    app.close(true);
+    if (GLib.getenv('GWINOME_PINYIN_TEST') === '1') {
+        app.close(true);
+    } else {
+        const {checkPanels} = await import('./desktop.js');
+        await checkPanels(app, m, wait);
+    }
     await wait(250);
+    const keyboard = seat.create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
+    const chord = [Clutter.KEY_Control_L, Clutter.KEY_Alt_L, Clutter.KEY_a];
+    for (const state of [Clutter.KeyState.PRESSED, Clutter.KeyState.RELEASED]) {
+        for (const key of state === Clutter.KeyState.PRESSED ? chord : [...chord].reverse()) {
+            keyboard.notify_keyval(GLib.get_monotonic_time(), key, state);
+            await wait(55);
+        }
+    }
+    for (let i = 0; i < 80 && !app.snips.session; i++) await wait(40);
+    check(app.snips.session, 'Ctrl+Alt+A failed to open Capture');
+    app.snips.session.close(true);
+    await wait(400);
     app.snips.actions.activate_action('capture', null);
     for (let i = 0; i < 80 && !app.snips.session; i++) await wait(40);
     const s = app.snips.session;
@@ -50,7 +72,6 @@ async function test() {
         check(glyph.content.get_texture().get_width() >= 2 * glyph.width, 'Low-resolution toolbar icon');
     }
 
-    const keyboard = seat.create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
     const type = async key => {
         for (const state of [Clutter.KeyState.PRESSED, Clutter.KeyState.RELEASED])
             keyboard.notify_keyval(GLib.get_monotonic_time(), key, state);

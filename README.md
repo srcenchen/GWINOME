@@ -68,7 +68,7 @@ gnome-extensions info taskbar-start@local
 | 悬停在已打开的应用上 | 查看窗口缩略图，选择同一应用的不同窗口 |
 | 按 Super + Z | 为当前窗口选择贴靠布局 |
 | 点击右下角的网络或音量图标 | 展开快捷设置，切换设备或调整音量 |
-| 按 Super + Shift + S | 框选截图，按 T 添加或编辑文字，也可使用画笔、箭头和马赛克。[查看标注快捷键](docs/snip-tools.md) |
+| 按 Super + Shift + S 或 Ctrl + Alt + A | 框选截图，按 T 添加或编辑文字，也可使用画笔、箭头和马赛克。[查看标注快捷键](docs/snip-tools.md) |
 | 按 Ctrl + Shift + Esc | 打开任务管理器，查看进程和性能 |
 
 快捷键可能被其他扩展或现有系统设置占用。项目有部分功能依赖 GNOME Shell 内部接口，其他主版本暂未适配。

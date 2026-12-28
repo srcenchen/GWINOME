@@ -17,6 +17,7 @@ build_extension('taskbar', Path(sys.argv[1]), compat50=dependencies.check_shell(
 PY
 cp "$CARGO_TARGET_DIR/debug/winbar" "$ext/taskbar-start@local/"
 cp tests/snip.js "$ext/snip-test@local/extension.js"
+cp tests/desktop.js "$ext/snip-test@local/"
 cat >"$ext/snip-test@local/metadata.json" <<'JSON'
 {"uuid":"snip-test@local","name":"Snip test","description":"Isolated annotation test","shell-version":["50","51"]}
 JSON
@@ -27,7 +28,8 @@ if ! env -i PATH="$PATH" HOME="$home" XDG_RUNTIME_DIR="$home/run" GSETTINGS_BACK
         gsettings set org.gnome.shell enabled-extensions "[\"taskbar-start@local\",\"snip-test@local\"]"
         gsettings set org.gnome.desktop.interface enable-animations false
         exec gnome-shell --headless --wayland --no-x11 --virtual-monitor 1600x1000
-    ' >"$home/log" 2>&1 || ! grep 'Snip annotation test passed' "$home/log"; then
+    ' >"$home/log" 2>&1 || ! grep 'Panel blur test passed' "$home/log" ||
+    ! grep 'Snip annotation test passed' "$home/log"; then
     tail -50 "$home/log"
     exit 1
 fi

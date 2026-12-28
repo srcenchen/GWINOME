@@ -6,6 +6,14 @@ import NM from 'gi://NM';
 import Shell from 'gi://Shell';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+// Shell 51 exposes a list; 50 keeps the network objects as Map keys.
+// Always read the live collection so a removed network cannot be activated.
+function networksOf(item) {
+    if (Array.isArray(item._networks)) return item._networks;
+    if (item._networkItems instanceof Map) return [...item._networkItems.keys()];
+    return null;
+}
+
 export function sourceFor(sub) {
     const wifi=Main.panel.statusArea.quickSettings?._network?._wirelessToggle;
     if (!wifi || sub!==wifi.menu || !wifi._client || wifi._items?.size!==1 ||
@@ -14,8 +22,8 @@ export function sourceFor(sub) {
     const access=new Gio.Settings({schema_id:'org.gnome.desktop.a11y.applications'});
     if (access.get_boolean('screen-reader-enabled')) return null;
     const [item]=wifi._items.values();
-    if (item.is_hotspot || !Array.isArray(item._networks) ||
-        typeof item._device?.request_scan_async!=='function' || typeof wifi._toggleWirelessEnabled!=='function') return null;
+    if (item.is_hotspot || !networksOf(item) ||
+        typeof item._device?.request_scan_async!=='function' || (typeof wifi._toggleWirelessEnabled!=='function' && typeof wifi.activate!=='function')) return null;
     return new Wireless(wifi,item);
 }
 
@@ -40,7 +48,7 @@ class Wireless {
     get scanning() { return this.device.last_scan; }
     get networks() {
         if (!this.enabled) return [];
-        return this.item._networks.filter(n=>n.hasAccessPoints()).sort((a,b)=>Number(b.is_active)-Number(a.is_active)||a.compare(b));
+        return (networksOf(this.item)??[]).filter(n=>n.hasAccessPoints()).sort((a,b)=>Number(b.is_active)-Number(a.is_active)||a.compare(b));
     }
     watch(schedule,close,owner) {
         this.client.connectObject('notify::wireless-enabled',schedule,'notify::wireless-hardware-enabled',schedule,
@@ -62,7 +70,11 @@ class Wireless {
         return (noRoute?'无 Internet，':'已连接，')+security;
     }
     async toggle() {
-        if (this.mutable) await this.wifi._toggleWirelessEnabled();
+        if (!this.mutable) return;
+        if (typeof this.wifi._toggleWirelessEnabled==='function')
+            await this.wifi._toggleWirelessEnabled();
+        else
+            this.wifi.activate();
     }
     async refresh() {
         if (this.mutable && this.enabled) await this.device.request_scan_async(null);
@@ -71,7 +83,7 @@ class Wireless {
         if (Main.sessionMode.allowSettings) this.settings?.activate();
     }
     async action(n,wasActive,automatic) {
-        if (!this.mutable || !this.enabled || !this.item._networks.includes(n) ||
+        if (!this.mutable || !this.enabled || !networksOf(this.item)?.includes(n) ||
             !n.hasAccessPoints() || n.is_active!==wasActive) return;
         if (wasActive) {
             const active=this.device.active_connection;

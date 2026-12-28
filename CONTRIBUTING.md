@@ -29,7 +29,7 @@ cargo test --locked --manifest-path src/native/task-manager/Cargo.toml
 
 修改浏览器工具栏接缝处理时，在有 GNOME Shell 51 的环境运行 `bash tests/browserSeam.sh`。脚本在临时用户目录和独立 D-Bus 会话中启动无头 Shell，用合成像素检查透明行、正常边框和阴影，无需启动浏览器。
 
-修改截图工具时运行 `bash tests/snip.sh`。它在隔离的无头 Shell 中验证图标分辨率、文字输入、反复编辑和移动、撤销重做、取消与导出。测试结束后自动清理临时目录。
+修改截图工具或面板模糊时运行 `bash tests/snip.sh`。它在隔离的无头 Shell 中用合成黑白边界验证开始菜单、任务栏和控制中心的模糊效果，随后验证 Ctrl+Alt+A、应用入口、图标分辨率、文字输入、反复编辑和移动、撤销重做、取消与导出。测试结束后自动清理临时目录。
 
 全选组件或外观变更请运行 `bash tests/appearance.sh`。输入法改动请运行 `bash tests/pinyin.sh`，使用隔离的 Fcitx 和虚拟键盘验证候选定位及提交。两项测试需预先缓存 Cargo 依赖。
 

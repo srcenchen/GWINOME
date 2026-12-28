@@ -8,6 +8,8 @@
 #include <QPalette>
 #include <QIcon>
 #include <QWindow>
+#include <QGuiApplication>
+#include <QPointer>
 #include <QElapsedTimer>
 #include <QStyleHints>
 #include <QTimer>
@@ -108,12 +110,22 @@ class CaptionButtons final : public QWaylandAbstractDecoration {
         }
     }
 public:
+#if QT_VERSION < QT_VERSION_CHECK(6,0,0)
+    QMargins margins() const override {
+        return QMargins(edge(),header,edge(),edge());
+    }
+    using TouchState=Qt::TouchPointState;
+    static constexpr auto touchDown=Qt::TouchPointPressed, touchUp=Qt::TouchPointReleased;
+#else
     QMargins margins(MarginsType type=Full) const override {
         const int s=edge();
         if(type==ShadowsOnly) return QMargins(s,0,s,s);
         if(type==ShadowsExcluded) return QMargins(0,header,0,0);
         return QMargins(s,header,s,s);
     }
+    using TouchState=QEventPoint::State;
+    static constexpr auto touchDown=TouchState::Pressed, touchUp=TouchState::Released;
+#endif
     bool handleMouse(QWaylandInputDevice *dev,const QPointF &p,const QPointF &,
         Qt::MouseButtons buttons,Qt::KeyboardModifiers) override {
         const int before=hover, wasPressed=pressed;
@@ -131,7 +143,11 @@ public:
                 shape=bool(sides&Qt::TopEdge)==bool(sides&Qt::LeftEdge)?Qt::SizeFDiagCursor:Qt::SizeBDiagCursor;
             else shape=Qt::SizeVerCursor;
         } else if(sides) shape=Qt::SizeHorCursor;
+#if QT_VERSION < QT_VERSION_CHECK(6,0,0)
+        waylandWindow()->setMouseCursor(dev,QCursor(shape));
+#else
         waylandWindow()->applyCursor(dev,QCursor(shape));
+#endif
         if(isRightClicked(buttons)) showWindowMenu(dev);
         if(isLeftClicked(buttons)) {
             pressed=hover;
@@ -150,12 +166,12 @@ public:
         return true;
     }
     bool handleTouch(QWaylandInputDevice *dev,const QPointF &p,const QPointF &,
-        QEventPoint::State state,Qt::KeyboardModifiers) override {
+        TouchState state,Qt::KeyboardModifiers) override {
         if(inContent(p) && pressed<0)return false;
-        if(state==QEventPoint::State::Pressed) {
+        if(state==touchDown) {
             pressed=hit(p);
             begin(dev,p,border(p));
-        } else if (state==QEventPoint::State::Released) {
+        } else if (state==touchUp) {
             if(pressed==hit(p)) perform(pressed);
             pressed=-1;
         }
@@ -190,9 +206,19 @@ protected:
         g.setRenderHint(QPainter::Antialiasing);
         const bool dark=QGuiApplication::palette().color(QPalette::Window).lightness()<138;
         const bool active=window()->isActive();
+        const QColor bg(dark ? "#2c2c2c" : (active?"#edf2f9":"#f3f5f9"));
+#if QT_VERSION < QT_VERSION_CHECK(6,0,0)
+        // Qt 5 includes resize margins in the compositor's window geometry.
+        // Continue the surface through those margins so the bottom corners
+        // fall at the visible edge, while keeping the resize targets intact.
+        const int x=0, w=window()->width()+2*edge();
+        g.setPen(Qt::NoPen);
+        g.setBrush(QGuiApplication::palette().color(QPalette::Window));
+        g.drawRoundedRect(QRectF(x,header/2,w,header/2+window()->height()+edge()),
+            maximized()?0:8,maximized()?0:8);
+#else
         const auto w=window()->width();
         const int x=edge();
-        const QColor bg(dark ? "#2c2c2c" : (active?"#edf2f9":"#f3f5f9"));
         if(!maximized()){
             // Use the existing resize insets. Moving the content origin while
             // Qt is resizing can reveal old buffer contents for a frame.
@@ -202,6 +228,7 @@ protected:
                 g.drawRoundedRect(QRectF(x-i-.5,.5,w+2*i+1,header+window()->height()+i),8+i,8+i);
             }
         }
+#endif
         g.setBrush(bg);
         g.setPen(Qt::NoPen);
         g.drawRoundedRect(QRectF(x,0,w,header),maximized()?0:8,maximized()?0:8);

@@ -6,6 +6,7 @@ import Cogl from 'gi://Cogl';
 import Gio from 'gi://Gio';
 import Meta from 'gi://Meta';
 import St from 'gi://St';
+import Shell from 'gi://Shell';
 import GObject from 'gi://GObject';
 import {BrowserSeam} from './browserSeam.js';
 import {fitNewWindow} from './windowPolicy.js';
@@ -85,13 +86,29 @@ const fragment=`
         }
     }
 `;
+// Shell 50 supplies the same Cogl fragment hook through GLSLEffect.
+// The shader is shared by all windows; only its geometry uniforms change.
+const nativeSnippet=typeof Clutter.ShaderEffect.new_with_snippet==='function';
+const LegacyCorners=nativeSnippet?null:GObject.registerClass(
+class WinbarCornerEffect extends Shell.GLSLEffect {
+    vfunc_build_pipeline(){
+        this.add_glsl_snippet(Cogl.SnippetHook.FRAGMENT,declarations,fragment,false);
+    }
+    setGeometry(next){
+        this.frameLocation??=this.get_uniform_location('wbFrame');
+        this.sizeLocation??=this.get_uniform_location('wbSize');
+        this.set_uniform_float(this.frameLocation,4,next.slice(0,4));
+        this.set_uniform_float(this.sizeLocation,3,next.slice(4));
+    }
+});
+
 const eligible=new Set([Meta.WindowType.NORMAL,Meta.WindowType.DIALOG,Meta.WindowType.MODAL_DIALOG]);
 
 export class WindowCorners {
     constructor(snap){
         this.snap=snap;
         this.context=St.ThemeContext.get_for_stage(global.stage);
-        this.snippet=Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT,declarations,fragment);
+        if(nativeSnippet)this.snippet=Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT,declarations,fragment);
         this.entries=new Map();
         this.dirty=new Set();
         this.scale=this.context.connect('notify::scale-factor',()=>{
@@ -214,9 +231,11 @@ export class WindowCorners {
         const radius=Math.min(8*this.context.scale_factor,Math.min(f.width,f.height)/(12*(1-Math.SQRT1_2)));
         const next=[x+dx,y+dy,x+dx+f.width+dw,y+dy+f.height+dh,width,height,radius];
         if(e.geometry?.every((v,i)=>next[i]===v))return;
-        const fx=e.effect??Clutter.ShaderEffect.new_with_snippet(this.snippet);
-        fx.set_uniform_float('wbFrame',4,next.slice(0,4));
-        fx.set_uniform_float('wbSize',3,next.slice(4));
+        const fx=e.effect??(nativeSnippet?Clutter.ShaderEffect.new_with_snippet(this.snippet):new LegacyCorners());
+        if(nativeSnippet){
+            fx.set_uniform_float('wbFrame',4,next.slice(0,4));
+            fx.set_uniform_float('wbSize',3,next.slice(4));
+        }else fx.setGeometry(next);
         if(!e.effect)a.add_effect_with_name(name,fx);
         e.effect=fx;
         e.geometry=next;

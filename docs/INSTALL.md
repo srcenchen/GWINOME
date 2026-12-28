@@ -54,7 +54,7 @@ echo "$XDG_SESSION_TYPE"
 | --- | --- | --- |
 | CachyOS | pacman | **已实测**，GNOME Shell 51.2 隔离 Wayland 会话。已验证默认与全选安装、重复安装、主扩展启停、DING 与 Kimpanel 加载、设置窗口、冲突保护和卸载 |
 | Arch Linux、Manjaro、EndeavourOS | pacman | 理论兼容 |
-| Ubuntu 26.04.1，Shell 50.1，Wayland | apt-get | 部分验证。已执行用户级升级，隔离会话测过鼠标点击开始、控制中心子页、截图标注及设置主页 50.3。尚未完成登录后全流程与卸载验证 |
+| Ubuntu 26.04.1，Shell 50.1，Wayland | apt-get | 部分验证。已执行用户级升级，隔离会话测过点击开始、控制中心单网络布局、三处模糊、窗口圆角、GTK 3/4 与 Qt 5/6 标题栏、截图快捷键和标注、设置主页 50.3。尚未完成登录后全流程与卸载验证 |
 | Debian、Ubuntu，包括使用 GNOME 51 的衍生版 | apt-get | 理论兼容 |
 | Fedora Workstation | dnf | 理论兼容 |
 | openSUSE Tumbleweed | zypper | 理论兼容 |
@@ -199,7 +199,7 @@ gnome-extensions info taskbar-start@local
 
 1. 核对扩展处于 `ACTIVE` 状态，底部出现任务栏。若系统禁用了用户扩展，在 GNOME「扩展」应用中检查总开关。
 2. 按 Super 搜索一个已安装的应用，再按 Esc。右键任务栏打开设置，切换显示秒数并恢复。
-3. 用 Super + Shift + S 打开截图工具，按 Esc 取消。打开任务管理器确认进程列表可显示。
+3. 用 Super + Shift + S 或 Ctrl + Alt + A 打开截图工具，按 Esc 取消。打开任务管理器确认进程列表可显示。
 4. 如安装了可选组件，重新打开 GTK 应用检查窗口按钮，查看桌面右键菜单，并在空白文本框测试候选面板。更多诊断步骤见 [AI 排错指南](AI_TROUBLESHOOTING.md)。
 
 ## 文件位置与升级

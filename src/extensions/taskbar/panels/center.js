@@ -190,15 +190,24 @@ export class Center {
             controls.visible=old[0];icon.visible=old[1];caption.text=old[2];
             placeholder.set_style(old[3]);
         });
+        // Shell may dispose the panel before disabling extensions on logout.
+        // Child removal must not queue work against the destroyed controls.
+        let disposed=false;
+        const cancel=()=>{
+            disposed=true;
+            if(this.resize)GLib.source_remove(this.resize);
+            this.resize=0;
+        };
         const defer=()=>{
-            if(this.resize)return;
+            if(disposed||this.resize)return;
             this.resize=GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE,()=>{
                 this.resize=0;this.updateNotifications();return GLib.SOURCE_REMOVE;
             });
         };
         for(const sig of ['notify::empty','notify::can-clear','notify::expanded-group','child-added','child-removed'])
             listen(view,sig,defer,this.undo);
-        this.undo.push(()=>{if(this.resize)GLib.source_remove(this.resize);});
+        listen(this.notices,'destroy',cancel,this.undo);
+        this.undo.push(cancel);
     }
     updateNotifications(){
         const view=this.messages._messageView;

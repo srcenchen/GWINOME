@@ -23,6 +23,11 @@ PROFILE = {
 }
 # Use extension-local defaults, never import an account's pins or history.
 WINBAR = {'start-layout': 1, 'always-show-bell': True, 'calendar-folded': True}
+# Report these schema defaults without overriding the user's shortcuts or contrast preferences.
+WINBAR_CHECKS = {
+    'backdrop-source': 'scene',
+    'winbar-snip': ['<Super><Shift>s', '<Control><Alt>a'],
+}
 REFERENCE = {
     'font-name': 'Microsoft YaHei 10', 'document-font-name': 'Microsoft YaHei 12',
     'monospace-font-name': 'Maple Mono 11', 'text-scaling-factor': 1.0,
@@ -79,18 +84,19 @@ def write_defaults(schemas):
 
 def settings(changes=None, *, schemas=None):
     keys = list(PROFILE)
+    bar = [*WINBAR, *WINBAR_CHECKS]
     if schemas:
-        keys += [*REFERENCE, *WINBAR]
+        keys += [*REFERENCE, *bar]
     out = subprocess.check_output(['gjs', '-m', HERE / 'appearance.js',
                                    json.dumps(keys), json.dumps(changes or {}),
-                                   str(schemas or ''), json.dumps(list(WINBAR))],
+                                   str(schemas or ''), json.dumps(bar)],
                                   text=True)
     return json.loads(out)
 
 
 def report(schemas):
     current = settings(schemas=schemas)['effective']
-    for group in [PROFILE, WINBAR, REFERENCE]:
+    for group in [PROFILE, WINBAR, WINBAR_CHECKS, REFERENCE]:
         for k, v in group.items():
             print(f'{k} = {current[k]}' + ('' if current[k] == v else f'（参考值 {v}）'))
     if shutil.which('fc-match'):

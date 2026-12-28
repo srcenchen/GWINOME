@@ -7,7 +7,7 @@
     <!-- Compatibility switch for a cached pre-scene extension only. -->
     <key name="acrylic" type="b"><default>true</default></key>
     <key name="winbar-express" type="as"><default>['&lt;Super&gt;period','&lt;Super&gt;semicolon']</default></key>
-    <key name="winbar-snip" type="as"><default>['&lt;Super&gt;&lt;Shift&gt;s']</default></key>
+    <key name="winbar-snip" type="as"><default>['&lt;Super&gt;&lt;Shift&gt;s', '&lt;Control&gt;&lt;Alt&gt;a']</default></key>
     <key name="winbar-record" type="as"><default>['&lt;Super&gt;&lt;Shift&gt;r']</default></key>
     <key name="winbar-search" type="as"><default>['&lt;Super&gt;s']</default></key>
     <key name="winbar-view" type="as"><default>['&lt;Super&gt;Tab']</default></key>

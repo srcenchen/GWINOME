@@ -24,7 +24,9 @@ printf '[Settings]\ngtk-decoration-layout=close:\n' >"$HOME/.config/gtk-4.0/sett
 test ! -e "$receipt"
 test "$(gsettings get "$settings" icon-theme)" = "'Before'"
 ./install.sh --offline --with-gtk --with-fcitx --with-desktop
-./install.sh --verify-appearance
+./install.sh --verify-appearance >"$HOME/appearance"
+grep -Fx 'backdrop-source = scene' "$HOME/appearance"
+grep -Fx "winbar-snip = ['<Super><Shift>s', '<Control><Alt>a']" "$HOME/appearance"
 test "$(gsettings --schemadir "$schemas" get org.gnome.shell.extensions.winbar start-layout)" = "uint32 1"
 test -s "$HOME/.local/lib/fcitx5/libpinyinanchor.so"
 test -s "$data/fcitx5/addon/pinyinanchor.conf"
@@ -39,10 +41,12 @@ test -L "$data/icons/Win11/places@2x"
 test ! -e "$data/applications/local.winbar.Explorer.desktop"
 
 gsettings set "$settings" cursor-size 42
+gsettings --schemadir "$schemas" set org.gnome.shell.extensions.winbar winbar-snip "['<Super>F12']"
 ./install.sh --offline --all
 test "$(gsettings get "$settings" cursor-size)" = 42
 if ./install.sh --verify-appearance >"$HOME/differences" 2>&1; then exit 1; fi
 grep -q 'cursor-size = 42' "$HOME/differences"
+grep -Fq "winbar-snip = ['<Super>F12']" "$HOME/differences"
 file=$data/icons/Mac-Static/index.theme
 cp -p "$file" "$HOME/original"
 echo '# user edit' >>"$file"
