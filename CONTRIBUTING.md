@@ -29,6 +29,8 @@ cargo test --locked --manifest-path src/native/task-manager/Cargo.toml
 
 修改浏览器工具栏接缝处理时，在有 GNOME Shell 51 的环境运行 `bash tests/browserSeam.sh`。脚本在临时用户目录和独立 D-Bus 会话中启动无头 Shell，用合成像素检查透明行、正常边框和阴影，无需启动浏览器。
 
+修改截图工具时运行 `bash tests/snip.sh`。它在隔离的无头 Shell 中验证图标分辨率、文字输入、反复编辑和移动、撤销重做、取消与导出。测试结束后自动清理临时目录。
+
 | 改动区域 | 至少验证 |
 | --- | --- |
 | 任务栏、窗口和菜单 | 启用、停用、重新启用，检查 Super、Esc、键盘焦点、应用启动及面板恢复 |

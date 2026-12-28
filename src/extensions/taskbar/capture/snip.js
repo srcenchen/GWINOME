@@ -6,6 +6,9 @@ import Cogl from 'gi://Cogl';
 import Meta from 'gi://Meta';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import GdkPixbuf from 'gi://GdkPixbuf';
+import Pango from 'gi://Pango';
+import PangoCairo from 'gi://PangoCairo';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 import Cairo from 'cairo';
@@ -22,8 +25,9 @@ const glyphs={
     line:'M2 14L14 2',
     mosaic:'M1.5 1.5H5.5V5.5H1.5Z M10.5 1.5H14.5V5.5H10.5Z M6 6H10V10H6Z M1.5 10.5H5.5V14.5H1.5Z M10.5 10.5H14.5V14.5H10.5Z',
     swatch:'M14 8A6 6 0 1 1 2 8A6 6 0 1 1 14 8Z',
-    camera:'M2.8 3.5H5L6.35 1.6H9.65L11 3.5H13.2Q15 3.5 15 5.3V12Q15 13.8 13.2 13.8H2.8Q1 13.8 1 12V5.3Q1 3.5 2.8 3.5Z M11 8.5A3 3 0 1 1 5 8.5A3 3 0 1 1 11 8.5',
-    video:'M2.7 3H9Q10.7 3 10.7 4.7V11.3Q10.7 13 9 13H2.7Q1 13 1 11.3V4.7Q1 3 2.7 3Z M11 6.5L14 4.4Q15 3.8 15 5V11Q15 12.2 14 11.6L11 9.5',
+    camera:'M4 5H6L7.5 3H12.5L14 5H16A2.5 2.5 0 0 1 18.5 7.5V14.5A2.5 2.5 0 0 1 16 17H4A2.5 2.5 0 0 1 1.5 14.5V7.5A2.5 2.5 0 0 1 4 5Z M13.5 10.75A3.5 3.5 0 1 1 6.5 10.75A3.5 3.5 0 1 1 13.5 10.75Z',
+    video:'M4 4H11A2.5 2.5 0 0 1 13.5 6.5V13.5A2.5 2.5 0 0 1 11 16H4A2.5 2.5 0 0 1 1.5 13.5V6.5A2.5 2.5 0 0 1 4 4Z M13.5 8L17.3 5.5Q18.5 4.8 18.5 6.2V13.8Q18.5 15.2 17.3 14.5L13.5 12',
+    text:'M2.5 5V2.5H13.5V5M8 2.5V13.5M5.5 13.5H10.5',
     rect:'M9.8 13H3Q1 13 1 11V4Q1 2 3 2H12.6Q14.6 2 14.6 4V10M13 11V15M11 13H15',
     window:'M9.2 13.8H4Q2 13.8 2 11.8V4Q2 2 4 2H12Q14 2 14 4V9.5M2.5 5H13.5M13 11V15M11 13H15',
     full:'M3 3H13Q15 3 15 5V11Q15 13 13 13H3Q1 13 1 11V5Q1 3 3 3ZM5 5H3V7M11 5H13V7M3 9V11H5M11 11H13V9',
@@ -43,23 +47,53 @@ const kinds=['rect','window','full','free'];
 const titles=['矩形','窗口','全屏','任意形状'];
 const descriptions={
     move:'移动选区  V',rectangle:'矩形  5',ellipse:'椭圆  8',line:'直线  4',arrow:'箭头  6',
-    pen:'画笔',marker:'荧光笔  3',mosaic:'马赛克  7',red:'红色',blue:'蓝色',
+    pen:'画笔',marker:'荧光笔  3',mosaic:'马赛克  7',text:'文字  T',red:'红色',blue:'蓝色',
     undo:'撤销  Ctrl + Z',redo:'重做  Ctrl + Y',cancel:'取消  Esc',confirm:'确定并复制  Enter',
 };
-const shortcuts=['move','red','blue','marker','line','rectangle','arrow','mosaic','ellipse'];
+const shortcuts=['move','red','blue','marker','line','rectangle','arrow','mosaic','ellipse','text'];
 const shapes=new Set(['line','rectangle','ellipse','arrow','mosaic']);
 const colors={red:[.82,.12,.18,1],blue:[0,.4,.78,1],marker:[1,.85,0,.46]};
 const bound=(n,l,r)=>Math.max(l,Math.min(r,n));
 const area=(x,y,X,Y)=>[Math.min(x,X),Math.min(y,Y),Math.abs(X-x),Math.abs(Y-y)];
 const inside=([l,t,w,h],x,y)=>x>=l&&x<l+w&&y>=t&&y<t+h;
 const glyphCache=new Map();
-function icon(name,color='#202124'){
-    const key=name+color;
+function iconTexture(name,color){
+    const large=name==='camera'||name==='video';
+    const size=large?20:16;
+    const side=size*St.ThemeContext.get_for_stage(global.stage).scale_factor;
+    const key=name+color+side;
     if(!glyphCache.has(key)){
-        const svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="'+glyphs[name]+'" fill="'+(['stop','mosaic','swatch'].includes(name)?color:'none')+'" stroke="'+color+'" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-        glyphCache.set(key,Gio.BytesIcon.new(new GLib.Bytes(new TextEncoder().encode(svg))));
+        // Supply a high-density texture even when the stage uses a 1x theme
+        // on a fractional monitor. Only the logical size affects layout.
+        const fill=['stop','mosaic','swatch'].includes(name)?color:'none';
+        const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">
+            <path d="${glyphs[name]}" fill="${fill}" stroke="${color}" stroke-width="${large?1.5:1.25}"
+                stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const stream=Gio.MemoryInputStream.new_from_bytes(new GLib.Bytes(new TextEncoder().encode(svg)));
+        const p=GdkPixbuf.Pixbuf.new_from_stream_at_scale(stream,2*side,2*side,true,null);
+        const image=St.ImageContent.new_with_preferred_size(side,side);
+        image.set_bytes(global.stage.context.get_backend().get_cogl_context(),p.read_pixel_bytes(),
+            Cogl.PixelFormat.RGBA_8888,p.width,p.height,p.rowstride);
+        glyphCache.set(key,image);
     }
-    return new St.Icon({gicon:glyphCache.get(key),icon_size:16});
+    return {content:glyphCache.get(key),width:side,height:side};
+}
+function icon(name,color='#202124'){
+    return new St.Widget({...iconTexture(name,color),
+        x_align:K.ActorAlign.CENTER,y_align:K.ActorAlign.CENTER});
+}
+function textStyle(pen){
+    const color=pen==='red'?'#d1202e':'#0066c7';
+    return 'color: '+color+'; caret-color: '+color+';';
+}
+function textLayout(cr,text,f){
+    const layout=cr?PangoCairo.create_layout(cr):Pango.Layout.new(PangoCairo.FontMap.get_default().create_context());
+    const font=Pango.FontDescription.from_string('Sans Bold');
+    font.set_absolute_size(20*f*Pango.SCALE);
+    layout.set_font_description(font);
+    layout.set_single_paragraph_mode(true);
+    layout.set_text(text,-1);
+    return layout;
 }
 function place(a,x,y,w,h){
     a.set_position(x,y);
@@ -95,7 +129,7 @@ async function processCrop(s,{texture,geometry,scale,cursor,target},preview=null
         info.strokes=[];info.masks=[];
         for(const st of s.strokes){
             if(st.tool==='mosaic')info.masks.push(boundsOf(coords(st.points)));
-            else info.strokes.push({pen:st.pen,points:coords(st.path)});
+            else info.strokes.push({pen:st.pen,points:coords(st.path),text:st.text});
         }
     }
     const cols=preview?Math.ceil(outWidth/block):outWidth;
@@ -135,7 +169,7 @@ class Selection {
         this.mode=owner.last;
         this.record=this.ui._castButton.checked;
         if(this.record)this.mode='rect';
-        this.strokes=[];this.redo=[];this.pen='red';this.path=[];
+        this.strokes=[];this.history=[];this.redo=[];this.pen='red';this.path=[];
         this.edit=false;this.tool='move';
         this.tools=[];this.masks=[];this.grid=null;
         this.xmax=global.stage.width;this.ymax=global.stage.height;
@@ -286,6 +320,14 @@ class Selection {
             cr.setLineJoin(Cairo.LineJoin.ROUND);cr.setLineCap(Cairo.LineCap.ROUND);
             for(const st of this.strokes){
                 if(st.tool==='mosaic')continue;
+                if(st.tool==='text'){
+                    if(st===this.typing?.original)continue;
+                    const [[u,v]]=st.path;
+                    cr.moveTo(u-x,v-y);
+                    cr.setSourceRGBA(...colors[st.pen]);
+                    PangoCairo.show_layout(cr,textLayout(cr,st.text,this.f));
+                    continue;
+                }
                 polyline(cr,st.path,x,y);
                 if(st.path.length===1)cr.relLineTo(.01,0);
                 cr.setLineWidth((st.pen==='marker'?14:3)*this.f);
@@ -318,6 +360,10 @@ class Selection {
         root.add_child(a);
         if(name){
             const pic=icon(name,color);
+            if(name==='close'){
+                a.add_style_class_name('snip-close');
+                a.connect('notify::hover',()=>{pic.content=iconTexture(name,a.hover?'#ffffff':color).content;});
+            }
             a.set_child(pic);press(a,pic,a);
         }
         a.connect('clicked',()=>{if(!this.busy){this.clearTip();click();}});
@@ -351,10 +397,10 @@ class Selection {
             if(t<y+h+6*f&&l<x+w&&l+bw>x&&t+bh+h+16*f<top+height)by=t+bh+8*f;
         }
         place(b,x,by,w,h);
-        const sep=x0=>b.add_child(new St.Widget({style_class:'wb-snip-divider',x:x0*f,y:8*f,width:f,height:32*f}));
-        const action=(x0,w0,name,label,fn,active=false,color,cls='')=>this.button(b,x0,8,w0,32,name,label,fn,cls+(active?' snip-selected':''),color);
+        const sep=x0=>b.add_child(new St.Widget({style_class:'wb-snip-divider',x:x0*f,y:14*f,width:f,height:24*f}));
+        const action=(x0,w0,name,label,fn,active=false,color,cls='')=>this.button(b,x0,8,w0,36,name,label,fn,cls+(active?' snip-selected':''),color);
         const mark=x0=>{
-            const line=new St.Widget({style_class:'wb-snip-blue',x:x0*f,y:36*f,width:16*f,height:3*f});
+            const line=new St.Widget({style_class:'wb-snip-blue',x:x0*f,y:41*f,width:16*f,height:3*f});
             b.add_child(line);
             line.set_pivot_point(.5,.5);
             if(this.tabX!==undefined&&x0!==this.tabX){
@@ -366,43 +412,51 @@ class Selection {
             }
             this.tabX=x0;
         };
+        const caption=(button,glyph,title,drop=false,color='#242424')=>{
+            const row=new St.BoxLayout({style:'spacing: 7px;'});
+            row.add_child(icon(glyph,color));
+            row.add_child(new St.Label({text:title,y_align:K.ActorAlign.CENTER}));
+            if(drop)row.add_child(icon('down','#454545'));
+            button.set_child(row);
+        };
         if(editing){
             this.renderEditor(this.editorPlan.editor);
         }else if(ready){
-            const go=action(8,76,null,'开始录制  Enter',()=>this.startRecord(),false,null,'snip-start');
-            go.set_child(new St.Label({text:'开始',y_align:K.ActorAlign.CENTER}));
-            action(90,32,'pointer','显示指针  P',()=>this.togglePointer(),this.ui._showPointerButton.checked);
-            action(124,32,'crop','重新选择',()=>this.clearBox());
-            sep(158);
-            action(161,36,'close','取消  Esc',()=>this.close());
+            const go=action(8,112,null,'开始录制  Enter',()=>this.startRecord(),false,null,'snip-start');
+            caption(go,'video','开始录制',false,'#ffffff');
+            action(128,38,'pointer','显示指针  P',()=>this.togglePointer(),this.ui._showPointerButton.checked);
+            action(170,38,'crop','重新选择',()=>this.clearBox());
+            sep(218);
+            action(226,34,'close','取消  Esc',()=>this.close());
         }else{
-            b.add_child(new St.Widget({style_class:'wb-snip-tab-bg',x:8*f,y:8*f,width:80*f,height:32*f}));
-            action(8,40,'camera','截图  Ctrl + Shift + S',()=>this.cast(false),!this.record);
-            const video=action(48,40,'video','录屏  Ctrl + Shift + R',()=>this.cast(true),this.record);
+            b.add_child(new St.Widget({style_class:'wb-snip-tab-bg',x:8*f,y:6*f,width:88*f,height:40*f}));
+            const tabColor=on=>on?'#005fb8':'#323232';
+            action(10,42,'camera','截图  Ctrl + Shift + S',()=>this.cast(false),!this.record,tabColor(!this.record));
+            const video=action(52,42,'video','录屏  Ctrl + Shift + R',()=>this.cast(true),this.record,tabColor(this.record));
             video.reactive=this.ui._castButton.reactive&&!this.ui._lockdownSettings.get_boolean('disable-save-to-disk');
             if(!video.reactive)video.opacity=85;
-            mark(this.record?60:20);
+            mark(this.record?65:23);
             if(this.record){
-                action(104,40,'pointer','显示指针  P',()=>this.togglePointer(),this.ui._showPointerButton.checked);
+                const cursor=action(104,108,null,'显示指针  P',()=>this.togglePointer(),this.ui._showPointerButton.checked);
+                caption(cursor,'pointer','显示指针');
             }else{
-                const mode=action(96,56,null,'截图模式  Alt + M',()=>this.toggleMenu());
-                const pair=new St.BoxLayout({style:'spacing: 2px;'});
-                pair.add_child(icon(this.mode,'#262626'));
-                pair.add_child(icon('down','#525252'));mode.set_child(pair);
+                const title=titles[kinds.indexOf(this.mode)];
+                const mode=action(104,108,null,'截图模式 · '+title+'  Alt + M',()=>this.toggleMenu(),false,null,'snip-mode');
+                caption(mode,this.mode,title,true);
                 mode.button_mask=St.ButtonMask.PRIMARY|St.ButtonMask.SECONDARY;
                 mode.connect('button-press-event',(_a,e)=>{
                     if(e.get_button()===3){this.toggleMenu();return K.EVENT_STOP;}
                     return K.EVENT_PROPAGATE;
                 });
             }
-            sep(156);
-            action(160,40,'close','关闭  Esc',()=>this.close());
+            sep(218);
+            action(226,34,'close','关闭  Esc',()=>this.close());
         }
         if(first){
             b.translation_y=-16*f;b.opacity=0;
             move(b,{translation_y:0,opacity:255,duration:250},slide);
         }
-        this.layer.grab_key_focus();
+        (this.typing?.entry??this.layer).grab_key_focus();
     }
     renderEditor(layout){
         const f=this.f;
@@ -414,17 +468,26 @@ class Selection {
         for(const [id,x,y,w] of layout.items){
             const swatch=id==='red'||id==='blue';
             const active=swatch?id===this.pen:id===this.tool;
-            const disabled=(id==='undo'&&!this.strokes.length)||(id==='redo'&&!this.redo.length)||(id==='move'&&fixed);
+            const disabled=(id==='undo'&&!this.history.length)||(id==='redo'&&!this.redo.length)||(id==='move'&&fixed);
             const tone=swatch?(id==='red'?'#d0202e':'#0066c7'):id==='marker'?'#ad7900':active?'#0067c0':'#242424';
             const name=swatch?'swatch':id==='confirm'?null:id==='cancel'?'close':id;
             const cls=id==='confirm'?'snip-start':active?(swatch?'snip-swatch-on':'snip-tool-on'):'';
             const btn=this.button(this.bar,x,y,w,32,name,descriptions[id],()=>this.action(id),cls,tone);
             if(id==='confirm')btn.set_child(new St.Label({text:'确定',y_align:K.ActorAlign.CENTER}));
             if(disabled){btn.can_focus=false;btn.reactive=false;btn.opacity=78;}
+            if(active&&!swatch)
+                this.bar.add_child(new St.Widget({style_class:'wb-snip-blue',x:(x+9)*f,y:(y+29)*f,width:14*f,height:3*f}));
             this.editorButtons.set(id,btn);
         }
     }
     action(id){
+        if(this.typing&&(id==='red'||id==='blue')){
+            this.typing.pen=this.pen=id;
+            this.typing.entry.style=textStyle(id);
+            this.renderBar();
+            return;
+        }
+        if(this.typing&&id!=='cancel')this.finishText(true);
         if(id==='confirm'){this.save();return;}
         if(id==='cancel'){this.close();return;}
         if(id==='undo'||id==='redo'){this.undo(id==='redo');return;}
@@ -460,9 +523,10 @@ class Selection {
         b.translation_y=-7*f;b.opacity=0;move(b,{translation_y:0,opacity:255,duration:250},slide);
     }
     clearBox(){
+        this.finishText(false);
         this.box=null;this.drag=null;this.edit=false;this.keyboard=false;this.current=null;
         this.tool='move';this.pad.cursor_type=K.CursorType.CROSSHAIR;
-        this.path=[];this.strokes=[];this.redo=[];this.sync();this.renderBar();
+        this.path=[];this.strokes=[];this.history=[];this.redo=[];this.sync();this.renderBar();
     }
     cast(flag){
         if(flag&&(!this.ui._castButton.reactive||this.ui._lockdownSettings.get_boolean('disable-save-to-disk')))return;
@@ -504,12 +568,74 @@ class Selection {
     updateCursor(x,y){
         const edge=this.edge(x,y);
         const canMove=this.box&&inside(this.box,x,y)&&(this.record||(this.edit?this.tool==='move':this.keyboard));
-        this.pad.cursor_type=edge?K.CursorType[edge+'_RESIZE']:canMove?K.CursorType.MOVE:K.CursorType.CROSSHAIR;
+        const text=this.edit&&this.tool==='text'&&inside(this.box,x,y);
+        this.pad.cursor_type=edge?K.CursorType[edge+'_RESIZE']:canMove||text&&this.labelAt(x,y)>=0?
+            K.CursorType.MOVE:text?K.CursorType.TEXT:K.CursorType.CROSSHAIR;
+    }
+    // Keep a single edit history for drawing, inserting, moving and replacing.
+    change(index,before,after){
+        this.strokes.splice(index,before?1:0,...(after?[after]:[]));
+        this.history.push({index,before,after});
+        if(this.history.length>320)this.history.shift();
+        this.redo=[];
     }
     undo(forward){
-        const [a,b]=forward?[this.redo,this.strokes]:[this.strokes,this.redo];
+        const [a,b]=forward?[this.redo,this.history]:[this.history,this.redo];
         if(!a.length)return;
-        b.push(a.pop());this.sync();this.renderBar();
+        const op=a.pop(),from=forward?op.before:op.after,to=forward?op.after:op.before;
+        this.strokes.splice(op.index,from?1:0,...(to?[to]:[]));
+        b.push(op);this.sync();this.renderBar();
+    }
+    labelAt(x,y){
+        return this.strokes.findLastIndex(st=>st.tool==='text'&&inside([...st.path[0],...st.size],x,y));
+    }
+    labelPosition(x,y,[w,h]){
+        const [l,t,width,height]=this.box;
+        return [bound(x,l,l+width-w),bound(y,t,t+height-h)];
+    }
+    startText(x,y,index=this.strokes.length){
+        const original=this.strokes[index];
+        const pen=original?.pen??this.pen;
+        const entry=new St.Entry({style_class:'wb-snip-text',can_focus:true,accessible_name:'截图文字',
+            text:original?.text??'',style:textStyle(pen)});
+        this.layer.insert_child_below(entry,this.bar);
+        const input=Main.extensionManager.lookup('kimpanel@kde.org')?.stateObj?.kimpanel?.inputpanel;
+        this.typing={entry,index,original,x,y,pen,input};
+        this.pen=pen;
+        const resize=()=>{
+            const [w,h]=textLayout(null,entry.get_text()||'A',this.f).get_pixel_size();
+            const [left,top]=this.labelPosition(x,y,[w,h]);
+            place(entry,left,top,Math.min(w+6*this.f,this.box[0]+this.box[2]-left),h);
+        };
+        entry.clutter_text.set_max_length(256);
+        entry.clutter_text.connect('text-changed',resize);
+        entry.clutter_text.connect('activate',()=>this.finishText(true));
+        resize();
+        // ScreenshotUI consumes Escape before captured-event. Give the edit
+        // its own level in the existing grab, keeping the toolbar clickable.
+        this.ui._grabHelper.grab({actor:this.layer,focus:entry,onUngrab:()=>{
+            if(this.typing?.entry===entry)this.finishText(false);
+        }});
+        input?.attachSearch?.(this.layer,entry);
+        this.sync();this.renderBar();
+        entry.clutter_text.set_cursor_position(-1);
+    }
+    finishText(accept){
+        const draft=this.typing;
+        if(!draft)return;
+        this.typing=null;
+        this.ui._grabHelper.ungrab({actor:this.layer});
+        const {entry,index,original,x,y,pen,input}=draft;
+        const value=entry.get_text().replace(/[\r\n]+/g,' ');
+        input?.detachSearch?.(this.layer);
+        entry.destroy();
+        if(this.dead)return;
+        if(accept&&value.trim()&&(value!==original?.text||pen!==original?.pen)){
+            const size=textLayout(null,value,this.f).get_pixel_size();
+            const path=[this.labelPosition(x,y,size)];
+            this.change(index,original,{tool:'text',pen,path,size,text:value});
+        }else if(accept&&original&&!value.trim())this.change(index,original,null);
+        this.sync();this.renderBar();
     }
     pick(x,y){
         const win=this.windows.find(w=>inside(w.frame,x,y));
@@ -531,7 +657,14 @@ class Selection {
     point(x,y,mods){
         const d=this.drag;
         if(!d)return;
-        if(d.tool==='ink'){
+        if(d.tool==='label'){
+            const {original,index}=d;
+            const [[u,v]]=original.path;
+            if(!d.moved&&Math.hypot(x-d.x,y-d.y)<3*this.f)return;
+            d.moved=true;
+            const path=[this.labelPosition(u+x-d.x,v+y-d.y,original.size)];
+            this.strokes[index]={...original,path};
+        }else if(d.tool==='ink'){
             const st=this.strokes.at(-1),p=st.points;
             const shape=shapes.has(st.tool);
             const next=shapeEnd(p[0],[x,y],st.tool,this.box,mods&K.ModifierType.SHIFT_MASK);
@@ -579,6 +712,11 @@ class Selection {
         if(this.busy)return K.EVENT_STOP;
         if(this.drag&&e.get_event_sequence()!==this.drag.sequence)return K.EVENT_STOP;
         const [mx,my]=e.get_coords(),x=bound(Math.round(mx),0,this.xmax),y=bound(Math.round(my),0,this.ymax);
+        if(this.typing&&down){
+            const accept=t!==T.BUTTON_PRESS||e.get_button()===1;
+            this.finishText(accept);
+            if(!accept||this.labelAt(x,y)<0)return K.EVENT_STOP;
+        }
         if(this.menu.visible){
             if(down){this.menu.hide();this.focus=-1;this.layer.grab_key_focus();}
             return K.EVENT_STOP;
@@ -606,8 +744,19 @@ class Selection {
             else if(this.edit&&this.tool==='move'&&inside(this.box,x,y)){
                 d.tool='move';d.box=this.box;
             }else if(this.edit&&inside(this.box,x,y)){
+                if(this.tool==='text'){
+                    const index=this.labelAt(x,y);
+                    if(index>=0){
+                        this.drag={...d,tool:'label',index,original:this.strokes[index]};
+                        return K.EVENT_STOP;
+                    }
+                }
                 if(this.strokes.length>=160||this.strokes.reduce((n,v)=>n+v.path.length,0)+this.path.length>61000){
                     this.hint('笔画已满，请完成或撤销');return K.EVENT_STOP;
+                }
+                if(this.tool==='text'){
+                    this.startText(x,y);
+                    return K.EVENT_STOP;
                 }
                 d.tool='ink';
                 const points=shapes.has(this.tool)?[[x,y],[x,y]]:[[x,y]];
@@ -630,13 +779,20 @@ class Selection {
             this.point(x,y,e.get_state());
             if(up){
                 const tool=this.drag.tool;
-                if(tool==='ink'){
-                    const st=this.strokes.at(-1);
+                if(tool==='label'){
+                    const {index,original,moved}=this.drag;
+                    this.drag=null;
+                    if(!moved){
+                        this.startText(...original.path[0],index);
+                        return K.EVENT_STOP;
+                    }
+                    this.change(index,original,this.strokes[index]);
+                }else if(tool==='ink'){
+                    const st=this.strokes.pop();
                     const [l,t,r,b]=shapes.has(st.tool)?boundsOf(st.points):[0,0,0,0];
                     const empty=st.tool==='line'||st.tool==='arrow'?
                         Math.hypot(r-l,b-t)<2:shapes.has(st.tool)&&(r===l||b===t);
-                    if(empty)this.strokes.pop();
-                    else this.redo=[];
+                    if(!empty)this.change(this.strokes.length,null,st);
                 }
                 this.drag=null;
                 if(!this.box||Math.min(this.box[2],this.box[3])<(this.record?32:2)||
@@ -666,6 +822,13 @@ class Selection {
         const go=[K.KEY_Return,K.KEY_KP_Enter,K.KEY_space].includes(key);
         const dir=key===K.KEY_Left||key===K.KEY_Up?-1:key===K.KEY_Right||key===K.KEY_Down?1:0;
         if(this.busy)return K.EVENT_STOP;
+        if(this.typing){
+            // Give St.Entry and the IME all input, including spaces, digits,
+            // cursor movement and clipboard shortcuts.
+            if(key!==K.KEY_Escape)return K.EVENT_PROPAGATE;
+            this.finishText(false);
+            return K.EVENT_STOP;
+        }
         if(key===K.KEY_Escape){
             if(this.menu.visible)this.toggleMenu();
             else this.close();
@@ -682,7 +845,8 @@ class Selection {
         else if(this.edit&&ctrl&&[K.KEY_z,K.KEY_y,K.KEY_Z].includes(key))this.undo(key!==K.KEY_z);
         else if(key===K.KEY_p)this.togglePointer();
         else if(!ctrl&&key===K.KEY_m)this.toggleMenu();
-        else if(this.edit&&!ctrl&&!alt&&key>=K.KEY_0&&key<=K.KEY_8){
+        else if(this.edit&&!ctrl&&!alt&&(key===K.KEY_t||key===K.KEY_T))this.action('text');
+        else if(this.edit&&!ctrl&&!alt&&key>=K.KEY_0&&key<=K.KEY_9){
             const id=shortcuts[key-K.KEY_0];
             if(id==='red'||id==='blue')this.tool='pen';
             this.action(id);
@@ -758,6 +922,7 @@ class Selection {
     }
     async save(){
         if(this.busy||this.dead||this.record||!this.box)return;
+        this.finishText(true);
         this.busy=true;this.bar.hide();this.clearTip();
         const u=this.ui;
         try{
@@ -794,9 +959,14 @@ class Selection {
         this.busy=true;
         u._startScreencast().catch(err=>{console.warn('Winbar recording',err.message);if(!this.dead)this.close();});
     }
-    close(){if(!this.dead)this.ui.close();}
+    close(instantly=false){
+        if(this.dead)return;
+        this.finishText(false);
+        this.ui.close(instantly);
+    }
     destroy(){
         this.dead=true;
+        this.finishText(false);
         this.dropGrid();
         this.worker?.force_exit();
         if(this.keys)this.ui.disconnect(this.keys);
@@ -882,7 +1052,7 @@ export class Snips {
         if(this.export)Gio.DBus.session.unexport_action_group(this.export);
         Main.wm.removeKeybinding('winbar-snip');
         Main.wm.removeKeybinding('winbar-record');
-        if(this.session)this.ui.close(true);
+        this.session?.close(true);
         this.drop();
         for(const id of this.ids)this.ui.disconnect(id);
     }

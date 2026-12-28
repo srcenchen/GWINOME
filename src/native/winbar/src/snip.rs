@@ -4,6 +4,7 @@
 use super::{V, json};
 use gdk_pixbuf::{PixbufLoader, prelude::*};
 use gtk4::cairo::{Context, FillRule, Format, ImageSurface, LineCap, LineJoin, Operator};
+use pangocairo::{functions as text, pango};
 use std::io::{self, Read, Write};
 // All dimensions here are logical units. Clutter positions the finished
 // strip relative to the live selection, without a round trip on pointer motion.
@@ -19,7 +20,7 @@ fn editor(width: i64) -> V {
             "marker",
             "mosaic",
         ],
-        &["red", "blue"],
+        &["text", "red", "blue"],
         &["undo", "redo"],
         &["cancel", "confirm"],
     ];
@@ -29,7 +30,7 @@ fn editor(width: i64) -> V {
     let mut y = 8;
     let mut right = 0;
     for (i, group) in groups.iter().enumerate() {
-        if i == 2 && width < 562 {
+        if i == 2 && width < 590 {
             x = 6;
             y += 38;
         } else if i > 0 {
@@ -61,11 +62,11 @@ pub fn layouts(displays: &V) -> Vec<V> {
             if w < 304 * f || h < 236 * f {
                 return None;
             }
-            let left = x + (w - 204 * f) / 2;
+            let left = x + (w - 268 * f) / 2;
             Some(json!({"id":id,"scale":f,"bounds":[x,y,w,h],
-            "bar":[left,y+12*f,204*f,48*f],
-            "menu":[left+60*f,y+56*f,124*f,162*f],
-            "tabs":[8*f,48*f,96*f,160*f],
+            "bar":[left,y+12*f,268*f,52*f],
+            "menu":[left+96*f,y+70*f,124*f,162*f],
+            "tabs":[10*f,52*f,104*f,226*f],
             "editor":editor(w/f),
             "edit":[x+(w-280*f)/2,y+12*f,280*f,48*f]}))
         })
@@ -234,6 +235,7 @@ fn paint(src: &[u8], stride: usize, bpp: usize, w: usize, h: usize, info: &V) ->
         ctx.set_line_cap(LineCap::Round);
         ctx.set_line_join(LineJoin::Round);
         let mut count = 0;
+        let coordinate = |v: &V| v.as_f64().filter(|a| a.abs() < 65536.).ok_or("coordinate");
         let mut path = |v: &V| -> Result<usize> {
             let pts = v.as_array().ok_or("path")?;
             count += pts.len();
@@ -242,13 +244,7 @@ fn paint(src: &[u8], stride: usize, bpp: usize, w: usize, h: usize, info: &V) ->
             }
             ctx.new_path();
             for (i, pt) in pts.iter().enumerate() {
-                let n = |k: usize| {
-                    pt[k]
-                        .as_f64()
-                        .filter(|a| a.abs() < 65536.)
-                        .ok_or("coordinate")
-                };
-                let (x, y) = (n(0)?, n(1)?);
+                let (x, y) = (coordinate(&pt[0])?, coordinate(&pt[1])?);
                 if i == 0 {
                     ctx.move_to(x, y);
                 } else {
@@ -261,8 +257,10 @@ fn paint(src: &[u8], stride: usize, bpp: usize, w: usize, h: usize, info: &V) ->
             Ok(pts.len())
         };
         if let Some(strokes) = info["strokes"].as_array() {
+            if strokes.len() > 160 {
+                return Err("too many annotations".into());
+            }
             for s in strokes {
-                path(&s["points"])?;
                 match s["pen"].as_str() {
                     Some("red") => {
                         ctx.set_source_rgb(0.82, 0.12, 0.18);
@@ -278,7 +276,30 @@ fn paint(src: &[u8], stride: usize, bpp: usize, w: usize, h: usize, info: &V) ->
                     }
                     _ => return Err("tool".into()),
                 }
-                ctx.stroke()?;
+                if let Some(value) = s.get("text") {
+                    let label = value.as_str().ok_or("text")?;
+                    let points = s["points"].as_array().ok_or("text anchor")?;
+                    if points.len() != 1
+                        || s["pen"] == "marker"
+                        || label.trim().is_empty()
+                        || label.chars().count() > 256
+                        || label.contains(['\0', '\r', '\n'])
+                    {
+                        return Err("invalid text annotation".into());
+                    }
+                    let anchor = &points[0];
+                    ctx.move_to(coordinate(&anchor[0])?, coordinate(&anchor[1])?);
+                    let layout = text::create_layout(&ctx);
+                    let mut font = pango::FontDescription::from_string("Sans Bold");
+                    font.set_absolute_size(20. * unit * f64::from(pango::SCALE));
+                    layout.set_font_description(Some(&font));
+                    layout.set_single_paragraph_mode(true);
+                    layout.set_text(label);
+                    text::show_layout(&ctx, &layout);
+                } else {
+                    path(&s["points"])?;
+                    ctx.stroke()?;
+                }
             }
         }
         if !info["outline"].is_null() {
@@ -395,7 +416,8 @@ mod tests {
             let h = e["height"].as_i64().unwrap();
             assert!(w + 12 <= width && h <= 86);
             let items = e["items"].as_array().unwrap();
-            assert_eq!(items.len(), 14);
+            assert_eq!(items.len(), 15);
+            assert!(items.iter().any(|item| item[0] == "text"));
             for item in items {
                 assert!(item[1].as_i64().unwrap() + item[3].as_i64().unwrap() <= w - 6);
                 assert!(item[2].as_i64().unwrap() + 32 <= h - 8);
@@ -469,8 +491,8 @@ mod tests {
         let p = layouts(
             &json!([{"id":0,"x":0,"y":0,"width":1600,"height":900,"scale":1},{"id":1,"x":2560,"y":256,"width":1920,"height":1080,"scale":2}]),
         );
-        assert_eq!(p[0]["bar"], json!([698, 12, 204, 48]));
-        assert_eq!(p[1]["menu"], json!([3436, 368, 248, 324]));
+        assert_eq!(p[0]["bar"], json!([666, 12, 268, 52]));
+        assert_eq!(p[1]["menu"], json!([3444, 396, 248, 324]));
     }
     #[test]
     fn triangle() {
@@ -490,6 +512,50 @@ mod tests {
             assert!(out[(n - 1) * 4 + 3] < 255 && out[(n - 1) * 4 + 3] > 0);
         }
     }
+    #[test]
+    fn text_is_scaled_colored_and_clipped_to_the_selection() {
+        for scale in [1., 1.5, 2.] {
+            let w = (200. * scale) as usize;
+            let h = (70. * scale) as usize;
+            let src = vec![255; 4 * w * h];
+            let info = json!({"scale":scale,"strokes":[
+                {"text":"截图 A","pen":"red","points":[[12,8]]},
+                {"text":"B","pen":"blue","points":[[98,10]]}
+            ],"outline":[[0,0],[120,0],[120,70],[0,70]]});
+            let result = paint(&src, w * 4, 4, w, h, &info).unwrap();
+            let mut red = 0;
+            let mut blue = 0;
+            for (i, p) in result.chunks_exact(4).enumerate() {
+                let x = (i % w) as f64 / scale;
+                let y = (i / w) as f64 / scale;
+                if x >= 120. {
+                    assert_eq!(p, [0; 4]);
+                } else if x < 10. || y < 6. || y > 54. {
+                    assert_eq!(p, [255; 4]);
+                } else if p[0] > p[2] {
+                    red += 1;
+                } else if p[2] > p[0] {
+                    blue += 1;
+                }
+            }
+            assert!(red > 30 && blue > 30);
+        }
+    }
+
+    #[test]
+    fn bad_text_is_rejected_before_rendering() {
+        for label in [
+            json!(""),
+            json!("a\nb"),
+            json!("a\0b"),
+            json!("字".repeat(257)),
+            json!(42),
+        ] {
+            let info = json!({"scale":1,"strokes":[{"pen":"red","text":label,"points":[[2,4]]}]});
+            assert!(paint(&[255; 400], 40, 4, 10, 10, &info).is_err());
+        }
+    }
+
     #[test]
     fn marks() {
         let out = paint(

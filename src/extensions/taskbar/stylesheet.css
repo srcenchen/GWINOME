@@ -541,30 +541,37 @@
 .mx-row:muted .mx-slider {color:white;}
 
 /* Screen snips. All actor bounds use the taskbar's logical unit scale. */
+.wb-snip-text, .wb-snip-text:focus, .wb-snip-text:hover {
+    padding:0; margin:0; border:0; border-radius:0; background-color:transparent;
+    font-family:Sans; font-size:20px; font-weight:bold; box-shadow:none;
+}
 .wb-snip-dim {background-color: rgba(0,0,0,.326);}
 .wb-snip-frame {border: 1px solid white;}
 .wb-snip-grip {border-radius: 5px; border: 1px solid white; background-color: #0067c0;}
 .wb-snip-bar, .wb-snip-menu, .wb-snip-tip {
-  background-color:white; color:#1b1b1b; border-radius:8px;
-  box-shadow:0 4px 12px 0 rgba(0,0,0,.16);
+  background-color:rgba(247,248,250,.98); color:#1b1b1b; border-radius:9px;
+  box-shadow:0 5px 18px 0 rgba(0,0,0,.23); font-size:14px;
 }
-.wb-snip-menu {box-shadow:0 4px 12px 0 rgba(0,0,0,.15);}
+.wb-snip-menu {box-shadow:0 4px 12px 0 rgba(0,0,0,.16);}
 .wb-snip-tip {padding:5px 9px; font-size:12px; border-radius:5px;}
-.wb-snip-tab-bg {border-radius:5px; background-color:#f3f4f6; border:1px solid #e9eaeb;}
-.wb-snip-action {padding:0; margin:0; border-radius:4px; border:0; transition-duration:83ms;}
-.wb-snip-action:hover, .wb-snip-action.snip-current {background-color:rgba(0,0,0,.047);}
-.wb-snip-action:active {background-color:rgba(0,0,0,.08);}
-.wb-snip-action.snip-selected {background-color:#fefefe;box-shadow:0 1px 2px 0 rgba(0,0,0,.16);}
-.wb-snip-bar.snip-editor {box-shadow:0 4px 16px rgba(0,0,0,.21);}
-.wb-snip-action.snip-swatch-on {border-radius:16px; box-shadow:inset 0 0 0 1px #a7aeb7;}
-.wb-snip-action.snip-tool-on {background-color:#e6f2fc;box-shadow:inset 0 0 0 1px #bedbf3;}
-.wb-snip-action.snip-tool-on:hover {background-color:#d9ebfc;}
-.wb-snip-action.snip-tool-on:active {background-color:#cee5f9;}
+.wb-snip-tab-bg {border-radius:7px; background-color:rgba(0,0,0,.045); border:1px solid rgba(0,0,0,.045);}
+.wb-snip-action {padding:0; margin:0; border-radius:5px; border:0; transition-duration:83ms;}
+.wb-snip-action:hover, .wb-snip-action.snip-current {background-color:rgba(0,0,0,.055);}
+.wb-snip-action:active {background-color:rgba(0,0,0,.085);}
+.wb-snip-action.snip-close:hover {background-color:#c42b1c;}
+.wb-snip-action.snip-mode {background-color:rgba(255,255,255,.8);border:1px solid rgba(0,0,0,.08);border-bottom-color:rgba(0,0,0,.16);}
+.wb-snip-action.snip-mode:hover {background-color:rgba(255,255,255,.46);}
+.wb-snip-action.snip-selected, .wb-snip-action.snip-tool-on {
+  background-color:#ffffff; box-shadow:0 1px 3px 0 rgba(0,0,0,.18);
+}
+.wb-snip-action.snip-swatch-on {border-radius:16px; box-shadow:inset 0 0 0 1px #757575;}
+.wb-snip-action.snip-tool-on:hover {background-color:#f7fbff;}
+.wb-snip-action.snip-tool-on:active {background-color:#edf4fb;}
 .wb-snip-pending-mask {background-color:#85898f;}
 .wb-snip-action.snip-start {background-color:#0067c0;color:white;font-size:14px;}
 .wb-snip-action.snip-start:hover {background-color:#1676c8;}
 .wb-snip-action:focus {box-shadow:inset 0 0 0 1px #292929;}
-.wb-snip-divider {background-color:#e6e6e6;}
+.wb-snip-divider {background-color:rgba(0,0,0,.13);}
 .wb-snip-blue {background-color:#0067c0;border-radius:2px;}
 .wb-snip-name {font-size:14px;font-weight:400;color:#1b1b1b;}
 .wb-snip-status {padding:0; background-color:#fff1f0;border-radius:5px;}
