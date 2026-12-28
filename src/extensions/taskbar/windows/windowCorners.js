@@ -223,6 +223,7 @@ export class WindowCorners {
         this.entries.delete(e.a);
         e.probe?.cancel();
         for(const [obj,id] of e.hooks)obj.disconnect(id);
+        e.seam?.reset();
         if(!dying)e.seam?.get_actor()?.remove_effect(e.seam);
         if(!dying&&e.effect)e.a.remove_effect(e.effect);
     }

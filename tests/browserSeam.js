@@ -14,10 +14,15 @@ import {BrowserSeam} from './browserSeam.js';
 // Draw just the repair pass on red. Any change to red outside the gap
 // means the shader would have overwritten existing window content.
 const Sample = GObject.registerClass(class Sample extends BrowserSeam {
+    detect(...args) {
+        this.checks++;
+        super.detect(...args);
+    }
+
     vfunc_paint(node, context) {
         const actor = this.get_actor();
         actor.continue_paint(context);
-        this.paintTexture(node, this.texture, actor.width, actor.height);
+        this.paintTexture(node, this.texture, actor.width, actor.height, this.now, this.dirty);
     }
 });
 
@@ -41,13 +46,30 @@ async function test() {
     });
     const seam = new Sample();
     seam.scale = 1.5;
+    seam.checks = 0;
+    seam.dirty = true;
     const ctx = global.stage.context.get_backend().get_cogl_context();
     seam.texture = Cogl.Texture2D.new_from_data(ctx, 128, 320, Cogl.PixelFormat.RGBA_8888_PRE, 128 * 4, pixels);
     actor.add_effect(seam);
     global.stage.add_child(actor);
     actor.allocate(new Clutter.ActorBox({x1: 0, y1: 0, x2: 64, y2: 144}));
     const rect = new Mtk.Rectangle({x: 0, y: 0, width: 64, height: 144});
-    const image = global.stage.paint_to_content(rect, 1.5, null, Clutter.PaintFlag.NO_CURSORS).get_texture();
+    const paint = () => global.stage.paint_to_content(rect, 1.5, null, Clutter.PaintFlag.NO_CURSORS).get_texture();
+    for (let frame = 0; frame < 60; frame++) {
+        seam.now = 1 + Math.floor(frame * 1_000_000 / 60);
+        paint();
+    }
+    if (seam.checks !== 4)
+        throw new Error(`Expected 4 lookups for 60 paints, got ${seam.checks}`);
+    seam.now += 1_000_000;
+    seam.dirty = false;
+    const image = paint();
+    if (seam.checks !== 4)
+        throw new Error('Unchanged surface rescanned');
+    seam.reset();
+    paint();
+    if (seam.checks !== 5)
+        throw new Error('Invalidated cache was not rebuilt');
     actor.destroy();
 
     const stream = Gio.MemoryOutputStream.new_resizable();
